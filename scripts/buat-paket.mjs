@@ -43,20 +43,54 @@ function verbalPK(n) {
     return { q, o: o.map(esc), k, e: esc(s.e) + ` <span class="kel">Kelompok: ${esc(s.g)}.</span>`, sid: sidikPK(s), g: s.g, f: s.f, kk: s.kk, dasar: s.dasar, d: s.d };
   });
 }
+// Kepribadian diperbarui tiap hari (masukan pengguna 29 Nov 2026): butir yang belum pernah keluar di paket sebelumnya
+// didahulukan, lalu yang paling jarang keluar. Seri diacak (rng berbenih tanggal), jadi paket tetap deterministik.
+function jejakKepribadian() {
+  const dir = path.join(root, "psikotes", "paket"), pd = new Map(), kk = new Map();
+  if (!fs.existsSync(dir)) return { pd, kk };
+  for (const d of fs.readdirSync(dir).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x) && x < tanggal)) {
+    const f = path.join(dir, d, "soal.json");
+    if (!fs.existsSync(f)) continue;
+    const by = Object.fromEntries(JSON.parse(fs.readFileSync(f, "utf8")).subtes.map((st) => [st.kode, st]));
+    new Set(((by.PD && by.PD.soal) || []).map((x) => x.id)).forEach((id) => pd.set(id, (pd.get(id) || 0) + 1));
+    new Set(((by.KK && by.KK.soal) || []).map((x) => x.sk)).forEach((id) => kk.set(id, (kk.get(id) || 0) + 1));
+  }
+  return { pd, kk };
+}
+const jejak = jejakKepribadian();
+const gunaPD = (id) => jejak.pd.get(id) || 0;
+const palingJarang = (arr, guna) => rng.shuffle(arr).sort((a, b) => guna(a) - guna(b)); // sort stabil: seri tetap acak
+// Ambil n butir paling jarang dipakai sambil menjaga sebaran dimensi (bergilir antardimensi).
+function ambilSeimbang(items, n) {
+  const q = {};
+  palingJarang(items, (x) => gunaPD(x.id)).forEach((x) => (q[x.d] = q[x.d] || []).push(x));
+  let urut = rng.shuffle(Object.keys(q));
+  const out = [];
+  while (out.length < n) {
+    let pilih = null;
+    for (const d of urut) if (q[d].length && (pilih === null || gunaPD(q[d][0].id) < gunaPD(q[pilih][0].id))) pilih = d;
+    if (pilih === null) break;
+    out.push(q[pilih].shift());
+    urut = urut.filter((d) => d !== pilih).concat(pilih);
+  }
+  return out;
+}
 function kepribadianPD(n) {
   const ulang = 6;
-  const pasang = rng.shuffle(bank.pasangan).slice(0, 4).flat();
-  const lain = rng.shuffle(bank.PD.filter((x) => !pasang.includes(x.id))).slice(0, n - ulang - pasang.length);
+  // 4 pasangan berlawanan (untuk mengukur konsistensi); butir pasangan tidak dipakai sebagai butir biasa.
+  const pas = palingJarang(bank.pasangan, ([a, b]) => Math.max(gunaPD(a), gunaPD(b))).slice(0, 4);
+  const pasang = pas.flat(), cadangan = new Set(bank.pasangan.flat());
+  const lain = ambilSeimbang(bank.PD.filter((x) => !cadangan.has(x.id)), n - ulang - pasang.length);
   const dasar = rng.shuffle(lain.concat(bank.PD.filter((x) => pasang.includes(x.id))));
   const out = dasar.map((x) => ({ id: x.id, q: x.q, d: x.d, r: x.r }));
   // pernyataan berulang: diambil dari 30 butir pertama, disisipkan di paruh akhir
   const asal = rng.sample(out.slice(0, 30), ulang);
   asal.forEach((x) => out.splice(rng.int(Math.max(36, out.indexOf(x) + 20), out.length), 0, { ...x, u: 1 }));
-  return { soal: out, pasangan: rng.shuffle(bank.pasangan).filter(([a, b]) => out.some((x) => x.id === a) && out.some((x) => x.id === b)) };
+  return { soal: out, pasangan: rng.shuffle(pas) };
 }
 function kepribadianKK(n) {
   const out = [];
-  for (const sk of rng.shuffle(bank.KK)) {
+  for (const sk of palingJarang(bank.KK, (s) => jejak.kk.get(s.id) || 0)) {
     if (out.length >= n) break;
     sk.p.forEach((p, i) => out.length < n && out.push({ id: `${sk.id}-${i + 1}`, sk: sk.id, s: sk.s, q: p.q, d: p.d, r: p.r }));
   }

@@ -496,6 +496,1014 @@
    "q": "Saya menuntaskan satu tugas sebelum berpindah ke tugas lain.",
    "d": "Ketelitian",
    "r": 0
+  },
+  {
+   "id": "pd81",
+   "q": "Saya mengembalikan kelebihan pembayaran yang keliru ditransfer kepada saya.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd82",
+   "q": "Saya mengisi laporan perjalanan dinas sesuai pengeluaran yang sebenarnya.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd83",
+   "q": "Sedikit melebihkan angka capaian dalam laporan tidak masalah agar unit terlihat baik.",
+   "d": "Integritas",
+   "r": 1
+  },
+  {
+   "id": "pd84",
+   "q": "Saya tidak memakai jabatan untuk mempermudah urusan pribadi atau keluarga.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd85",
+   "q": "Saya mengakui bila keputusan saya ternyata keliru.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd86",
+   "q": "Saya mau menerima uang terima kasih asalkan diberikan setelah urusan selesai.",
+   "d": "Integritas",
+   "r": 1
+  },
+  {
+   "id": "pd87",
+   "q": "Saya menolak menandatangani dokumen yang isinya tidak sesuai fakta.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd88",
+   "q": "Saya memberi tahu atasan bila ada benturan kepentingan dalam tugas saya.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd89",
+   "q": "Saya tetap mematuhi aturan walaupun rekan-rekan lain melanggarnya.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd90",
+   "q": "Menitipkan absen kepada rekan sesekali bukan pelanggaran yang serius.",
+   "d": "Integritas",
+   "r": 1
+  },
+  {
+   "id": "pd91",
+   "q": "Saya mencatat penggunaan barang inventaris kantor dengan jujur.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd92",
+   "q": "Saya menolak memberi bocoran informasi seleksi kepada kenalan.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd93",
+   "q": "Saya berbicara apa adanya meskipun kenyataannya tidak menyenangkan.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd94",
+   "q": "Saya bersedia menutupi kesalahan rekan agar tim tidak mendapat teguran.",
+   "d": "Integritas",
+   "r": 1
+  },
+  {
+   "id": "pd95",
+   "q": "Saya menggunakan anggaran kegiatan hanya untuk keperluan yang direncanakan.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd96",
+   "q": "Saya tidak menjanjikan sesuatu yang di luar kewenangan saya.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd97",
+   "q": "Saya melaporkan penerimaan hadiah sesuai ketentuan gratifikasi.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd98",
+   "q": "Bila tidak ada yang memeriksa, saya merasa boleh sedikit melonggarkan aturan.",
+   "d": "Integritas",
+   "r": 1
+  },
+  {
+   "id": "pd99",
+   "q": "Saya menjaga nama baik instansi, termasuk saat bermedia sosial.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd100",
+   "q": "Saya memperlakukan data pribadi masyarakat sebagai rahasia.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd101",
+   "q": "Saya tetap jujur saat mengisi penilaian kinerja diri sendiri.",
+   "d": "Integritas",
+   "r": 0
+  },
+  {
+   "id": "pd102",
+   "q": "Saya menyelesaikan pekerjaan sampai tuntas, bukan sekadar menggugurkan kewajiban.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd103",
+   "q": "Saya memberi kabar lebih awal bila pekerjaan berisiko terlambat.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd104",
+   "q": "Saya baru mulai mengerjakan tugas ketika tenggatnya sudah dekat.",
+   "d": "Profesionalisme",
+   "r": 1
+  },
+  {
+   "id": "pd105",
+   "q": "Saya menguasai aturan yang menjadi dasar pekerjaan saya.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd106",
+   "q": "Saya menjaga sikap dan tutur kata saat mewakili kantor.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd107",
+   "q": "Saya sering mengerjakan urusan pribadi pada jam kerja.",
+   "d": "Profesionalisme",
+   "r": 1
+  },
+  {
+   "id": "pd108",
+   "q": "Saya mengikuti pelatihan dengan sungguh-sungguh dan menerapkan hasilnya.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd109",
+   "q": "Saya menyampaikan laporan pekerjaan secara berkala tanpa harus ditagih.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd110",
+   "q": "Saya memahami tujuan setiap tugas sebelum mengerjakannya.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd111",
+   "q": "Saya merasa tidak perlu belajar hal baru karena pekerjaan saya sudah rutin.",
+   "d": "Profesionalisme",
+   "r": 1
+  },
+  {
+   "id": "pd112",
+   "q": "Saya bekerja sesuai standar operasional yang berlaku.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd113",
+   "q": "Saya tetap menjaga mutu pekerjaan meskipun waktunya terbatas.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd114",
+   "q": "Saya meminta arahan bila instruksi yang saya terima kurang jelas.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd115",
+   "q": "Saya menyerahkan pekerjaan apa adanya walaupun saya tahu masih ada kekurangan.",
+   "d": "Profesionalisme",
+   "r": 1
+  },
+  {
+   "id": "pd116",
+   "q": "Saya mengatur waktu agar beberapa tugas dapat selesai tepat waktu.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd117",
+   "q": "Saya tetap bersikap profesional kepada rekan yang tidak saya sukai.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd118",
+   "q": "Saya siap mempertanggungjawabkan setiap keputusan dalam pekerjaan saya.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd119",
+   "q": "Bila atasan tidak ada di kantor, ritme kerja saya ikut menurun.",
+   "d": "Profesionalisme",
+   "r": 1
+  },
+  {
+   "id": "pd120",
+   "q": "Saya memanfaatkan jam kerja sepenuhnya untuk pekerjaan.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd121",
+   "q": "Saya menindaklanjuti hasil rapat sesuai tugas yang dibebankan kepada saya.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd122",
+   "q": "Saya menyiapkan rencana cadangan bila pekerjaan utama terhambat.",
+   "d": "Profesionalisme",
+   "r": 0
+  },
+  {
+   "id": "pd123",
+   "q": "Saya senang membantu rekan yang sedang kewalahan.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd124",
+   "q": "Saya menyampaikan kritik kepada rekan dengan cara yang tidak menyinggung.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd125",
+   "q": "Saya lebih memilih menyimpan informasi penting agar peran saya tetap dibutuhkan.",
+   "d": "Sinergi",
+   "r": 1
+  },
+  {
+   "id": "pd126",
+   "q": "Saya mudah bekerja sama dengan orang dari latar belakang yang berbeda.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd127",
+   "q": "Saya mendengarkan pendapat semua anggota sebelum tim mengambil keputusan.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd128",
+   "q": "Saya kurang peduli pada pekerjaan unit lain selama pekerjaan saya beres.",
+   "d": "Sinergi",
+   "r": 1
+  },
+  {
+   "id": "pd129",
+   "q": "Saya mengakui kontribusi rekan di depan atasan.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd130",
+   "q": "Saya tidak segan meminta bantuan bila pekerjaan tidak dapat saya selesaikan sendiri.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd131",
+   "q": "Saya ikut menjaga suasana kerja yang rukun di unit saya.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd132",
+   "q": "Saya sulit menerima bila ide rekan dipilih daripada ide saya.",
+   "d": "Sinergi",
+   "r": 1
+  },
+  {
+   "id": "pd133",
+   "q": "Saya menyesuaikan cara kerja saya agar selaras dengan tim.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd134",
+   "q": "Saya berkoordinasi dengan unit lain sebelum mengambil langkah yang berdampak bagi mereka.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd135",
+   "q": "Saya bersedia berbagi beban kerja ketika tim menghadapi tenggat bersama.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd136",
+   "q": "Dalam kerja kelompok, saya cenderung membiarkan anggota lain bekerja lebih banyak.",
+   "d": "Sinergi",
+   "r": 1
+  },
+  {
+   "id": "pd137",
+   "q": "Saya menjaga komitmen yang sudah disepakati bersama tim.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd138",
+   "q": "Saya menyelesaikan perselisihan dengan rekan secara langsung dan baik-baik.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd139",
+   "q": "Saya menghargai rekan yang cara kerjanya berbeda dari saya.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd140",
+   "q": "Saya membicarakan kekurangan rekan kepada orang lain di belakangnya.",
+   "d": "Sinergi",
+   "r": 1
+  },
+  {
+   "id": "pd141",
+   "q": "Saya mengajak rekan yang pendiam untuk ikut menyampaikan pendapat.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd142",
+   "q": "Saya ikut merasa bertanggung jawab atas keberhasilan unit lain yang terkait dengan unit saya.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd143",
+   "q": "Saya menyambut rekan baru dan membantunya beradaptasi.",
+   "d": "Sinergi",
+   "r": 0
+  },
+  {
+   "id": "pd144",
+   "q": "Saya menyapa pengguna layanan dengan ramah sejak awal.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd145",
+   "q": "Saya memastikan pengguna layanan memahami langkah berikutnya sebelum ia pergi.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd146",
+   "q": "Saya berhenti melayani tepat pada akhir jam layanan meskipun urusan pengguna tinggal sedikit lagi.",
+   "d": "Pelayanan",
+   "r": 1
+  },
+  {
+   "id": "pd147",
+   "q": "Saya memberi kepastian waktu penyelesaian kepada pengguna layanan.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd148",
+   "q": "Saya menerima masukan masyarakat sebagai bahan perbaikan layanan.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd149",
+   "q": "Bila pengguna layanan salah membawa berkas, itu sepenuhnya urusan mereka.",
+   "d": "Pelayanan",
+   "r": 1
+  },
+  {
+   "id": "pd150",
+   "q": "Saya mendahulukan pengguna layanan berkebutuhan khusus atau lanjut usia.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd151",
+   "q": "Saya menjawab pertanyaan masyarakat melalui pesan atau surel dengan cepat.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd152",
+   "q": "Saya bersabar kepada pengguna layanan yang belum paham prosedur.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd153",
+   "q": "Saya cenderung memakai istilah teknis walaupun pengguna layanan tidak memahaminya.",
+   "d": "Pelayanan",
+   "r": 1
+  },
+  {
+   "id": "pd154",
+   "q": "Saya menghubungi kembali pengguna layanan bila ada kabar baru tentang urusannya.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd155",
+   "q": "Saya menjaga kerapian dan kenyamanan ruang layanan.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd156",
+   "q": "Saya memberi solusi lain bila permintaan pengguna tidak dapat dipenuhi.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd157",
+   "q": "Saya enggan melayani pertanyaan yang di luar tugas pokok saya.",
+   "d": "Pelayanan",
+   "r": 1
+  },
+  {
+   "id": "pd158",
+   "q": "Saya mengarahkan pengguna layanan ke unit yang tepat bila urusannya bukan wewenang saya.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd159",
+   "q": "Saya menempatkan diri pada posisi pengguna layanan saat menghadapi keluhan.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd160",
+   "q": "Saya memberi pelayanan yang sama baiknya kepada semua kalangan.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd161",
+   "q": "Saya mendahulukan pengguna layanan yang sudah saya kenal.",
+   "d": "Pelayanan",
+   "r": 1
+  },
+  {
+   "id": "pd162",
+   "q": "Saya meminta maaf bila layanan kami membuat pengguna menunggu lama.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd163",
+   "q": "Saya mengikuti perkembangan aturan agar informasi yang saya berikan selalu tepat.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd164",
+   "q": "Saya merasa puas ketika urusan pengguna layanan selesai dengan baik.",
+   "d": "Pelayanan",
+   "r": 0
+  },
+  {
+   "id": "pd165",
+   "q": "Saya meminta umpan balik atas hasil kerja saya.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd166",
+   "q": "Saya membaca perkembangan terbaru di bidang pekerjaan saya.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd167",
+   "q": "Bila pekerjaan sudah diterima atasan, saya tidak merasa perlu memperbaikinya lagi.",
+   "d": "Kesempurnaan",
+   "r": 1
+  },
+  {
+   "id": "pd168",
+   "q": "Saya mencoba cara baru meskipun ada risiko gagal.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd169",
+   "q": "Saya mempelajari cara kerja unit lain untuk mencari praktik terbaik.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd170",
+   "q": "Saya enggan mengikuti pelatihan yang tidak diwajibkan.",
+   "d": "Kesempurnaan",
+   "r": 1
+  },
+  {
+   "id": "pd171",
+   "q": "Saya mencatat pelajaran dari setiap kesalahan agar tidak terulang.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd172",
+   "q": "Saya mengusulkan pemanfaatan aplikasi untuk mengurangi pekerjaan manual.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd173",
+   "q": "Saya menyusun target pengembangan diri setiap tahun.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd174",
+   "q": "Saya merasa perubahan prosedur kerja lebih banyak merepotkan daripada membantu.",
+   "d": "Kesempurnaan",
+   "r": 1
+  },
+  {
+   "id": "pd175",
+   "q": "Saya meminta pendapat rekan untuk menyempurnakan rancangan kerja saya.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd176",
+   "q": "Saya terus memperbaiki hasil kerja sampai benar-benar layak.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd177",
+   "q": "Saya menyambut baik penilaian kinerja sebagai bahan evaluasi.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd178",
+   "q": "Saya merasa sudah cukup tahu sehingga jarang mempelajari hal baru.",
+   "d": "Kesempurnaan",
+   "r": 1
+  },
+  {
+   "id": "pd179",
+   "q": "Saya membuat ringkasan atau panduan agar pekerjaan berikutnya lebih cepat.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd180",
+   "q": "Saya tertarik mencoba gagasan yang belum pernah dilakukan di unit saya.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd181",
+   "q": "Saya menindaklanjuti saran perbaikan dari atasan dengan sungguh-sungguh.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd182",
+   "q": "Bagi saya, cara kerja yang ada sekarang tidak perlu diubah.",
+   "d": "Kesempurnaan",
+   "r": 1
+  },
+  {
+   "id": "pd183",
+   "q": "Saya mengukur hasil kerja saya untuk melihat kemajuannya.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd184",
+   "q": "Saya mencari pelatihan yang menunjang pekerjaan atas inisiatif sendiri.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd185",
+   "q": "Saya menantang diri untuk menyelesaikan tugas dengan lebih efisien.",
+   "d": "Kesempurnaan",
+   "r": 0
+  },
+  {
+   "id": "pd186",
+   "q": "Saya berani mengambil tanggung jawab saat tim menghadapi masalah.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd187",
+   "q": "Saya menjelaskan tujuan pekerjaan kepada tim agar semua bergerak ke arah yang sama.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd188",
+   "q": "Saya ragu menyampaikan keputusan yang mungkin tidak disukai orang lain.",
+   "d": "Kepemimpinan",
+   "r": 1
+  },
+  {
+   "id": "pd189",
+   "q": "Saya memantau kemajuan pekerjaan tim secara berkala.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd190",
+   "q": "Saya memberi kepercayaan kepada rekan untuk menyelesaikan tugas dengan caranya sendiri.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd191",
+   "q": "Saya cenderung mengerjakan sendiri tugas yang seharusnya bisa saya delegasikan.",
+   "d": "Kepemimpinan",
+   "r": 1
+  },
+  {
+   "id": "pd192",
+   "q": "Saya menengahi perbedaan pendapat dalam tim dengan adil.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd193",
+   "q": "Saya mengambil inisiatif ketika melihat masalah yang belum ditangani.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd194",
+   "q": "Saya memberi umpan balik yang membangun kepada anggota tim.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd195",
+   "q": "Bila tim gagal mencapai target, saya lebih dulu mencari siapa yang salah.",
+   "d": "Kepemimpinan",
+   "r": 1
+  },
+  {
+   "id": "pd196",
+   "q": "Saya bersedia menjadi juru bicara tim di hadapan pimpinan.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd197",
+   "q": "Saya mampu memutuskan dengan cepat ketika waktunya mendesak.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd198",
+   "q": "Saya membimbing rekan baru agar cepat menguasai pekerjaannya.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd199",
+   "q": "Saya lebih senang menjadi pengikut daripada mengarahkan orang lain.",
+   "d": "Kepemimpinan",
+   "r": 1
+  },
+  {
+   "id": "pd200",
+   "q": "Saya menetapkan prioritas yang jelas ketika tim kebanjiran pekerjaan.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd201",
+   "q": "Saya mempertimbangkan masukan anggota sebelum menetapkan keputusan.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd202",
+   "q": "Saya menunjukkan semangat kerja yang dapat ditiru rekan.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd203",
+   "q": "Saya membiarkan masalah dalam tim selesai dengan sendirinya.",
+   "d": "Kepemimpinan",
+   "r": 1
+  },
+  {
+   "id": "pd204",
+   "q": "Saya mengakui kesalahan tim di hadapan atasan sebagai tanggung jawab bersama.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd205",
+   "q": "Saya memotivasi rekan ketika semangat tim menurun.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd206",
+   "q": "Saya menyusun langkah kerja yang jelas sebelum tim mulai bekerja.",
+   "d": "Kepemimpinan",
+   "r": 0
+  },
+  {
+   "id": "pd207",
+   "q": "Saya tetap menyelesaikan tugas meskipun hasil awalnya mengecewakan.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd208",
+   "q": "Saya dapat menerima keputusan pimpinan yang tidak sesuai keinginan saya.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd209",
+   "q": "Saya mudah kehilangan semangat bila pekerjaan saya tidak dihargai.",
+   "d": "Ketangguhan",
+   "r": 1
+  },
+  {
+   "id": "pd210",
+   "q": "Saya mampu beristirahat sejenak lalu kembali bekerja dengan pikiran jernih.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd211",
+   "q": "Saya tetap berpikir jernih ketika terjadi keadaan darurat di kantor.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd212",
+   "q": "Saya sulit berpikir jernih ketika berada di bawah tekanan.",
+   "d": "Ketangguhan",
+   "r": 1
+  },
+  {
+   "id": "pd213",
+   "q": "Saya tidak membawa masalah pribadi ke dalam pekerjaan.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd214",
+   "q": "Saya dapat bekerja di lingkungan baru tanpa banyak mengeluh.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd215",
+   "q": "Saya tetap sopan meskipun sedang merasa kesal.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd216",
+   "q": "Saya cenderung menghindari tugas yang berisiko gagal.",
+   "d": "Ketangguhan",
+   "r": 1
+  },
+  {
+   "id": "pd217",
+   "q": "Saya sanggup mengerjakan beberapa tugas sekaligus tanpa panik.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd218",
+   "q": "Saya belajar dari kritik tanpa merasa rendah diri.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd219",
+   "q": "Saya tetap optimis walaupun target terasa berat.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd220",
+   "q": "Saya mudah gelisah bila rencana kerja berubah mendadak.",
+   "d": "Ketangguhan",
+   "r": 1
+  },
+  {
+   "id": "pd221",
+   "q": "Saya mencari bantuan yang tepat ketika beban kerja terasa terlalu berat.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd222",
+   "q": "Saya bertahan menyelesaikan pekerjaan yang sulit sampai tuntas.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd223",
+   "q": "Saya menerima kegagalan sebagai bagian dari proses belajar.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd224",
+   "q": "Saya cenderung menyalahkan keadaan ketika pekerjaan tidak berjalan lancar.",
+   "d": "Ketangguhan",
+   "r": 1
+  },
+  {
+   "id": "pd225",
+   "q": "Saya menjaga kesehatan agar tetap siap menghadapi beban kerja tinggi.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd226",
+   "q": "Saya tetap bekerja dengan baik meskipun fasilitas kantor terbatas.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd227",
+   "q": "Saya tidak mudah terpancing emosi oleh komentar negatif.",
+   "d": "Ketangguhan",
+   "r": 0
+  },
+  {
+   "id": "pd228",
+   "q": "Saya mencocokkan data dengan dokumen sumber sebelum memasukkannya ke sistem.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd229",
+   "q": "Saya membaca ketentuan sampai selesai sebelum menerapkannya.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd230",
+   "q": "Saya jarang memeriksa ulang surel sebelum mengirimkannya.",
+   "d": "Ketelitian",
+   "r": 1
+  },
+  {
+   "id": "pd231",
+   "q": "Saya memberi nama berkas digital dengan rapi dan konsisten.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd232",
+   "q": "Saya memeriksa kelengkapan berkas sebelum memprosesnya.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd233",
+   "q": "Saya sering lupa mencatat perubahan yang saya buat pada dokumen kerja.",
+   "d": "Ketelitian",
+   "r": 1
+  },
+  {
+   "id": "pd234",
+   "q": "Saya memastikan setiap angka dalam tabel dapat dipertanggungjawabkan.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd235",
+   "q": "Saya membuat daftar periksa untuk pekerjaan yang berulang.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd236",
+   "q": "Saya memperhatikan tanggal dan nomor surat dengan cermat.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd237",
+   "q": "Saya mengandalkan ingatan saja untuk hal-hal penting dalam pekerjaan.",
+   "d": "Ketelitian",
+   "r": 1
+  },
+  {
+   "id": "pd238",
+   "q": "Saya mengecek ejaan dan tata bahasa dalam naskah dinas.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd239",
+   "q": "Saya mencatat setiap instruksi atasan agar tidak salah tangkap.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd240",
+   "q": "Saya memeriksa hasil hitungan dengan cara lain untuk memastikan kebenarannya.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd241",
+   "q": "Saya langsung mengirim laporan begitu selesai tanpa membacanya ulang.",
+   "d": "Ketelitian",
+   "r": 1
+  },
+  {
+   "id": "pd242",
+   "q": "Saya menyimpan bukti pendukung untuk setiap transaksi yang saya tangani.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd243",
+   "q": "Saya menandai bagian dokumen yang masih perlu dikonfirmasi.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd244",
+   "q": "Saya mengerjakan tugas secara runtut sesuai urutan prosedurnya.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd245",
+   "q": "Bagi saya hasil kira-kira sudah cukup asalkan cepat selesai.",
+   "d": "Ketelitian",
+   "r": 1
+  },
+  {
+   "id": "pd246",
+   "q": "Saya memeriksa kembali lampiran sebelum surat dikirim.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd247",
+   "q": "Saya memastikan data yang saya bagikan sudah versi terbaru.",
+   "d": "Ketelitian",
+   "r": 0
+  },
+  {
+   "id": "pd248",
+   "q": "Saya teliti membaca angka dan satuan dalam setiap laporan.",
+   "d": "Ketelitian",
+   "r": 0
   }
  ],
  "pasangan": [
@@ -538,6 +1546,58 @@
   [
    "pd23",
    "pd27"
+  ],
+  [
+   "pd89",
+   "pd98"
+  ],
+  [
+   "pd120",
+   "pd107"
+  ],
+  [
+   "pd135",
+   "pd136"
+  ],
+  [
+   "pd124",
+   "pd140"
+  ],
+  [
+   "pd160",
+   "pd161"
+  ],
+  [
+   "pd145",
+   "pd153"
+  ],
+  [
+   "pd176",
+   "pd167"
+  ],
+  [
+   "pd166",
+   "pd178"
+  ],
+  [
+   "pd193",
+   "pd203"
+  ],
+  [
+   "pd204",
+   "pd195"
+  ],
+  [
+   "pd211",
+   "pd212"
+  ],
+  [
+   "pd239",
+   "pd237"
+  ],
+  [
+   "pd246",
+   "pd230"
   ]
  ],
  "KK": [
@@ -1162,6 +2222,1332 @@
      "q": "Saya tetap datang seperti biasa sampai ada teguran.",
      "d": "Integritas",
      "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk25",
+   "s": "Anda menerima surel berisi data pribadi pengguna layanan yang ternyata salah kirim kepada Anda.",
+   "p": [
+    {
+     "q": "Saya memberi tahu pengirimnya dan menghapus surel itu sesuai ketentuan.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya menyimpannya karena siapa tahu datanya berguna nanti.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya mencatat kejadian itu dan melaporkannya kepada pengelola keamanan data.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya membiarkannya saja karena itu bukan kesalahan saya.",
+     "d": "Profesionalisme",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk26",
+   "s": "Tim Anda sedang mengerjakan pekerjaan besar, tetapi seorang anggota sering pulang lebih awal.",
+   "p": [
+    {
+     "q": "Saya mengajaknya berbicara untuk memahami kendala yang ia hadapi.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya mengusulkan pembagian tugas yang adil dan jadwal yang disepakati bersama.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya mengeluhkannya kepada rekan lain tanpa berbicara langsung kepadanya.",
+     "d": "Sinergi",
+     "r": 1
+    },
+    {
+     "q": "Saya ikut mengurangi usaha karena merasa tidak adil.",
+     "d": "Profesionalisme",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk27",
+   "s": "Pimpinan meminta data mendesak dalam satu jam, padahal sebagian datanya belum diverifikasi.",
+   "p": [
+    {
+     "q": "Saya mengirim data yang sudah terverifikasi dan menandai bagian yang belum.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya mengirim semuanya apa adanya agar cepat selesai.",
+     "d": "Ketelitian",
+     "r": 1
+    },
+    {
+     "q": "Saya memberi tahu pimpinan berapa waktu tambahan yang dibutuhkan untuk verifikasi.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya tetap tenang dan memeriksa bagian yang paling penting lebih dulu.",
+     "d": "Ketangguhan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk28",
+   "s": "Seorang pengguna layanan meminta berkasnya diproses walaupun syaratnya belum lengkap, dengan janji akan melengkapinya besok.",
+   "p": [
+    {
+     "q": "Saya menjelaskan bahwa berkas baru dapat diproses setelah syaratnya lengkap.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya menuliskan daftar kekurangan agar ia mudah melengkapinya.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya memprosesnya lebih dulu karena kasihan.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya menolaknya tanpa menjelaskan syarat yang kurang.",
+     "d": "Pelayanan",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk29",
+   "s": "Anda dipindahkan ke unit baru dengan pekerjaan yang sama sekali berbeda.",
+   "p": [
+    {
+     "q": "Saya menerima perpindahan itu dan berusaha cepat menyesuaikan diri.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya mempelajari aturan dan alur kerja unit baru sejak minggu pertama.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya terus membandingkan unit baru dengan unit lama dan sering mengeluh.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya berkenalan dengan rekan baru dan bertanya tentang kebiasaan kerja di sana.",
+     "d": "Sinergi",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk30",
+   "s": "Rekan meminta Anda menandatangani daftar hadir rapat yang tidak Anda ikuti.",
+   "p": [
+    {
+     "q": "Saya menolak karena saya memang tidak hadir.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya menandatanganinya agar jumlah peserta memenuhi syarat.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya menawarkan bantuan lain untuk kegiatan itu tanpa memalsukan kehadiran.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya mengecek apakah notulen rapat sudah mencatat peserta yang benar-benar hadir.",
+     "d": "Ketelitian",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk31",
+   "s": "Atasan meminta Anda lembur di akhir pekan, padahal Anda sudah punya acara keluarga.",
+   "p": [
+    {
+     "q": "Saya menjelaskan kondisi saya dan menawarkan cara lain agar pekerjaan tetap selesai.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya meminta bantuan rekan untuk bergantian menyelesaikan pekerjaan itu.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya menolak tanpa memberi jalan keluar.",
+     "d": "Profesionalisme",
+     "r": 1
+    },
+    {
+     "q": "Saya menerimanya dengan berat hati lalu bekerja asal selesai.",
+     "d": "Profesionalisme",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk32",
+   "s": "Anda menemukan cara kerja yang lebih cepat, tetapi belum sesuai prosedur resmi.",
+   "p": [
+    {
+     "q": "Saya mengusulkan cara itu kepada atasan agar dapat dikaji dan dibakukan.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya langsung memakainya karena hasilnya sama saja.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya menguji cara itu dengan data contoh sebelum mengusulkannya.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya mengurungkannya karena malas mengurus perubahan prosedur.",
+     "d": "Kesempurnaan",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk33",
+   "s": "Seorang pengguna layanan mengeluh di media sosial dan menyebut nama Anda.",
+   "p": [
+    {
+     "q": "Saya tetap tenang dan tidak membalas secara pribadi di media sosial.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya melaporkannya kepada unit kehumasan dan menyiapkan penjelasan yang dibutuhkan.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya membalas unggahannya untuk membela diri.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya meninjau kembali layanan yang saya berikan untuk melihat apakah ada yang kurang.",
+     "d": "Pelayanan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk34",
+   "s": "Anda ditugaskan memimpin rapat koordinasi lintas unit untuk pertama kalinya.",
+   "p": [
+    {
+     "q": "Saya menyiapkan agenda dan membagikannya kepada peserta sebelum rapat.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya memastikan setiap unit mendapat kesempatan menyampaikan pendapat.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya meminta atasan saja yang memimpin karena saya belum berpengalaman.",
+     "d": "Kepemimpinan",
+     "r": 1
+    },
+    {
+     "q": "Saya mencatat kesepakatan beserta penanggung jawab tindak lanjutnya.",
+     "d": "Ketelitian",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk35",
+   "s": "Laptop kantor Anda rusak sehari sebelum tenggat laporan.",
+   "p": [
+    {
+     "q": "Saya tetap tenang dan mencari perangkat pengganti di kantor.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya memakai cadangan berkas yang rutin saya simpan di penyimpanan kantor.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya meminta tenggat diundur tanpa mencoba cara lain.",
+     "d": "Profesionalisme",
+     "r": 1
+    },
+    {
+     "q": "Saya segera melapor kepada petugas TI dan memberi tahu atasan tentang risikonya.",
+     "d": "Profesionalisme",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk36",
+   "s": "Rekan kerja meminta Anda merahasiakan kesalahannya yang berdampak pada data layanan.",
+   "p": [
+    {
+     "q": "Saya mendorongnya untuk melaporkan dan memperbaiki kesalahan itu.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya merahasiakannya demi menjaga hubungan baik.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya menawarkan diri membantu memperbaiki dampaknya.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya melaporkannya sendiri bila ia tetap tidak mau mengakui.",
+     "d": "Integritas",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk37",
+   "s": "Target kinerja unit Anda dinaikkan cukup tinggi tahun ini.",
+   "p": [
+    {
+     "q": "Saya menganggapnya sebagai tantangan yang dapat dicapai bertahap.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya membantu menyusun strategi dan pembagian target per bulan.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya pesimis target itu tercapai sehingga tidak berusaha maksimal.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya mencari cara kerja yang lebih efisien untuk mengejar target.",
+     "d": "Kesempurnaan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk38",
+   "s": "Seorang pengguna layanan lebih fasih berbahasa daerah dan sulit memahami penjelasan Anda.",
+   "p": [
+    {
+     "q": "Saya menjelaskan ulang dengan kalimat yang lebih sederhana dan contoh.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya meminta bantuan rekan yang memahami bahasa daerahnya.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya memintanya datang lagi bersama orang yang dapat menerjemahkan.",
+     "d": "Pelayanan",
+     "r": 1
+    },
+    {
+     "q": "Saya memberi panduan tertulis bergambar agar mudah dipahami.",
+     "d": "Pelayanan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk39",
+   "s": "Anda mendapati atasan memakai kendaraan dinas untuk keperluan keluarga.",
+   "p": [
+    {
+     "q": "Saya menyampaikan keberatan secara sopan melalui jalur yang tepat.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya diam saja karena takut berdampak pada penilaian kinerja saya.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya ikut memakainya juga karena atasan pun melakukannya.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya memahami lebih dulu ketentuan penggunaan kendaraan dinas sebelum bertindak.",
+     "d": "Ketelitian",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk40",
+   "s": "Hasil survei menunjukkan masyarakat menilai layanan unit Anda lambat.",
+   "p": [
+    {
+     "q": "Saya mengusulkan perbaikan alur layanan berdasarkan hasil survei.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya mencari tahap layanan yang paling sering membuat pengguna menunggu.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya menganggap survei itu tidak mewakili kenyataan.",
+     "d": "Kesempurnaan",
+     "r": 1
+    },
+    {
+     "q": "Saya mengajak rekan satu unit membahas langkah perbaikan bersama.",
+     "d": "Sinergi",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk41",
+   "s": "Rapat tim berjalan lama dan belum menghasilkan keputusan.",
+   "p": [
+    {
+     "q": "Saya mengusulkan agar pilihan yang ada dirangkum lalu diputuskan bersama.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya diam saja dan menunggu rapat selesai.",
+     "d": "Kepemimpinan",
+     "r": 1
+    },
+    {
+     "q": "Saya mengingatkan peserta pada tujuan dan waktu rapat dengan sopan.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya meninggalkan rapat lebih awal tanpa pamit.",
+     "d": "Profesionalisme",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk42",
+   "s": "Anda ditawari pekerjaan sampingan oleh pihak yang berkasnya sedang Anda periksa.",
+   "p": [
+    {
+     "q": "Saya menolak tawaran itu karena menimbulkan benturan kepentingan.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya menerimanya asalkan dikerjakan di luar jam kerja.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya melaporkan tawaran itu kepada atasan.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya tetap memeriksa berkasnya secara objektif sesuai ketentuan.",
+     "d": "Profesionalisme",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk43",
+   "s": "Rekan yang lebih senior sering meminta Anda mengerjakan urusan pribadinya.",
+   "p": [
+    {
+     "q": "Saya menolak dengan sopan sambil menjelaskan pekerjaan yang sedang saya tangani.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya mengerjakannya agar tidak dianggap tidak sopan, walaupun pekerjaan saya tertunda.",
+     "d": "Profesionalisme",
+     "r": 1
+    },
+    {
+     "q": "Saya tetap bersikap baik kepadanya walaupun menolak permintaannya.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya membicarakannya dengan atasan bila permintaan itu mengganggu tugas dinas.",
+     "d": "Integritas",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk44",
+   "s": "Anda harus memberi tahu seorang pengguna layanan bahwa permohonannya ditolak.",
+   "p": [
+    {
+     "q": "Saya menjelaskan alasan penolakan dengan jelas dan sopan.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya memberi tahu langkah yang dapat ia tempuh berikutnya.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya cukup mengirim surat penolakan tanpa penjelasan tambahan.",
+     "d": "Pelayanan",
+     "r": 1
+    },
+    {
+     "q": "Saya tetap tenang bila ia kecewa atau marah.",
+     "d": "Ketangguhan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk45",
+   "s": "Unit Anda kedatangan pegawai magang yang belum berpengalaman.",
+   "p": [
+    {
+     "q": "Saya melibatkannya dalam pekerjaan sambil menjelaskan alasannya.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya memberi tugas yang sesuai kemampuannya dan memantau hasilnya.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya hanya memberinya pekerjaan fotokopi agar tidak merepotkan.",
+     "d": "Sinergi",
+     "r": 1
+    },
+    {
+     "q": "Saya memberi umpan balik rutin agar ia berkembang.",
+     "d": "Kepemimpinan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk46",
+   "s": "Terbit aturan baru yang membuat sebagian pekerjaan Anda harus diulang.",
+   "p": [
+    {
+     "q": "Saya mempelajari aturan baru itu dan segera menyesuaikan pekerjaan.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya mengeluh karena pekerjaan yang sudah selesai harus diulang.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya memilah pekerjaan yang benar-benar terdampak agar tidak mengulang semuanya.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya menunggu sampai ada teguran sebelum menyesuaikannya.",
+     "d": "Profesionalisme",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk47",
+   "s": "Dalam perjalanan dinas, pagu biaya penginapan lebih besar daripada biaya yang Anda keluarkan.",
+   "p": [
+    {
+     "q": "Saya mempertanggungjawabkan biaya sesuai pengeluaran yang sebenarnya.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya meminta kuitansi senilai pagu agar selisihnya bisa saya simpan.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya menyimpan semua bukti pengeluaran dengan rapi.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya memakai selisihnya untuk makan bersama tim.",
+     "d": "Integritas",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk48",
+   "s": "Pekerjaan Anda dikritik keras oleh rekan dalam rapat terbuka.",
+   "p": [
+    {
+     "q": "Saya mendengarkan kritik itu tanpa memotong pembicaraannya.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya memilah bagian kritik yang dapat saya pakai untuk perbaikan.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya membalas dengan menunjukkan kesalahan rekan itu.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya membicarakannya lagi secara pribadi setelah rapat.",
+     "d": "Sinergi",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk49",
+   "s": "Jadwal berubah mendadak sehingga Anda harus menggantikan rekan bertugas di loket.",
+   "p": [
+    {
+     "q": "Saya menerima perubahan itu dan segera bersiap.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya meminta penjelasan singkat dari rekan tentang layanan yang sedang berjalan.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya merasa terganggu sehingga melayani dengan setengah hati.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya mencatat urusan yang saya tangani agar rekan dapat melanjutkannya.",
+     "d": "Sinergi",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk50",
+   "s": "Anda melihat data di sistem yang tidak sesuai dengan dokumen fisiknya.",
+   "p": [
+    {
+     "q": "Saya menelusuri dokumen sumbernya untuk memastikan data yang benar.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya mengikuti data di sistem karena lebih mudah.",
+     "d": "Ketelitian",
+     "r": 1
+    },
+    {
+     "q": "Saya melaporkan ketidaksesuaian itu kepada pengelola data.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya mencatat temuan itu agar dapat diperiksa ulang.",
+     "d": "Ketelitian",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk51",
+   "s": "Tim Anda gagal memenangkan lomba inovasi antarunit.",
+   "p": [
+    {
+     "q": "Saya tetap menghargai usaha tim dan menyemangati anggota.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya mempelajari karya pemenang untuk perbaikan tahun depan.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya kecewa dan enggan ikut lomba berikutnya.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya mengajak tim mengevaluasi kekurangan karya kami.",
+     "d": "Kepemimpinan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk52",
+   "s": "Seorang pengguna layanan menawarkan \"uang rokok\" agar berkasnya selesai hari ini.",
+   "p": [
+    {
+     "q": "Saya menolak dan menjelaskan bahwa layanan ini tidak dipungut biaya.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya menerimanya karena jumlahnya kecil.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya memberi tahu perkiraan waktu penyelesaian sesuai standar layanan.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya melaporkan percobaan pemberian itu sesuai ketentuan bila ia memaksa.",
+     "d": "Integritas",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk53",
+   "s": "Atasan Anda sedang cuti, sementara ada keputusan mendesak yang harus diambil.",
+   "p": [
+    {
+     "q": "Saya mengambil keputusan sesuai kewenangan saya dan segera melaporkannya.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya menunda keputusan sampai atasan kembali walaupun dampaknya merugikan.",
+     "d": "Kepemimpinan",
+     "r": 1
+    },
+    {
+     "q": "Saya memeriksa ketentuan pendelegasian wewenang sebelum memutuskan.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya menghubungi pejabat pengganti yang ditunjuk.",
+     "d": "Profesionalisme",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk54",
+   "s": "Anda diminta mengajarkan aplikasi baru kepada rekan-rekan yang lebih senior.",
+   "p": [
+    {
+     "q": "Saya menjelaskan dengan sabar dan memberi contoh praktik langsung.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya membuat panduan singkat agar mereka dapat belajar ulang sendiri.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya menganggap mereka sulit diajari sehingga saya mengerjakannya sendiri.",
+     "d": "Sinergi",
+     "r": 1
+    },
+    {
+     "q": "Saya membentuk kelompok kecil agar setiap orang mendapat pendampingan.",
+     "d": "Kepemimpinan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk55",
+   "s": "Anda menerima tugas yang tenggatnya bersamaan dengan rencana cuti yang sudah disetujui.",
+   "p": [
+    {
+     "q": "Saya menyelesaikan bagian penting sebelum cuti dan menyiapkan serah terima.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya berkoordinasi dengan rekan yang akan melanjutkan pekerjaan selama saya cuti.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya tetap cuti tanpa memberi tahu siapa pun tentang pekerjaan yang tertunda.",
+     "d": "Profesionalisme",
+     "r": 1
+    },
+    {
+     "q": "Saya membuat catatan status pekerjaan yang lengkap.",
+     "d": "Ketelitian",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk56",
+   "s": "Anda melihat seorang pengguna layanan menyerobot antrean.",
+   "p": [
+    {
+     "q": "Saya mengingatkannya dengan sopan agar mengikuti nomor antrean.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya melayaninya saja agar tidak terjadi keributan.",
+     "d": "Pelayanan",
+     "r": 1
+    },
+    {
+     "q": "Saya tetap tenang bila ia membantah.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya memastikan urutan layanan tetap adil bagi semua yang menunggu.",
+     "d": "Integritas",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk57",
+   "s": "Rekan meminta Anda mengerjakan sebagian tugasnya karena ia sedang ada urusan keluarga.",
+   "p": [
+    {
+     "q": "Saya membantu sebatas kemampuan tanpa mengabaikan tugas saya sendiri.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya menolak karena itu bukan tanggung jawab saya.",
+     "d": "Sinergi",
+     "r": 1
+    },
+    {
+     "q": "Saya menyarankan agar pembagian tugas sementara itu dilaporkan kepada atasan.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya memastikan hasil bantuan saya tetap sesuai standar.",
+     "d": "Profesionalisme",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk58",
+   "s": "Anda ditunjuk sebagai panitia kegiatan besar dengan waktu persiapan yang singkat.",
+   "p": [
+    {
+     "q": "Saya menyusun daftar kebutuhan dan jadwal persiapan secara rinci.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya membagi tugas panitia dan menetapkan penanggung jawab tiap bagian.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya merasa terbebani dan berharap orang lain saja yang ditunjuk.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya rutin berkomunikasi dengan panitia lain agar persiapan selaras.",
+     "d": "Sinergi",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk59",
+   "s": "Anda tidak sengaja menghapus berkas penting milik tim.",
+   "p": [
+    {
+     "q": "Saya segera mengakui kesalahan itu kepada tim.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya diam saja sambil berharap tidak ada yang menyadarinya.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya berusaha memulihkan berkas itu dari cadangan atau meminta bantuan petugas TI.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya membuat cadangan berkala agar kejadian serupa tidak terulang.",
+     "d": "Ketelitian",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk60",
+   "s": "Pimpinan meminta pendapat Anda tentang kebijakan yang menurut Anda kurang tepat.",
+   "p": [
+    {
+     "q": "Saya menyampaikan pendapat yang sebenarnya dengan alasan yang jelas.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya mengatakan kebijakan itu sudah baik agar pimpinan senang.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya menyertakan usulan perbaikan atas kebijakan itu.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya tetap menghormati keputusan akhir pimpinan.",
+     "d": "Ketangguhan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk61",
+   "s": "Menjelang akhir tahun, anggaran unit Anda masih tersisa cukup banyak.",
+   "p": [
+    {
+     "q": "Saya mengusulkan agar sisa anggaran hanya dipakai untuk kegiatan yang memang dibutuhkan.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya mendukung kegiatan tambahan asalkan anggaran habis terserap.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya mengevaluasi penyebab anggaran tidak terserap untuk perencanaan tahun depan.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya memastikan setiap penggunaan anggaran memiliki dasar dan bukti yang lengkap.",
+     "d": "Ketelitian",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk62",
+   "s": "Anda diminta menjadi narasumber sosialisasi aturan baru kepada masyarakat.",
+   "p": [
+    {
+     "q": "Saya mempelajari aturannya secara mendalam sebelum tampil.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya menyiapkan contoh kasus yang dekat dengan keseharian peserta.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya meminta rekan lain menggantikan karena tidak percaya diri.",
+     "d": "Kepemimpinan",
+     "r": 1
+    },
+    {
+     "q": "Saya membuka sesi tanya jawab dan mencatat pertanyaan yang belum terjawab.",
+     "d": "Pelayanan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk63",
+   "s": "Rekan satu tim sering terlambat menyerahkan bagian pekerjaannya.",
+   "p": [
+    {
+     "q": "Saya menanyakan kendala yang ia hadapi dan menawarkan bantuan.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya mengusulkan tenggat antara agar kemajuan pekerjaan terpantau.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya membiarkannya lalu menyalahkannya bila pekerjaan tim terlambat.",
+     "d": "Sinergi",
+     "r": 1
+    },
+    {
+     "q": "Saya tetap menyelesaikan bagian saya tepat waktu.",
+     "d": "Profesionalisme",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk64",
+   "s": "Anda dipromosikan sehingga kini memimpin rekan-rekan yang dulu setingkat dengan Anda.",
+   "p": [
+    {
+     "q": "Saya menjaga hubungan baik sambil menegaskan peran saya yang baru.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya sungkan memberi arahan kepada mantan rekan setingkat.",
+     "d": "Kepemimpinan",
+     "r": 1
+    },
+    {
+     "q": "Saya bersikap adil dan tidak mengistimewakan teman dekat.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya mengajak tim menyusun target bersama.",
+     "d": "Sinergi",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk65",
+   "s": "Seorang pengguna layanan meminta salinan data milik orang lain dengan alasan masih kerabat.",
+   "p": [
+    {
+     "q": "Saya menolak karena data itu hanya boleh diberikan kepada pemiliknya atau kuasanya.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya menjelaskan syarat surat kuasa yang diperlukan.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya memberikannya karena ia dapat menunjukkan kartu keluarga.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya tetap sopan meskipun ia terus mendesak.",
+     "d": "Ketangguhan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk66",
+   "s": "Pekerjaan Anda selalu dinilai baik, tetapi Anda mulai merasa jenuh.",
+   "p": [
+    {
+     "q": "Saya mencari tantangan baru atau tugas pengembangan di unit saya.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya mengatur ritme kerja dan istirahat agar semangat tetap terjaga.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya mulai mengerjakan tugas sekadarnya karena sudah hafal.",
+     "d": "Profesionalisme",
+     "r": 1
+    },
+    {
+     "q": "Saya membicarakan rencana pengembangan karier dengan atasan.",
+     "d": "Kesempurnaan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk67",
+   "s": "Sistem antrean daring yang baru membuat sebagian pengguna lanjut usia kebingungan.",
+   "p": [
+    {
+     "q": "Saya menyediakan bantuan pendaftaran langsung bagi pengguna yang kesulitan.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya mengusulkan penyederhanaan tampilan aplikasi antrean.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya meminta mereka belajar sendiri karena sistemnya sudah wajib.",
+     "d": "Pelayanan",
+     "r": 1
+    },
+    {
+     "q": "Saya berbagi tugas pendampingan dengan rekan agar antrean tetap lancar.",
+     "d": "Sinergi",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk68",
+   "s": "Anda mendengar kabar burung bahwa unit Anda akan digabung dengan unit lain.",
+   "p": [
+    {
+     "q": "Saya tetap fokus bekerja sambil menunggu informasi resmi.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya ikut menyebarkan kabar itu dan mulai khawatir berlebihan.",
+     "d": "Ketangguhan",
+     "r": 1
+    },
+    {
+     "q": "Saya merapikan dokumen pekerjaan agar mudah diserahterimakan bila diperlukan.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya menenangkan rekan dengan mengajak menunggu kepastian.",
+     "d": "Kepemimpinan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk69",
+   "s": "Pemeriksaan internal menemukan kekeliruan prosedur di bagian yang Anda tangani.",
+   "p": [
+    {
+     "q": "Saya mengakui kekeliruan itu dan menjelaskan kronologinya dengan jujur.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya menyusun langkah perbaikan agar kekeliruan itu tidak terulang.",
+     "d": "Kesempurnaan",
+     "r": 0
+    },
+    {
+     "q": "Saya mencari celah agar temuan itu tidak dicatat.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya merasa diserang dan bersikap defensif kepada pemeriksa.",
+     "d": "Ketangguhan",
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "kk70",
+   "s": "Anda diminta menilai kinerja anggota tim, termasuk sahabat Anda sendiri.",
+   "p": [
+    {
+     "q": "Saya menilai berdasarkan bukti kinerja, bukan kedekatan.",
+     "d": "Integritas",
+     "r": 0
+    },
+    {
+     "q": "Saya memberi nilai lebih tinggi kepada sahabat agar ia tidak kecewa.",
+     "d": "Integritas",
+     "r": 1
+    },
+    {
+     "q": "Saya menyampaikan hasil penilaian beserta saran pengembangannya.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya mengumpulkan catatan kinerja setiap anggota secara lengkap sebelum menilai.",
+     "d": "Ketelitian",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk71",
+   "s": "Seorang rekan sering membagikan berita yang belum jelas kebenarannya di grup kantor.",
+   "p": [
+    {
+     "q": "Saya mengingatkannya secara pribadi agar memeriksa sumber berita lebih dulu.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya ikut meneruskan berita itu ke grup lain.",
+     "d": "Sinergi",
+     "r": 1
+    },
+    {
+     "q": "Saya memeriksa kebenaran berita sebelum menanggapinya.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya tidak ikut menyebarkan informasi yang belum pasti.",
+     "d": "Integritas",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk72",
+   "s": "Anda bekerja sama dengan tim dari instansi lain yang prosedurnya berbeda.",
+   "p": [
+    {
+     "q": "Saya mempelajari prosedur mereka dan mencari titik temu.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya memaksakan prosedur unit saya karena merasa lebih tepat.",
+     "d": "Sinergi",
+     "r": 1
+    },
+    {
+     "q": "Saya mengusulkan kesepakatan tertulis tentang pembagian peran.",
+     "d": "Kepemimpinan",
+     "r": 0
+    },
+    {
+     "q": "Saya bersabar bila koordinasi membutuhkan waktu lebih lama.",
+     "d": "Ketangguhan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk73",
+   "s": "Anda belum memahami sebagian instruksi atasan, sementara atasan terlihat sangat sibuk.",
+   "p": [
+    {
+     "q": "Saya tetap menanyakan bagian yang belum jelas secara singkat.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya menuliskan pemahaman saya dan meminta konfirmasi melalui pesan.",
+     "d": "Ketelitian",
+     "r": 0
+    },
+    {
+     "q": "Saya mengerjakannya sesuai tebakan saya tanpa bertanya.",
+     "d": "Profesionalisme",
+     "r": 1
+    },
+    {
+     "q": "Saya bertanya kepada rekan yang pernah menangani tugas serupa.",
+     "d": "Sinergi",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk74",
+   "s": "Seorang pengguna layanan menulis ulasan buruk yang menurut Anda tidak sesuai kenyataan.",
+   "p": [
+    {
+     "q": "Saya menanggapinya dengan tenang dan tidak membalas dengan emosi.",
+     "d": "Ketangguhan",
+     "r": 0
+    },
+    {
+     "q": "Saya menghubunginya untuk memahami pengalaman yang ia alami.",
+     "d": "Pelayanan",
+     "r": 0
+    },
+    {
+     "q": "Saya mengabaikannya karena ulasan itu tidak benar.",
+     "d": "Pelayanan",
+     "r": 1
+    },
+    {
+     "q": "Saya tetap memeriksa apakah ada bagian layanan yang bisa diperbaiki.",
+     "d": "Kesempurnaan",
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "kk75",
+   "s": "Menjelang akhir jam kerja, datang permintaan data mendesak dari unit lain.",
+   "p": [
+    {
+     "q": "Saya membantu menyiapkan data itu karena dibutuhkan untuk kepentingan bersama.",
+     "d": "Sinergi",
+     "r": 0
+    },
+    {
+     "q": "Saya menyampaikan perkiraan waktu yang realistis kepada unit peminta.",
+     "d": "Profesionalisme",
+     "r": 0
+    },
+    {
+     "q": "Saya memintanya mengajukan ulang besok karena jam kerja hampir habis.",
+     "d": "Sinergi",
+     "r": 1
+    },
+    {
+     "q": "Saya memastikan data yang dikirim sudah diperiksa meski waktunya sempit.",
+     "d": "Ketelitian",
+     "r": 0
     }
    ]
   }

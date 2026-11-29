@@ -31,10 +31,10 @@ Program pertama: **Siap Psikotes** (psikotes UPKP Kemenkeu 2026) di `/psikotes/`
 | 7 | Aritmatika Sosial | 20 | 12 mnt | 45 dtk | generator |
 | 8 | Block Pattern | 30 | 4 mnt | 10 dtk | generator SVG |
 | 9 | Visual Matching | 150 | 12,5 mnt | 5 dtk | generator SVG |
-| 10 | Tes Penilaian Diri | 61 | 30 mnt | – | bank `data/kepribadian.json` (6 butir berulang + pasangan berlawanan) |
-| 11 | Tes Kepribadian (Kantor & Lingkungan) | 68 | 40 mnt | – | bank `data/kepribadian.json` |
+| 10 | Tes Penilaian Diri | 61 | 30 mnt | – | bank `data/kepribadian.json` (248 pernyataan; 6 butir berulang + 4 pasangan berlawanan) |
+| 11 | Tes Kepribadian (Kantor & Lingkungan) | 68 | 40 mnt | – | bank `data/kepribadian.json` (75 situasi × 4 pernyataan) |
 
-Generator memakai benih tanggal, jadi paket sebuah tanggal selalu sama. Kunci pilihan ganda diratakan A–E per subtes.
+Generator memakai benih tanggal, jadi paket sebuah tanggal selalu sama. Kunci pilihan ganda diratakan A–E per subtes. Butir kepribadian diperbarui tiap hari: `buat-paket.mjs` mendahulukan pernyataan dan situasi yang belum pernah keluar di paket sebelumnya (lalu yang paling jarang), dengan sebaran dimensi tetap seimbang.
 
 ## Struktur kode
 
