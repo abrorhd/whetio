@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Persiapan IELTS/TOEFL · Whetio</title>
+<meta name="description" content="Persiapan IELTS/TOEFL di Whetio: segera hadir.">
+<meta name="theme-color" content="#1F4E5F">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/whetio.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+// Program Persiapan IELTS/TOEFL: belum tersedia, halaman ini hanya pemberitahuan "segera hadir".
+import { kepalaSitus } from "/assets/js/kuis.js";
+import { pelatuk } from "/assets/js/merek.js";
+import { kaki } from "/assets/js/beranda.js";
+document.getElementById("app").innerHTML = kepalaSitus("ielts") + `<main class="wrap"><section class="tip card segera-hadir">
+  ${pelatuk("fokus")}
+  <div><span class="tag spark">Segera hadir</span></div>
+  <h1>Persiapan IELTS/TOEFL</h1>
+  <p class="hint">Program ini sedang kami siapkan dan akan dibuka di halaman ini begitu siap.</p>
+  <div class="cta" style="justify-content:center;margin-top:14px"><a class="btn pri" href="/">Kembali ke laman depan</a><button type="button" class="btn" data-saran>Kirim saran</button></div>
+  <p class="hint" style="margin-top:16px">Punya kebutuhan khusus untuk persiapan IELTS atau TOEFL? Sampaikan lewat Kritik dan Saran agar bisa kami utamakan.</p>
+</section></main>` + kaki();
+</script>
+</body>
+</html>

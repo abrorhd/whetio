@@ -1,10 +1,10 @@
-// Beranda Persiapan Psikotes: tanggal ujian, paket hari ini, fokus latihan, progres, daftar paket.
+// Beranda Persiapan Psikotes UPKP 2026: tanggal ujian, paket hari ini, menu program, fokus latihan, progres, daftar paket.
 import { SUBTES, KODE } from "./gen/index.js";
 import { kepalaSitus, KUNCI_RINGKAS } from "./kuis.js";
-import { pelatuk } from "./merek.js";
+import { pelatuk, IKON } from "./merek.js";
 import { tarik, akun } from "./sinkron.js";
 import { tingkat, ajakMasuk, ajakBuka, batasSesi } from "./gerbang.js";
-import { muatAkses, paywall } from "./akses.js";
+import { muatAkses, paywall, penuh, bacaAkses, rupiah, tglPendek } from "./akses.js";
 import { PILIHAN_TGL, tglUjian, setTglUjian, sisaHari, fase, teksTgl } from "./rencana.js";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -16,8 +16,8 @@ const app = document.getElementById("app");
 function hero() {
   const t = tglUjian(), h = sisaHari(t), f = fase(h);
   const hitung = t == null ? "Pilih tanggal psikotes Anda:" : h > 0 ? `H-${h} menuju psikotes · ${teksTgl(t)}` : h === 0 ? "Hari ini psikotes. Tenang dan tajam!" : `Psikotes ${teksTgl(t)} sudah lewat`;
-  return `<section class="hero"><div><span class="slogan">Asah sedikit, tajam tiap hari.</span><h1>Persiapan Psikotes</h1>
-    <p class="lead">Simulasi penuh psikotes UPKP setiap pagi — 11 subtes, jumlah soal dan waktu seperti aslinya — plus latihan bebas${paywall() ? "" : " tanpa batas"} untuk mengejar tempo.</p>
+  return `<section class="hero"><div><span class="slogan">Asah sedikit, tajam tiap hari.</span><h1>Persiapan Psikotes UPKP 2026</h1>
+    <p class="lead">Simulasi penuh psikotes UPKP — 11 subtes, jumlah soal dan waktu seperti aslinya — plus materi, latihan bebas${paywall() ? "" : " tanpa batas"} untuk mengejar tempo.</p>
     <div class="hitung" id="hitung">${hitung}</div>
     <div class="tgl-uji" role="group" aria-label="Tanggal psikotes">${PILIHAN_TGL.map(([v, l]) => `<button class="chip" data-tgl="${v}" aria-pressed="${t === v}">${l}</button>`).join("")}</div>
     ${f ? `<div class="panel" style="margin-top:6px"><b>${esc(f.judul)}</b><ul style="margin:6px 0 0;padding-left:18px">${f.tugas.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><a class="hint" href="/psikotes/metode/">Lihat rencana lengkap &rarr;</a></div>` : ""}
@@ -60,6 +60,7 @@ function render(list) {
     h += `<div class="panel"><h2>Paket hari ini · ${esc(kini.judul)}</h2><p class="hint" style="margin:0 0 8px">${Object.keys(kini.subtes).length} subtes · ${kini.jumlah} butir · ${s.sel ? `${s.sel}/${s.total} subtes selesai` : "belum dimulai"}</p>
       <div class="bar-prog"><i style="width:${pct(s.sel, s.total)}%"></i></div><div class="cta" style="margin-top:12px"><a class="btn spark" href="/psikotes/paket/${kini.id}/">${s.sel ? (s.sel >= s.total ? "Lihat hasil" : "Lanjutkan simulasi") : "Mulai simulasi penuh"}</a><a class="btn" href="/psikotes/latihan/">Latihan bebas</a><a class="btn" href="/psikotes/materi/">Materi</a></div></div>`;
   }
+  h += menuProgram();
   const fk = fokus(per);
   h += `<div class="panel"><h2>Fokus hari ini</h2>${adaData ? "" : '<p class="hint">Belum ada data. Kerjakan simulasi penuh pertama sebagai diagnostik; setelah itu bagian ini menunjukkan subtes yang paling perlu diasah.</p>'}
     <div class="kartu-grid">${fk.map((x) => `<a class="kartu" href="/psikotes/latihan/?s=${x.s.kode}&mode=${x.mode || "latihan"}"><span class="tag ${x.mode === "tempo" ? "spark" : ""}">${x.mode === "tempo" ? "drill tempo" : "drill latihan"}</span><b>${esc(x.s.nama)}</b><p>${esc(x.alasan)}</p></a>`).join("")}</div></div>`;
@@ -78,11 +79,25 @@ function render(list) {
     let b = 0, n = 0; Object.values(r).forEach((x) => { if (x.b != null) { b += x.b; n += x.n; } });
     return `<a class="pk" href="/psikotes/paket/${p.id}/"><span class="t">${esc(p.judul)}</span><span class="mono">${s.sel}/${s.total}</span><span class="s">${p.jumlah} butir${n ? ` · kognitif ${b}/${n} benar (${pct(b, n)}%)` : ""}</span><span class="bar-prog"><i style="width:${pct(s.sel, s.total)}%"></i></span></a>`;
   }).join("") || '<p class="hint">Belum ada paket.</p>'}</div>
-  <p class="foot">Paket baru terbit setiap pagi sekitar pukul 04.00 WITA sampai 2 Desember 2026. Progres tersimpan di browser yang Anda pakai.</p></main>` + kaki();
+  <p class="foot">Paket simulasi harian terbit 19 November – 2 Desember 2026. Progres tersimpan di browser yang Anda pakai.</p></main>` + kaki();
   app.innerHTML = h;
 }
+// Menu program (dulu di laman depan): materi, latihan bebas, metode, akun, dan Akses Penuh.
+function menuProgram() {
+  const a = akun(), pw = paywall(), ak = bacaAkses() || {};
+  const kartu = [["/psikotes/materi/", "buku", "Materi", "Konsep, contoh terbahas, dan coba soal per subtes.", "baru"],
+    ["/psikotes/latihan/", "jam", "Latihan bebas", "Pilih subtes, jumlah soal, dan tempo.", ""],
+    ["/psikotes/metode/", "rute", "Metode belajar", "Siklus ukur–asah dan rencana sampai hari H.", ""],
+    ["/akun/", "orang", a ? "Akun saya" : "Masuk / Daftar", a ? "Progres tersinkron di semua perangkat." : "Akun gratis untuk menyimpan progres.", a ? "" : "gratis"]];
+  return `<div class="menu-grid">${kartu.map(([href, ik, t, d, tg]) => `<a class="menu-kartu" href="${href}"><span class="mk-atas"><span class="mk-ikon">${IKON[ik]}</span>${tg ? `<span class="tag${tg === "baru" ? " spark" : ""}">${tg}</span>` : ""}</span><b>${t}</b><span class="mk-sub">${d}</span></a>`).join("")}</div>`
+    + (pw && !penuh() ? `<a class="pita aksen" href="/akses/"><span class="mk-ikon">${IKON.bintang}</span><span class="pita-teks"><b>Akses Penuh · ${rupiah(ak.harga || 10000)}</b><span>Semua arsip paket dan latihan tanpa batas, sekali bayar sampai ${tglPendek(ak.batas)}.</span></span><span class="pita-panah" aria-hidden="true">→</span></a>` : "");
+}
+
+// Catatan kaki: halaman program psikotes menyebut format UPKP; halaman umum memakai catatan umum.
 export function kaki() {
-  return `<footer class="situs"><div class="wrap">Whetio · Asah sedikit, tajam tiap hari. · Soal disusun orisinal mengikuti format psikotes UPKP; bukan materi resmi BPPK. · <button type="button" class="tautan" data-saran>Kritik &amp; saran</button> · <a href="/tip/">Traktir Whetio di Trakteer</a> · <a href="/privasi/">Privasi</a></div></footer>`;
+  const psikotes = typeof location !== "undefined" && /^\/(psikotes|akses)\//.test(location.pathname);
+  const catatan = psikotes ? "Soal disusun orisinal mengikuti format psikotes UPKP; bukan materi resmi BPPK." : "Soal disusun orisinal mengikuti format ujian aslinya; bukan materi resmi penyelenggara ujian.";
+  return `<footer class="situs"><div class="wrap">Whetio · Asah sedikit, tajam tiap hari. · ${catatan} · <button type="button" class="tautan" data-saran>Kritik &amp; saran</button> · <a href="/tip/">Traktir Whetio di Trakteer</a> · <a href="/privasi/">Privasi</a></div></footer>`;
 }
 
 if (app && app.dataset.halaman === "beranda") {

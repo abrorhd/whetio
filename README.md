@@ -3,14 +3,18 @@
 **Asah sedikit, tajam tiap hari.** Latihan ujian harian yang singkat, berwaktu, dan terukur.
 Maskot: burung pelatuk — mematuk rutin, cepat, tepat sasaran.
 
-Program pertama: **Siap Psikotes** (psikotes UPKP Kemenkeu 2026) di `/psikotes/`.
+Whetio adalah situs persiapan ujian dengan beberapa program. Laman depan hanya berisi daftar program; menu khusus tiap program (materi, latihan, metode, Akses Penuh) ada di laman programnya.
+
+- **Persiapan Psikotes UPKP 2026** (psikotes UPKP Kemenkeu) di `/psikotes/`.
+- **Persiapan IELTS/TOEFL** di `/ielts-toefl/`: segera hadir.
 
 ## Isi situs
 
 | Path | Isi |
 | --- | --- |
-| `/` | Halaman depan Whetio |
-| `/psikotes/` | Beranda Siap Psikotes: pilih tanggal ujian (30 Nov – 2 Des), paket hari ini, fokus latihan, progres |
+| `/` | Laman depan Whetio: daftar program (Psikotes UPKP 2026, IELTS/TOEFL segera hadir), traktir, kritik & saran |
+| `/psikotes/` | Laman Persiapan Psikotes UPKP 2026: pilih tanggal ujian (30 Nov – 2 Des), paket hari ini, menu program (Materi, Latihan bebas, Metode, Akun, Akses Penuh), fokus latihan, progres, semua paket |
+| `/ielts-toefl/` | Persiapan IELTS/TOEFL: pemberitahuan "segera hadir" |
 | `/psikotes/paket/<tanggal>/` | Simulasi penuh 11 subtes (mode simulasi berwaktu / latihan bebas), tab Kunci dan Rekap |
 | `/psikotes/latihan/` | Latihan bebas tanpa batas: pilih subtes, jumlah soal, tempo 150/100/80% |
 | `/psikotes/metode/` | Metode belajar, teknik per subtes, panduan kepribadian, rencana harian sampai hari H |

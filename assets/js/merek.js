@@ -44,6 +44,19 @@ export function pelatuk(mood = "fokus", kelas = "") {
 </svg>`;
 }
 
+// Ikon garis untuk kartu program dan menu (laman depan dan laman program).
+const ik = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const IKON = {
+  target: ik('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
+  bahasa: ik('<path d="M4 5.5h10.5a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3H4A1.5 1.5 0 0 1 2.5 13V7A1.5 1.5 0 0 1 4 5.5z"/><path d="M6.5 12l2-4.5 2 4.5M7.2 10.5h2.6"/><path d="M18 9.5h2A1.5 1.5 0 0 1 21.5 11v5a1.5 1.5 0 0 1-1.5 1.5h-.5v2.5l-3-2.5H13a1.5 1.5 0 0 1-1.5-1.5"/>'),
+  buku: ik('<path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5z"/><path d="M12 6.5v13"/>'),
+  jam: ik('<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M9.5 3h5M12 3v3.5M18.2 7.3l1.3-1.3"/>'),
+  rute: ik('<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>'),
+  orang: ik('<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.2-3.6 3.9-5.5 7.2-5.5s6 1.9 7.2 5.5"/>'),
+  bintang: ik('<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
+  kopi: ik('<path d="M4.5 9.5h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M15.5 10.5h1.3a2.6 2.6 0 0 1 0 5.2h-1.6M8 3.5c-.7.9.7 1.8 0 2.8M11.5 3.5c-.7.9.7 1.8 0 2.8"/>'),
+};
+
 export function ubahMood(el, mood) { if (el && el.dataset.mood !== mood) el.dataset.mood = mood; }
 function sementara(el, mood, ms) {
   if (!el._asal) el._asal = el.dataset.mood;

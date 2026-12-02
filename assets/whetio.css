@@ -389,6 +389,14 @@ svg.pelatuk.anim-masuk{animation:pl-masuk .6s cubic-bezier(.2,.8,.3,1.2) both}
 .pita-teks span{font-size:12.5px;color:var(--muted)}
 .pita-panah{color:var(--muted);font-weight:700}
 .program-utama+.menu-grid{margin-top:10px}
+.program-daftar{display:grid;gap:10px}
+.program-utama.segera{border:1.5px dashed var(--line);background:var(--surface)}
+.program-utama.segera:hover{border-color:var(--accent)}
+.program-utama.segera .pu-ikon{background:var(--accent-soft);color:var(--accent)}
+.program-utama.segera .pu-aksi{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.segera-hadir h1{font-size:26px;margin:10px 0 4px}
+.segera-hadir .hint{font-size:14px}
+.panel+.menu-grid{margin-top:14px}
 .pita+.panel{margin-top:22px}
 .kotak-bawah{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-4px 0 14px}
 .kotak-info{display:flex;flex-direction:column;gap:3px;text-align:left;padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}

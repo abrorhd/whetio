@@ -17,9 +17,13 @@ function baca(k) { try { const r = localStorage.getItem(k); return r ? JSON.pars
 function tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 let kbAktif = null; // satu pendengar papan ketik per halaman
 
+// Halaman di dalam program Persiapan Psikotes memakai menu program; halaman lain memakai menu daftar program.
+const MENU_PSIKOTES = ["psikotes", "materi", "latihan", "metode", "akses"];
 export function kepalaSitus(aktif) {
   const pw = paywall(), pn = penuh();
-  const nav = [["/psikotes/", "Persiapan Psikotes", "psikotes"], ["/psikotes/materi/", "Materi", "materi"], ["/psikotes/latihan/", "Latihan bebas", "latihan"], ["/psikotes/metode/", "Metode", "metode"], ...(pw && !pn ? [["/akses/", "Akses Penuh", "akses"]] : []), ["/tip/", "Traktir", "tip"]];
+  const nav = MENU_PSIKOTES.includes(aktif)
+    ? [["/psikotes/", "Psikotes UPKP", "psikotes"], ["/psikotes/materi/", "Materi", "materi"], ["/psikotes/latihan/", "Latihan bebas", "latihan"], ["/psikotes/metode/", "Metode", "metode"], ...(pw && !pn ? [["/akses/", "Akses Penuh", "akses"]] : []), ["/tip/", "Traktir", "tip"]]
+    : [["/psikotes/", "Psikotes UPKP", "psikotes"], ["/ielts-toefl/", "IELTS/TOEFL", "ielts"], ["/tip/", "Traktir", "tip"]];
   const a = akun(), inisial = a && a.email ? esc(a.email[0].toUpperCase()) : "";
   const tombol = a ? `<a class="akun-pil masuk" href="/akun/"${aktif === "akun" ? ' aria-current="page"' : ""} title="${esc(a.email)}${pw && pn ? " · Akses Penuh" : ""}"><span class="avatar">${inisial}</span>Akun${pw && pn ? '<span class="bintang" aria-label="Akses Penuh">★</span>' : ""}</a>`
     : `<a class="akun-pil" href="/akun/"${aktif === "akun" ? ' aria-current="page"' : ""}>Masuk</a>`;
