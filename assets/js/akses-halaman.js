@@ -38,7 +38,7 @@ function isi() {
       : `<p>${v.sibuk ? "Menyiapkan kode pembayaran…" : `<button class="btn pri" data-aksi="kode">Buat kode pembayaran</button>`}</p>`}
     ${kode && a.tautan ? `<a class="btn spark besar" href="${esc(a.tautan)}" target="_blank" rel="noopener" data-aksi="trakteer">${v.tersalin ? "Kode tersalin ✓ · buka Trakteer lagi" : "Salin kode &amp; buka Trakteer"}</a>` : ""}
     <ol class="alur">
-      <li><span><b>Tempel kode</b> di kolom <i>pesan</i> Trakteer, jumlah <b>1 unit (${harga})</b>.</span></li>
+      <li><span><b>Tempel kode</b> di kolom <i>pesan</i> Trakteer, jumlah <b>1 unit (${harga})</b>. Tidak perlu punya akun Trakteer.</span></li>
       <li><span><b>Pilih QRIS</b>, lalu scan kodenya dengan aplikasi m-banking atau e-wallet apa pun. Bisa juga pilih e-wallet atau transfer bank.</span></li>
       <li><span><b>Kembali ke halaman ini.</b> Akses terbuka otomatis, biasanya kurang dari satu menit.</span></li>
     </ol>
