@@ -27,9 +27,21 @@ a{color:var(--accent)} button{font:inherit;color:inherit}
 .topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap;padding-block:6px}
 .merek{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px;letter-spacing:-.02em}
 .merek .logo{color:var(--accent)}
-.topbar .menu{display:flex;gap:2px;margin-left:auto}
-.topbar .menu a{text-decoration:none;color:var(--muted);font-weight:600;font-size:13.5px;padding:7px 11px;border-radius:999px;white-space:nowrap}
-.topbar .menu a[aria-current="page"],.topbar .menu a:hover{background:var(--accent-soft);color:var(--accent)}
+.topbar-kanan{margin-left:auto;display:flex;align-items:center;gap:8px}
+.burger{position:relative}
+.burger>summary{list-style:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.burger>summary::-webkit-details-marker,.burger-sub>summary::-webkit-details-marker{display:none}
+.burger>summary:hover,.burger[open]>summary{border-color:var(--accent);color:var(--accent)}
+.burger-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:min(330px,calc(100vw - 32px));display:grid;gap:2px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 14px 34px -14px rgba(23,32,43,.45)}
+.burger-panel a,.burger-sub>summary{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;cursor:pointer;list-style:none}
+.burger-panel a:hover,.burger-sub>summary:hover,.burger-panel a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+.burger-sub>summary.aktif{color:var(--accent)}
+.burger-sub>summary .panah{margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.burger-sub[open]>summary .panah{transform:translateY(2px) rotate(-135deg)}
+.burger-sub{display:grid;gap:2px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.burger-sub a{padding-left:24px;font-weight:600;font-size:14px}
+.burger-sub a .tag{margin-left:auto;flex:none}
+@media (prefers-color-scheme:dark){.burger-panel{box-shadow:0 14px 34px -14px rgba(0,0,0,.8)}}
 .akun-pil{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:13.5px;padding:7px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);white-space:nowrap}
 .akun-pil.masuk{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:4px 12px 4px 4px}
 .akun-pil .avatar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--crest);color:#fff;font-size:13px}
@@ -468,8 +480,6 @@ details.langkah[open] summary{margin-bottom:6px}
 @media (max-width:720px) and (min-width:641px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .topbar .wrap{justify-content:space-between}
-  .topbar .menu{order:3;width:100%;margin:0 0 0 -10px;overflow-x:auto;scrollbar-width:none}.topbar .menu::-webkit-scrollbar{display:none}
-  .topbar .menu a{font-size:13px;padding:6px 10px}
   .ajak-masuk{flex-wrap:wrap}.ajak-masuk .btn{width:100%}
   .hasil-atas{flex-direction:column}.gelembung::before{left:50%;top:-8px;transform:translateX(-50%) rotate(135deg)}
   .run-top .nm{min-width:0;font-size:14px}

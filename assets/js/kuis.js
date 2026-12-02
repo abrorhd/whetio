@@ -17,17 +17,31 @@ function baca(k) { try { const r = localStorage.getItem(k); return r ? JSON.pars
 function tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 let kbAktif = null; // satu pendengar papan ketik per halaman
 
-// Halaman di dalam program Persiapan Psikotes memakai menu program; halaman lain memakai menu daftar program.
-const MENU_PSIKOTES = ["psikotes", "materi", "latihan", "metode", "akses"];
+// Menu atas: tombol garis tiga berisi Persiapan (submenu daftar program), Materi, Metode, dan Traktir.
+// Kode aktif: psikotes, ielts, materi, metode, tip; latihan dan akses termasuk bagian program psikotes.
+const PROGRAM_MENU = [["/psikotes/", "Persiapan Psikotes UPKP 2026", ["psikotes", "latihan", "akses"]], ["/ielts-toefl/", "Persiapan IELTS/TOEFL", ["ielts"], "Segera hadir"]];
+const menuKini = { buka: false, sub: null }; // keadaan buka/tutup dipertahankan saat halaman dirender ulang
+const GARIS_TIGA = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 export function kepalaSitus(aktif) {
   const pw = paywall(), pn = penuh();
-  const nav = MENU_PSIKOTES.includes(aktif)
-    ? [["/psikotes/", "Psikotes UPKP", "psikotes"], ["/psikotes/materi/", "Materi", "materi"], ["/psikotes/latihan/", "Latihan bebas", "latihan"], ["/psikotes/metode/", "Metode", "metode"], ...(pw && !pn ? [["/akses/", "Akses Penuh", "akses"]] : []), ["/tip/", "Traktir", "tip"]]
-    : [["/psikotes/", "Psikotes UPKP", "psikotes"], ["/ielts-toefl/", "IELTS/TOEFL", "ielts"], ["/tip/", "Traktir", "tip"]];
+  const kini = (ks) => (ks[0] === aktif ? ' aria-current="page"' : ks.includes(aktif) ? ' aria-current="true"' : "");
+  const diProgram = PROGRAM_MENU.some(([, , ks]) => ks.includes(aktif));
+  const subBuka = menuKini.sub == null ? diProgram : menuKini.sub;
+  const menu = `<details class="burger" data-menu="utama"${menuKini.buka ? " open" : ""}><summary aria-label="Menu" title="Menu">${GARIS_TIGA}</summary><nav class="burger-panel" aria-label="Menu utama">
+    <details class="burger-sub" data-menu="persiapan"${subBuka ? " open" : ""}><summary${diProgram ? ' class="aktif"' : ""}>Persiapan<span class="panah" aria-hidden="true"></span></summary>${PROGRAM_MENU.map(([h, t, ks, tag]) => `<a href="${h}"${kini(ks)}><span>${t}</span>${tag ? `<span class="tag o">${tag}</span>` : ""}</a>`).join("")}</details>
+    <a href="/psikotes/materi/"${kini(["materi"])}>Materi</a><a href="/psikotes/metode/"${kini(["metode"])}>Metode</a><a href="/tip/"${kini(["tip"])}>Traktir</a></nav></details>`;
   const a = akun(), inisial = a && a.email ? esc(a.email[0].toUpperCase()) : "";
   const tombol = a ? `<a class="akun-pil masuk" href="/akun/"${aktif === "akun" ? ' aria-current="page"' : ""} title="${esc(a.email)}${pw && pn ? " · Akses Penuh" : ""}"><span class="avatar">${inisial}</span>Akun${pw && pn ? '<span class="bintang" aria-label="Akses Penuh">★</span>' : ""}</a>`
     : `<a class="akun-pil" href="/akun/"${aktif === "akun" ? ' aria-current="page"' : ""}>Masuk</a>`;
-  return `<header class="topbar"><div class="wrap"><a class="merek" href="/">${logo(34)}<span>Whetio</span></a><nav class="menu">${nav.map(([h, t, k]) => `<a href="${h}"${k === aktif ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>${tombol}</div></header>`;
+  return `<header class="topbar"><div class="wrap"><a class="merek" href="/">${logo(34)}<span>Whetio</span></a><span class="topbar-kanan">${tombol}${menu}</span></div></header>`;
+}
+// Menu ditutup saat klik di luar atau tombol Escape; keadaan buka/tutup dicatat agar tidak hilang saat render ulang.
+if (typeof document !== "undefined" && !window.__menuWhetio) {
+  window.__menuWhetio = true;
+  const terbuka = () => document.querySelector('details[data-menu="utama"][open]');
+  document.addEventListener("toggle", (e) => { const m = e.target && e.target.dataset ? e.target.dataset.menu : null; if (m === "utama") menuKini.buka = e.target.open; else if (m === "persiapan") menuKini.sub = e.target.open; }, true);
+  document.addEventListener("click", (e) => { const d = terbuka(); if (d && !d.contains(e.target)) d.open = false; });
+  document.addEventListener("keydown", (e) => { const d = terbuka(); if (e.key === "Escape" && d) { d.open = false; d.querySelector("summary").focus(); } });
 }
 
 export function mulai(app, paket, opsi = {}) {
