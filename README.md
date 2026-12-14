@@ -6,14 +6,16 @@ Maskot: burung pelatuk — mematuk rutin, cepat, tepat sasaran.
 Whetio adalah situs persiapan ujian dengan beberapa program. Laman depan hanya berisi daftar program; menu khusus tiap program (materi, latihan, metode, Akses Penuh) ada di laman programnya.
 
 - **Persiapan Psikotes UPKP 2026** (psikotes UPKP Kemenkeu) di `/psikotes/`.
+- **Program Persiapan CPNS** di `/cpns/`: segera hadir.
 - **Persiapan IELTS/TOEFL** di `/ielts-toefl/`: segera hadir.
 
 ## Isi situs
 
 | Path | Isi |
 | --- | --- |
-| `/` | Laman depan Whetio: daftar program (Psikotes UPKP 2026, IELTS/TOEFL segera hadir), traktir, kritik & saran |
+| `/` | Laman depan Whetio: daftar program (Psikotes UPKP 2026; CPNS dan IELTS/TOEFL segera hadir), traktir, kritik & saran |
 | `/psikotes/` | Laman Persiapan Psikotes UPKP 2026: pilih tanggal ujian (30 Nov – 2 Des), paket hari ini, menu program (Materi, Latihan bebas, Metode, Akun, Akses Penuh), fokus latihan, progres, semua paket |
+| `/cpns/` | Program Persiapan CPNS: pemberitahuan "segera hadir" |
 | `/ielts-toefl/` | Persiapan IELTS/TOEFL: pemberitahuan "segera hadir" |
 | `/psikotes/paket/<tanggal>/` | Simulasi penuh 11 subtes (mode simulasi berwaktu / latihan bebas), tab Kunci dan Rekap |
 | `/psikotes/latihan/` | Latihan bebas tanpa batas: pilih subtes, jumlah soal, tempo 150/100/80% |
