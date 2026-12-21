@@ -6,16 +6,19 @@ Maskot: burung pelatuk — mematuk rutin, cepat, tepat sasaran.
 Whetio adalah situs persiapan ujian dengan beberapa program. Laman depan hanya berisi daftar program; menu khusus tiap program (materi, latihan, metode, Akses Penuh) ada di laman programnya.
 
 - **Persiapan Psikotes UPKP 2026** (psikotes UPKP Kemenkeu) di `/psikotes/`.
-- **Program Persiapan CPNS** di `/cpns/`: segera hadir.
+- **Program Persiapan CPNS 2026** di `/cpns/`: simulasi SKD CAT, drill TWK/TIU/TKP, dan materi subbab bervideo.
 - **Persiapan IELTS/TOEFL** di `/ielts-toefl/`: segera hadir.
 
 ## Isi situs
 
 | Path | Isi |
 | --- | --- |
-| `/` | Laman depan Whetio: daftar program (Psikotes UPKP 2026; CPNS dan IELTS/TOEFL segera hadir), traktir, kritik & saran |
+| `/` | Laman depan Whetio: daftar program (Psikotes UPKP 2026, Persiapan CPNS; IELTS/TOEFL segera hadir), traktir, kritik & saran |
 | `/psikotes/` | Laman Persiapan Psikotes UPKP 2026: pilih tanggal ujian (30 Nov – 2 Des), paket hari ini, menu program (Materi, Latihan bebas, Metode, Akun, Akses Penuh), fokus latihan, progres, semua paket |
-| `/cpns/` | Program Persiapan CPNS: pemberitahuan "segera hadir" |
+| `/cpns/` | Hub Persiapan CPNS 2026: hitung mundur SKD, aturan & NAB 2026, peta materi TWK/TIU/TKP, jadwal nasional |
+| `/cpns/simulasi/` | Simulasi SKD CAT: 30 TWK + 35 TIU + 45 TKP, 100 menit, ragu-ragu, peringatan nomor kosong, skor per subtes, cek NAB per formasi, pembahasan. Progres di localStorage |
+| `/cpns/drill/` | Drill per subtes/topik dengan pembahasan langsung (`?sub=twk\|tiu\|tkp&topik=…&mulai=1`) |
+| `/cpns/materi/<subbab>/` | Subbab bervideo (narasi Gemini TTS) + materi tiga gaya + 5 soal: `ham-uud-1945`, `sejarah-pancasila`, `deret-angka`, `tkp-pelayanan-publik` |
 | `/ielts-toefl/` | Persiapan IELTS/TOEFL: pemberitahuan "segera hadir" |
 | `/psikotes/paket/<tanggal>/` | Simulasi penuh 11 subtes (mode simulasi berwaktu / latihan bebas), tab Kunci dan Rekap |
 | `/psikotes/latihan/` | Latihan bebas tanpa batas: pilih subtes, jumlah soal, tempo 150/100/80% |
@@ -79,3 +82,10 @@ Block Pattern memakai pola 6×6 (kuadran 3×3, sel segitiga dan setengah) dengan
 
 Cloudflare Workers (Workers Builds, terhubung ke repo): setiap push ke `main` dideploy dengan `npx wrangler deploy` ke https://whetio.com. `worker.js` + `server/adapter.js` menjalankan handler `api/*.js`; aset statis dari root (pengecualian di `.assetsignore`, header di `_headers`). Variabel: `DATABASE_URL` (secret), `NEON_AUTH_BASE_URL`, `ADMIN_EMAILS`, nanti `TRAKTEER_WEBHOOK_TOKEN` (secret) dan `TRAKTEER_URL`.
 `whetio.vercel.app` hanya pengalih ke whetio.com (vercel.json). Laporan soal masuk ke `/admin/`.
+
+## Program Persiapan CPNS
+
+- Mesin: `cpns/js/cat.js` (drill + simulasi), `cpns/js/tiu.js` (generator TIU: deret, hitung cepat, perbandingan kuantitatif, ditambah silogisme dan aritmetika sosial dari `assets/js/gen/`), gaya `cpns/cpns.css`.
+- Bank soal orisinal: `cpns/bank/twk.js` (TWK), `cpns/bank/tkp.js` (TKP enam pilar 2026, nilai opsi 1–5), `cpns/bank/analogi.js` (analogi TIU).
+- Subbab materi: `cpns/materi/materi.css` dan `materi.js` (kartu balik + dek latihan) dipakai semua halaman subbab; `video.mp4` dan `poster.jpg` ada di folder subbab.
+- NAB SKD 2026 (KepmenPANRB 674/2026): umum TWK ≥ 65, TIU ≥ 80, TKP ≥ 166; cum laude total ≥ 311 dan TIU ≥ 85; disabilitas dan Putra/Putri Papua total ≥ 286 dan TIU ≥ 60.

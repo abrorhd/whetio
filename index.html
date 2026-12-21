@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Whetio — Asah sedikit, tajam tiap hari</title>
-<meta name="description" content="Whetio: latihan persiapan ujian harian yang singkat dan presisi. Program: Persiapan Psikotes UPKP 2026, serta Persiapan CPNS dan IELTS/TOEFL (segera hadir).">
+<meta name="description" content="Whetio: latihan persiapan ujian harian yang singkat dan presisi. Program: Persiapan Psikotes UPKP 2026, Persiapan CPNS (simulasi SKD, drill, materi), serta IELTS/TOEFL (segera hadir).">
 <meta name="theme-color" content="#1F4E5F">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,12 +23,14 @@ import { kaki } from "/assets/js/beranda.js";
 import { tglUjian, sisaHari, teksTgl } from "/assets/js/rencana.js";
 import { akun } from "/assets/js/sinkron.js";
 import { paywall, muatAkses } from "/assets/js/akses.js";
+// SKD CPNS 2026 dimulai 2 Feb 2027 (WIB).
+const skdStatus = () => { const h = Math.ceil((Date.UTC(2027, 1, 1, 17) - Date.now()) / 864e5); return h > 0 ? `SKD H-${h} · 2 Feb 2027` : h > -20 ? "SKD 2–21 Feb 2027" : "SKD CPNS 2026"; };
 const PROGRAM = () => {
   const t = tglUjian(), h = sisaHari(t);
   const status = t == null ? "30 Nov – 2 Des 2026" : h > 0 ? `H-${h} · ${teksTgl(t)}` : h === 0 ? "Hari ini psikotes!" : "Psikotes sudah lewat";
   return [
     { href: "/psikotes/", ikon: "target", tag: status, judul: "Persiapan Psikotes UPKP 2026", sub: "Simulasi penuh 11 subtes, materi, latihan bebas, dan rencana belajar sampai hari H.", aksi: "Buka" },
-    { href: "/cpns/", ikon: "buku", tag: "Segera hadir", judul: "Program Persiapan CPNS", sub: "Latihan untuk seleksi CPNS. Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
+    { href: "/cpns/", ikon: "buku", tag: skdStatus(), judul: "Program Persiapan CPNS", sub: "Simulasi SKD CAT 110 soal, drill TWK/TIU/TKP dengan pembahasan, dan materi bervideo.", aksi: "Buka" },
     { href: "/ielts-toefl/", ikon: "bahasa", tag: "Segera hadir", judul: "Persiapan IELTS/TOEFL", sub: "Latihan bahasa Inggris untuk tes IELTS dan TOEFL. Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
   ];
 };

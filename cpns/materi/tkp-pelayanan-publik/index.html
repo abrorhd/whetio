@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TKP Pelayanan Publik: Pola Jawaban Bernilai 5 · Persiapan CPNS · Whetio</title>
+<meta name="description" content="Materi TKP SKD CPNS pilar pelayanan publik: hitungan nilai ambang batas 166, empat ciri jawaban bernilai 5, tanda nilai rendah, video bernarasi, dan 5 soal latihan dengan nilai tiap opsi.">
+<meta name="theme-color" content="#1F4E5F">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/whetio.css">
+<link rel="stylesheet" href="/cpns/materi/materi.css">
+</head>
+<body>
+<div id="app"><p class="muat">Memuat…</p></div>
+<script type="module">
+// Subbab TKP: pelayanan publik. Teks dan soal ditulis orisinal oleh Whetio.
+import { kepalaSitus } from "/assets/js/kuis.js";
+import { kaki } from "/assets/js/beranda.js";
+import { pelatuk } from "/assets/js/merek.js";
+import { pelatukDepan } from "../pelatuk-depan.js";
+import { bagianLatihan, aktifkan } from "../materi.js";
+
+// Soal TKP: k = opsi bernilai 5, nilai = nilai tiap opsi.
+const SOAL = [
+  { q: "Anda bertugas di meja informasi. Seorang warga menanyakan layanan yang ditangani unit lain di gedung yang sama. Sikap Anda …",
+    o: ["Menjelaskan bahwa itu bukan urusan meja informasi", "Memintanya mencari sendiri di situs web kantor", "Mengantarnya atau menghubungkannya langsung ke petugas unit itu dan memastikan ia terlayani", "Memberikan nomor telepon unit itu", "Menunjukkan arah ruangan unit itu"],
+    nilai: [1, 2, 5, 4, 3], k: 2,
+    e: "Nilai 5 memastikan warga benar-benar terlayani, bukan sekadar diarahkan. Memberi nomor (4) dan menunjukkan arah (3) masih membantu, tetapi tidak tuntas." },
+  { q: "Seorang warga sudah dua kali salah mengisi formulir karena isiannya rumit. Sikap Anda …",
+    o: ["Menyuruhnya datang lagi bersama keluarga", "Mendampinginya mengisi, lalu mengusulkan formulir yang lebih sederhana kepada atasan", "Mengisikan formulir itu untuknya tanpa penjelasan", "Memberinya contoh formulir yang sudah terisi", "Memintanya mengisi ulang sampai benar"],
+    nilai: [1, 5, 3, 4, 2], k: 1,
+    e: "Nilai 5 menyelesaikan masalah hari ini sekaligus memperbaiki layanan ke depan. Mengisikan tanpa penjelasan (3) membantu sesaat, tetapi warga tidak belajar dan masalahnya berulang." },
+  { q: "Seorang pejabat dari instansi lain meminta layanannya didahulukan tanpa mengantre. Sikap Anda …",
+    o: ["Mendahulukannya karena ia pejabat", "Memintanya menunggu di ruang khusus lalu mendahulukannya", "Melaporkan permintaannya kepada atasan", "Menjelaskan dengan sopan bahwa semua dilayani sesuai nomor antrean, lalu melayaninya saat gilirannya", "Mempersilakannya meminta izin kepada pengantre lain"],
+    nilai: [1, 2, 3, 5, 4], k: 3,
+    e: "Pelayanan publik memperlakukan semua orang sama. Nilai 5 tetap sopan dan tegas pada prosedur. Perlakuan istimewa karena jabatan bernilai rendah." },
+  { q: "Setelah urusannya selesai, seorang warga memberi amplop berisi uang sebagai tanda terima kasih. Sikap Anda …",
+    o: ["Menolak dengan sopan dan menjelaskan bahwa layanan ini tidak dipungut imbalan", "Menerimanya karena layanan sudah selesai", "Menerimanya lalu melaporkannya sebagai gratifikasi sesuai ketentuan", "Menolaknya dengan nada keras", "Menyarankan agar ia memberi makanan saja"],
+    nilai: [5, 1, 4, 3, 2], k: 0,
+    e: "Menolak sejak awal adalah yang terbaik. Melaporkan gratifikasi (4) memang sesuai aturan, tetapi lebih baik pemberian itu tidak diterima sama sekali. Menolak dengan kasar (3) tetap merusak kualitas layanan." },
+  { q: "Anda mendengar keluhan warga bahwa rekan di loket sebelah sering bersikap ketus. Sikap Anda …",
+    o: ["Membiarkannya karena bukan urusan saya", "Menegurnya di depan warga", "Meminta maaf kepada warga atas nama rekan", "Langsung melaporkannya kepada atasan", "Menyampaikan masukan secara pribadi kepada rekan itu, dan melapor ke atasan bila sikapnya tidak berubah"],
+    nilai: [1, 2, 3, 4, 5], k: 4,
+    e: "Nilai 5 menyelesaikan masalah lewat jalur yang paling tepat: bicara langsung dulu, lalu eskalasi bila perlu. Menegur di depan warga (2) mempermalukan rekan dan mengganggu layanan." },
+];
+const PILAR = [["PP", "Pelayanan publik"], ["JK", "Jejaring kerja"], ["SB", "Sosial budaya"], ["TIK", "Teknologi informasi dan komunikasi"], ["PR", "Profesionalisme"], ["AR", "Anti radikalisme"]];
+
+document.getElementById("app").innerHTML = kepalaSitus("cpns") + `<main class="wrap">
+  <div class="remah"><a href="/cpns/">Persiapan CPNS</a> › TKP › Pelayanan publik</div>
+
+  <section class="sek g-b h-hero">
+    <div class="pd" aria-hidden="true">${pelatukDepan("lambai")}</div>
+    <div class="lbl-bab">Persiapan CPNS · TKP · Pelayanan publik</div>
+    <h1>Pola jawaban <span>bernilai 5</span></h1>
+    <p style="margin:0;font-weight:600">TKP pilar pelayanan publik</p>
+    <div class="h-meta"><span>Video bernarasi ±3 menit</span><span>Baca ±5 menit</span><span>5 soal latihan</span></div>
+    <div class="vid"><video controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+    <p style="margin:14px 0 0;font-size:14.5px;line-height:1.5">Di TKP tidak ada jawaban yang benar atau salah. Setiap pilihan bernilai 1 sampai 5, dan tugas Anda adalah menemukan pilihan bernilai 5 sesering mungkin. Polanya bisa dipelajari.</p>
+    <div class="daun3"><div><b>45</b>soal TKP di SKD</div><div><b>166</b>ambang batas formasi umum</div><div><b>3,7</b>rata-rata minimal per soal</div></div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka kecil" aria-hidden="true">166</div>
+    <div class="lbl-bab">Bagian 1 · Hitungan TKP</div>
+    <h2>Butuh rata-rata hampir <mark class="stab">4 per soal</mark></h2>
+    <div class="h-isi">
+      <div class="baris"><b class="th">225</b><span>Nilai maksimal TKP: 45 soal × 5.</span></div>
+      <div class="baris"><b class="th">166</b><span>Ambang batas TKP formasi umum, sekitar 74% dari nilai maksimal.</span></div>
+      <div class="baris"><b class="th">0</b><span>Nilai soal yang dikosongkan. Jawaban paling lemah pun masih bernilai 1.</span></div>
+      <div class="kotak-a"><div class="jd" style="color:#D64534">CONTOH HITUNGAN</div>30 soal bernilai 4 dan 15 soal bernilai 3 menghasilkan 120 + 45 = <b>165</b>. Masih kurang satu poin. Artinya sebagian besar jawaban Anda harus bernilai 4 atau 5.</div>
+    </div>
+  </section>
+
+  <section class="sek g-b">
+    <div class="lbl-bab">Bagian 2 · Ciri nilai 5</div>
+    <h2>Empat ciri <span>jawaban bernilai 5</span></h2>
+    <div class="h-peta">
+      <div class="daun"><b>1</b>Melayani langsung<span>Tidak melempar ke orang lain atau menyuruh kembali lain waktu.</span></div>
+      <div class="daun"><b>2</b>Tetap sesuai aturan<span>Ramah, tetapi tidak melanggar prosedur demi menyenangkan.</span></div>
+      <div class="daun"><b>3</b>Solusi yang tuntas<span>Masalah warga selesai, bukan sekadar dijawab.</span></div>
+      <div class="daun"><b>4</b>Semua diperlakukan sama<span>Tanpa membedakan jabatan, kenalan, suku, atau agama.</span></div>
+    </div>
+    <p style="margin:14px 0 6px">Pelayanan publik adalah satu dari enam pilar TKP 2026. Pola nilai 5 di pilar lain mirip: bertindak langsung, patuh aturan, dan berdampak luas.</p>
+    <div class="h-latih">${PILAR.map(([k, t]) => `<a class="btn kecil" href="/cpns/drill/?sub=tkp&topik=${k}&mulai=1">${t}</a>`).join("")}</div>
+  </section>
+
+  <section class="sek g-c">
+    <div class="lbl-bab">Bagian 3 · Kartu ingat</div>
+    <h2>Urutkan nilainya</h2>
+    <p style="margin:0">Tebak dulu nilai tiap pilihan, baru balik kartunya.</p>
+    <div class="tumpukan">
+      <div class="pd-c" aria-hidden="true">${pelatukDepan("fokus")}</div>
+      <div class="flip"><div class="dalam">
+        <div class="h-kartu muka">
+          <div class="atas"><span class="jenis biru">TEBAK DULU</span><span class="pojok">TKP · pelayanan publik</span></div>
+          <h3>Warga datang <span style="color:var(--spark)">5 menit sebelum loket tutup</span> dengan berkas yang kurang satu.</h3>
+          <ol style="margin:10px 0 0;padding-left:22px;list-style:upper-alpha;line-height:1.45;font-size:14.5px"><li>Menolak karena loket hampir tutup</li><li>Menerima berkas yang belum lengkap</li><li>Melayani dengan ramah, menjelaskan berkas yang kurang dan cara melengkapinya</li><li>Memintanya datang lagi besok tanpa penjelasan</li><li>Meminta rekan lain yang melayani</li></ol>
+          <div class="tombol"><button class="h-tbl utama" data-aksi="balik">Balik kartu</button></div>
+        </div>
+        <div class="h-kartu muka belakang">
+          <div class="atas"><span class="jenis hijau">NILAI</span><span class="pojok">TKP · pelayanan publik</span></div>
+          <div class="baris"><b class="th" style="color:#1E7548">5</b><span>Melayani dengan ramah, menjelaskan berkas yang kurang dan cara melengkapinya</span></div>
+          <div class="baris"><b class="th">4</b><span>Meminta rekan lain yang melayani</span></div>
+          <div class="baris"><b class="th">3</b><span>Memintanya datang lagi besok tanpa penjelasan</span></div>
+          <div class="baris"><b class="th">2</b><span>Menerima berkas yang belum lengkap (melanggar prosedur)</span></div>
+          <div class="baris"><b class="th" style="color:#B2343F">1</b><span>Menolak karena loket hampir tutup</span></div>
+          <div class="tombol"><button class="h-tbl" data-aksi="balik">↺ Balik lagi</button></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka kecil" aria-hidden="true">1·2</div>
+    <div class="lbl-bab">Bagian 4 · Tanda nilai rendah</div>
+    <h2>Kenali pilihan <mark class="stab">bernilai rendah</mark></h2>
+    <ul class="jebak">
+      <li>Menunda, menghindar, atau menyuruh kembali tanpa kejelasan.</li>
+      <li>Melempar tanggung jawab atau menyalahkan pihak lain.</li>
+      <li>Memberi perlakuan istimewa karena kenal atau karena jabatan.</li>
+      <li>Menerima imbalan di luar ketentuan.</li>
+      <li>Melanggar prosedur supaya warga senang.</li>
+    </ul>
+  </section>
+
+  <section class="sek g-a">
+    <div class="lbl-bab">Strategi</div>
+    <h2>Cara memilih dalam 30 detik</h2>
+    <ol class="h-langkah"><li>Coret dulu dua pilihan terburuk: yang menolak atau menghindar, dan yang melanggar aturan.</li><li>Dari sisanya, pilih yang Anda kerjakan <b>sendiri dan langsung</b> dalam kewenangan Anda.</li><li>Kalau dua pilihan sama-sama baik, pilih yang <b>paling tuntas</b> dan berdampak bagi layanan ke depan.</li><li>Jawab sebagai pegawai ideal menurut aturan, bukan sebagai diri Anda saat lelah.</li></ol>
+    <div class="pel-a" aria-hidden="true">${pelatuk("fokus")}</div>
+  </section>
+
+  ${bagianLatihan(SOAL, "5 soal TKP, satu kartu sekali jawab", { href: "/cpns/drill/?sub=tkp&topik=PP&mulai=1", teks: "Drill TKP: pelayanan publik" })}
+
+  <section class="sek g-b">
+    <div class="lbl-bab">Penutup</div>
+    <h2>Ingat ini</h2>
+    <div class="papan3">
+      <div><em>Layani langsung</em> sesuai kewenangan.</div>
+      <div><em>Solusi tuntas</em>, tetap patuh aturan.</div>
+      <div><em>Perlakukan sama</em> semua orang.</div>
+    </div>
+    <p class="h-slogan">Asah sedikit, tajam tiap hari.</p>
+  </section>
+
+  <p class="foot">Materi, video, narasi, dan soal ditulis orisinal oleh Whetio. Suara narasi dibuat dengan Gemini TTS. Nilai tiap pilihan disusun Whetio mengikuti pola penilaian TKP yang umum dan bukan kunci resmi BKN.</p>
+</main>` + kaki();
+
+aktifkan(document.getElementById("app"), SOAL);
+</script>
+</body>
+</html>

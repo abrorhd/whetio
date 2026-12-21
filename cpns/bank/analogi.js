@@ -1,0 +1,23 @@
+// Bank analogi verbal TIU (ditulis orisinal oleh Whetio). o[0] adalah kunci; urutan diacak saat ditampilkan.
+export const ANALOGI = [
+  { q: "DOKTER : RUMAH SAKIT = GURU : …", o: ["Sekolah", "Murid", "Buku", "Kapur", "Pelajaran"], e: "Dokter bekerja di rumah sakit; guru bekerja di sekolah (hubungan profesi–tempat kerja)." },
+  { q: "PANAS : API = DINGIN : …", o: ["Es", "Air", "Angin", "Hujan", "Malam"], e: "Panas adalah sifat api; dingin adalah sifat es." },
+  { q: "PENA : MENULIS = GUNTING : …", o: ["Memotong", "Kertas", "Tajam", "Besi", "Merobek"], e: "Pena alat untuk menulis; gunting alat untuk memotong (alat–fungsi)." },
+  { q: "BENIH : POHON = TELUR : …", o: ["Ayam", "Sarang", "Cangkang", "Kuning", "Menetas"], e: "Benih tumbuh menjadi pohon; telur menetas menjadi ayam (asal–hasil)." },
+  { q: "KAPTEN : KAPAL = PILOT : …", o: ["Pesawat", "Bandara", "Awak", "Langit", "Kokpit"], e: "Kapten mengemudikan kapal; pilot mengemudikan pesawat." },
+  { q: "SEMUT : SERANGGA = KUCING : …", o: ["Mamalia", "Ekor", "Hewan peliharaan", "Harimau", "Kumis"], e: "Semut termasuk serangga; kucing termasuk mamalia (anggota–golongan)." },
+  { q: "LAPAR : MAKAN = HAUS : …", o: ["Minum", "Air", "Gelas", "Kering", "Dahaga"], e: "Lapar diatasi dengan makan; haus diatasi dengan minum (kebutuhan–pemenuhan)." },
+  { q: "GELAP : TERANG = HEMAT : …", o: ["Boros", "Kikir", "Kaya", "Tabung", "Murah"], e: "Pasangan berlawanan makna: gelap–terang, hemat–boros." },
+  { q: "PETANI : CANGKUL = NELAYAN : …", o: ["Jala", "Laut", "Ikan", "Perahu", "Pantai"], e: "Alat kerja utama: petani dengan cangkul, nelayan dengan jala." },
+  { q: "KILOMETER : JARAK = KILOGRAM : …", o: ["Massa", "Panjang", "Timbangan", "Isi", "Waktu"], e: "Kilometer satuan jarak; kilogram satuan massa (satuan–besaran)." },
+  { q: "RODA : MOBIL = SAYAP : …", o: ["Burung", "Terbang", "Bulu", "Langit", "Sarang"], e: "Roda adalah bagian mobil; sayap adalah bagian burung (bagian–keseluruhan)." },
+  { q: "AIR : HAUS = MAKANAN : …", o: ["Lapar", "Kenyang", "Piring", "Nasi", "Dapur"], e: "Air menghilangkan haus; makanan menghilangkan lapar." },
+  { q: "PENULIS : NASKAH = KOMPONIS : …", o: ["Lagu", "Penyanyi", "Musik klasik", "Piano", "Panggung"], e: "Penulis menghasilkan naskah; komponis menghasilkan lagu (pelaku–karya)." },
+  { q: "TERMOMETER : SUHU = BAROMETER : …", o: ["Tekanan udara", "Kelembapan", "Arah angin", "Curah hujan", "Ketinggian"], e: "Termometer mengukur suhu; barometer mengukur tekanan udara (alat–yang diukur)." },
+  { q: "HEMAT : KAYA = BOROS : …", o: ["Miskin", "Mewah", "Belanja", "Kikir", "Pasar"], e: "Hemat berujung kaya; boros berujung miskin (sebab–akibat)." },
+  { q: "KOMPOR : GAS = MOBIL : …", o: ["Bensin", "Roda", "Sopir", "Jalan", "Bengkel"], e: "Kompor menyala dengan gas; mobil berjalan dengan bensin (alat–bahan bakar)." },
+  { q: "SUTRADARA : FILM = ARSITEK : …", o: ["Rancangan bangunan", "Tukang", "Gedung tinggi", "Semen", "Kontraktor"], e: "Sutradara menghasilkan film; arsitek menghasilkan rancangan bangunan." },
+  { q: "BESAR : RAKSASA = KECIL : …", o: ["Kerdil", "Sedikit", "Pendek", "Kurus", "Halus"], e: "Raksasa berarti sangat besar; kerdil berarti sangat kecil (tingkat yang ekstrem)." },
+  { q: "JAM : WAKTU = KOMPAS : …", o: ["Arah", "Peta", "Jarum", "Utara", "Perjalanan"], e: "Jam menunjukkan waktu; kompas menunjukkan arah." },
+  { q: "PADI : LUMBUNG = UANG : …", o: ["Bank", "Dompet kosong", "Pasar", "Gaji", "Kasir"], e: "Padi disimpan di lumbung; uang disimpan di bank (benda–tempat penyimpanan)." },
+];

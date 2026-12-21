@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HAM dalam UUD 1945 (Pasal 28A–28J) · Persiapan CPNS · Whetio</title>
+<meta name="description" content="Materi TWK SKD CPNS: peta Pasal 28A–28J, tujuh hak yang tidak dapat dikurangi, Pasal 28J, video bernarasi, dan 5 soal latihan terbahas.">
+<meta name="theme-color" content="#1F4E5F">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/whetio.css">
+<link rel="stylesheet" href="/cpns/materi/materi.css">
+</head>
+<body>
+<div id="app"><p class="muat">Memuat…</p></div>
+<script type="module">
+// Contoh satu subbab materi CPNS: video bernarasi + materi + latihan. Teks ditulis orisinal oleh Whetio;
+// bunyi pasal mengacu pada UUD NRI 1945 Perubahan Kedua (18 Agustus 2000).
+import { kepalaSitus } from "/assets/js/kuis.js";
+import { kaki } from "/assets/js/beranda.js";
+import { pelatuk } from "/assets/js/merek.js";
+import { pelatukDepan } from "../pelatuk-depan.js";
+import { bagianLatihan, aktifkan } from "../materi.js";
+
+const SOAL = [
+  { q: "Hak berikut yang <b>tidak</b> termasuk hak yang tidak dapat dikurangi dalam keadaan apa pun menurut Pasal 28I ayat (1) UUD 1945 adalah …",
+    o: ["Hak beragama", "Hak untuk tidak diperbudak", "Hak memperoleh suaka politik", "Hak untuk diakui sebagai pribadi di hadapan hukum", "Hak untuk tidak disiksa"], k: 2,
+    e: "Hak memperoleh suaka politik diatur di Pasal 28G ayat (2), bukan di daftar Pasal 28I ayat (1). Empat opsi lain termasuk tujuh hak yang tidak dapat dikurangi dalam keadaan apa pun." },
+  { q: "Bab XA tentang Hak Asasi Manusia dimasukkan ke dalam UUD 1945 melalui …",
+    o: ["Perubahan Pertama tahun 1999", "Perubahan Kedua tahun 2000", "Perubahan Ketiga tahun 2001", "Perubahan Keempat tahun 2002", "Dekrit Presiden 5 Juli 1959"], k: 1,
+    e: "Pasal 28A–28J ditetapkan dalam Perubahan Kedua pada 18 Agustus 2000. Perubahan Pertama (1999) banyak menyangkut kekuasaan Presiden dan DPR." },
+  { q: "Pemerintah ingin membatasi jumlah peserta unjuk rasa di sekitar objek vital demi mencegah kerusuhan. Menurut Pasal 28J ayat (2), pembatasan itu sah apabila …",
+    o: ["diputuskan langsung oleh kepala daerah setempat", "ditetapkan dengan undang-undang dan bertujuan, antara lain, menjaga keamanan dan ketertiban umum", "disetujui mayoritas warga di sekitar lokasi", "diumumkan aparat keamanan sehari sebelumnya", "diatur cukup dengan peraturan menteri"], k: 1,
+    e: "Pasal 28J ayat (2) mensyaratkan dua hal: pembatasan ditetapkan dengan <b>undang-undang</b>, dan tujuannya menjamin hak orang lain serta memenuhi tuntutan yang adil (moral, nilai agama, keamanan, ketertiban umum). Keputusan pejabat atau peraturan di bawah undang-undang saja tidak cukup sebagai dasar pembatasan." },
+  { q: "Menurut Pasal 28I ayat (4) UUD 1945, perlindungan, pemajuan, penegakan, dan pemenuhan hak asasi manusia adalah tanggung jawab negara, terutama …",
+    o: ["Komnas HAM", "Mahkamah Konstitusi", "masyarakat sipil", "pemerintah", "lembaga internasional"], k: 3,
+    e: "Bunyinya: tanggung jawab negara, <b>terutama pemerintah</b>. Komnas HAM dan Mahkamah Konstitusi punya peran, tetapi bukan pihak yang disebut dalam ayat ini." },
+  { q: "Seorang warga dilayani lebih lambat di kantor pelayanan publik hanya karena suku asalnya. Ketentuan UUD 1945 yang paling tepat untuk dijadikan dasar keberatannya adalah …",
+    o: ["Pasal 28I ayat (2): hak bebas dari perlakuan diskriminatif atas dasar apa pun", "Pasal 28F: hak memperoleh informasi", "Pasal 28B: hak membentuk keluarga", "Pasal 28H: hak atas lingkungan hidup yang sehat", "Pasal 28G: hak memperoleh suaka politik"], k: 0,
+    e: "Kata kuncinya “karena suku asalnya”: perlakuan berbeda berdasarkan identitas adalah diskriminasi, yang dilarang Pasal 28I ayat (2)." },
+];
+const PETA = [
+  ["28A", "Hak hidup dan mempertahankan hidup", "nyawa, keselamatan jiwa"],
+  ["28B", "Membentuk keluarga lewat perkawinan sah; hak anak atas kelangsungan hidup, tumbuh kembang, dan perlindungan", "perkawinan, anak, kekerasan terhadap anak"],
+  ["28C", "Mengembangkan diri, pendidikan, manfaat iptek, seni, dan budaya; memperjuangkan hak secara kolektif", "sekolah, belajar, iptek"],
+  ["28D", "Kepastian hukum yang adil dan perlakuan sama di hadapan hukum; bekerja dengan imbalan layak; kesempatan sama dalam pemerintahan; status kewarganegaraan", "proses hukum, upah, seleksi jabatan, status kewarganegaraan"],
+  ["28E", "Memeluk agama dan beribadat; memilih pendidikan, pekerjaan, kewarganegaraan, tempat tinggal; meyakini kepercayaan; berserikat, berkumpul, mengeluarkan pendapat", "ibadah, pindah domisili, organisasi, pendapat"],
+  ["28F", "Berkomunikasi dan memperoleh informasi melalui segala saluran", "informasi publik, komunikasi"],
+  ["28G", "Perlindungan diri, keluarga, kehormatan, martabat, harta; rasa aman; bebas dari penyiksaan; suaka politik dari negara lain", "ancaman, intimidasi, penyiksaan, suaka"],
+  ["28H", "Hidup sejahtera, bertempat tinggal, lingkungan sehat, layanan kesehatan; kemudahan dan perlakuan khusus untuk kesetaraan; jaminan sosial; hak milik pribadi", "lingkungan, rumah sakit, BPJS, afirmasi, penggusuran"],
+  ["28I", "Tujuh hak yang tidak dapat dikurangi; bebas diskriminasi; hak masyarakat tradisional; tanggung jawab negara; diatur dalam peraturan perundang-undangan", "diskriminasi, masyarakat adat, hukum berlaku surut"],
+  ["28J", "Wajib menghormati HAM orang lain; pembatasan hanya dengan undang-undang", "pembatasan, ketertiban umum"],
+];
+document.getElementById("app").innerHTML = kepalaSitus("cpns") + `<main class="wrap">
+  <div class="remah"><a href="/cpns/">Persiapan CPNS</a> › TWK › Pilar negara › UUD 1945</div>
+
+  <section class="sek g-b h-hero">
+    <div class="pd" aria-hidden="true">${pelatukDepan("lambai")}</div>
+    <div class="lbl-bab">Persiapan CPNS · TWK · UUD 1945</div>
+    <h1>HAM dalam <span>UUD 1945</span></h1>
+    <p style="margin:0;font-weight:600">Pasal 28A–28J · Bab XA</p>
+    <div class="h-meta"><span>Video bernarasi ±5,5 menit</span><span>Baca ±6 menit</span><span>5 soal latihan</span></div>
+    <div class="vid"><video controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+    <p style="margin:14px 0 0;font-size:14.5px;line-height:1.5">TWK 2026 menguji empat konsensus kebangsaan, termasuk UUD 1945. Soal HAM jarang menanyakan bunyi pasal secara mentah. Lebih sering bentuknya kasus: hak apa yang dilanggar, pasal mana dasarnya, dan apakah pembatasannya sah.</p>
+    <div class="daun3"><div><b>10</b>pasal 28A–28J di Bab XA</div><div><b>7</b>hak yang tidak dapat dikurangi (28I ayat 1)</div><div><b>1</b>pasal pembatas: 28J</div></div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka" aria-hidden="true">XA</div>
+    <div class="lbl-bab">Bagian 1 · Asal-usul</div>
+    <h2>Bab XA lahir di <mark class="stab">Perubahan Kedua</mark></h2>
+    <div class="h-isi">
+      <div class="baris"><b class="th">1945</b><span>UUD 1945 disahkan 18 Agustus 1945 dan hanya mengatur hak warga secara ringkas.</span></div>
+      <div class="baris"><b class="th">2000</b><span>Pada <b>Perubahan Kedua, 18 Agustus 2000</b>, MPR menambahkan Bab XA berjudul Hak Asasi Manusia.</span></div>
+      <div class="baris"><b class="th">10</b><span>Isinya sepuluh pasal, Pasal 28A sampai 28J.</span></div>
+      <div class="kotak-a"><div class="jd" style="color:#D64534">JANGAN TERTUKAR</div>Pasal 28 tanpa huruf tetap berada di <b>Bab X</b> (Warga Negara dan Penduduk): kemerdekaan berserikat, berkumpul, dan mengeluarkan pikiran ditetapkan dengan undang-undang. Hak serupa versi Bab XA ada di <b>Pasal 28E ayat (3)</b>.</div>
+    </div>
+  </section>
+
+  <section class="sek g-b">
+    <div class="lbl-bab">Bagian 2 · Peta</div>
+    <h2>Peta 10 pasal · <span>Bab XA</span></h2>
+    <p style="margin:0">Kata kunci di bawah tiap pasal membantu mencocokkan soal kasus dengan pasalnya.</p>
+    <div class="h-peta">${PETA.map(([n, isi, kk]) => `<div class="daun"><b>${n}</b>${isi}<span>Kata kunci kasus: ${kk}</span></div>`).join("")}</div>
+  </section>
+
+  <section class="sek g-c">
+    <div class="lbl-bab">Bagian 3 · Kartu ingat</div>
+    <h2>Tujuh hak yang tidak dapat dikurangi</h2>
+    <p style="margin:0">Coba sebutkan dulu dalam hati, baru balik kartunya.</p>
+    <div class="tumpukan">
+      <div class="pd-c" aria-hidden="true">${pelatukDepan("fokus")}</div>
+      <div class="flip" id="flip7"><div class="dalam">
+        <div class="h-kartu muka">
+          <div class="atas"><span class="jenis biru">TEBAK DULU</span><span class="pojok">Pasal 28I ayat (1)</span></div>
+          <h3>Sebutkan 7 hak yang <span style="color:var(--spark)">tidak dapat dikurangi</span> dalam keadaan apa pun.</h3>
+          <div class="slot">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<div>${n}<i></i></div>`).join("")}</div>
+          <div class="tombol"><button class="h-tbl utama" data-aksi="balik">Balik kartu</button></div>
+        </div>
+        <div class="h-kartu muka belakang">
+          <div class="atas"><span class="jenis hijau">JAWABAN</span><span class="pojok">Pasal 28I ayat (1)</span></div>
+          <ol class="tujuh"><li>Hak untuk hidup</li><li>Hak untuk tidak disiksa</li><li>Kemerdekaan pikiran dan hati nurani</li><li>Hak beragama</li><li>Hak untuk tidak diperbudak</li><li>Diakui sebagai pribadi di hadapan hukum</li><li>Tidak dituntut atas dasar hukum yang berlaku surut</li></ol>
+          <div class="strip-jebak">Bukan termasuk: suaka politik (28G), pendidikan (28C), pekerjaan (28D).</div>
+          <p class="hint" style="margin:10px 0 0">Berlaku surut: seseorang dihukum dengan aturan yang terbit setelah perbuatannya (asas nonretroaktif).</p>
+          <div class="tombol"><button class="h-tbl" data-aksi="balik">↺ Balik lagi</button></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka" aria-hidden="true">28I</div>
+    <div class="lbl-bab">Bagian 4 · Pasal 28I ayat (2)–(5)</div>
+    <h2>Empat ayat lain di Pasal 28I</h2>
+    <div class="h-isi">
+      <div class="baris"><b class="k">ayat (2)</b><span>Bebas dari perlakuan diskriminatif <mark class="stab">atas dasar apa pun</mark>, dan berhak dilindungi darinya.</span></div>
+      <div class="baris"><b class="k">ayat (3)</b><span>Identitas budaya dan hak <mark class="stab">masyarakat tradisional</mark> dihormati, selaras dengan perkembangan zaman.</span></div>
+      <div class="baris"><b class="k">ayat (4)</b><span>Perlindungan, pemajuan, penegakan, dan pemenuhan HAM adalah <mark class="stab">tanggung jawab negara</mark>, terutama pemerintah.</span></div>
+      <div class="baris"><b class="k">ayat (5)</b><span>Pelaksanaan HAM dijamin, diatur, dan dituangkan dalam <mark class="stab">peraturan perundang-undangan</mark>.</span></div>
+    </div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka" aria-hidden="true">28J</div>
+    <div class="lbl-bab">Bagian 5 · Pasal 28J</div>
+    <h2>Kewajiban dan pembatasan</h2>
+    <div class="h-isi">
+      <div class="baris"><b class="k">ayat (1)</b><span>Setiap orang wajib <mark class="stab">menghormati hak asasi orang lain</mark> dalam kehidupan bermasyarakat, berbangsa, dan bernegara.</span></div>
+      <div class="baris"><b class="k">ayat (2)</b><span>Hak dan kebebasan boleh dibatasi, tetapi <mark class="stab">hanya dengan undang-undang</mark>, untuk menjamin hak orang lain dan memenuhi tuntutan yang adil sesuai pertimbangan moral, nilai agama, keamanan, dan ketertiban umum dalam masyarakat demokratis.</span></div>
+      <div class="kotak-a"><div class="jd" style="color:#1F4E5F">DASAR PEMBATASAN</div><div class="cek"><span class="x">✗ Peraturan menteri</span><span class="x">✗ Keputusan pejabat</span><span class="v">✓ Undang-undang</span></div></div>
+      <div class="kotak-a" style="border-color:#1F4E5F"><div class="jd" style="color:#1F4E5F">CATATAN MAHKAMAH KONSTITUSI</div>MK membaca Bab XA secara utuh, sehingga Pasal 28J ayat (2) ikut berlaku. Dalam Putusan 2-3/PUU-V/2007, pidana mati dinyatakan tidak bertentangan dengan UUD. <b style="color:#9A5A10">Untuk soal hafalan, tetap jawab sesuai bunyi Pasal 28I ayat (1).</b></div>
+    </div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="lbl-bab">Strategi</div>
+    <h2>Langkah menjawab soal kasus</h2>
+    <ol class="h-langkah"><li>Garis bawahi kata kunci kasus: siapa dirugikan, dengan cara apa, atas dasar apa.</li><li>Cocokkan dengan peta pasal di atas.</li><li>Kalau ada tindakan negara yang membatasi hak, cek dua syarat Pasal 28J ayat (2): dasarnya undang-undang, dan tujuannya sah.</li><li>Pilih opsi yang paling spesifik ke kasus, bukan opsi yang hanya benar secara umum.</li></ol>
+    <h2 style="margin-top:18px;color:#D64534">Jebakan yang sering muncul</h2>
+    <ul class="jebak">
+      <li>Suaka politik (28G), pendidikan (28C), dan pekerjaan (28D) <b>bukan</b> hak yang tidak dapat dikurangi.</li>
+      <li>Pasal 28 (Bab X) berbeda dengan Pasal 28E ayat (3), meski isinya mirip.</li>
+      <li>Kesempatan yang sama dalam pemerintahan (28D ayat 3) ditujukan kepada <b>setiap warga negara</b>. Kebanyakan pasal lain memakai <b>setiap orang</b>.</li>
+      <li>Pembatasan hak harus dengan <b>undang-undang</b>, bukan peraturan menteri atau keputusan pejabat.</li>
+      <li>Bab XA lahir di Perubahan <b>Kedua</b> (2000), bukan Pertama (1999).</li>
+    </ul>
+    <div class="pel-a" aria-hidden="true">${pelatuk("fokus")}</div>
+  </section>
+
+  ${bagianLatihan(SOAL, "5 soal, satu kartu sekali jawab", { href: "/cpns/drill/?sub=twk&topik=UUD%201945&mulai=1", teks: "Drill TWK: UUD 1945" })}
+
+  <section class="sek g-b">
+    <div class="lbl-bab">Penutup</div>
+    <h2>Ingat ini</h2>
+    <div class="papan3">
+      <div><em>10 pasal</em>, 28A–28J, di Bab XA hasil Perubahan Kedua (2000).</div>
+      <div><em>7 hak</em> di Pasal 28I ayat (1) tidak dapat dikurangi dalam keadaan apa pun.</div>
+      <div><em>Pembatasan</em> hak hanya lewat undang-undang (Pasal 28J).</div>
+    </div>
+    <p class="h-slogan">Asah sedikit, tajam tiap hari.</p>
+  </section>
+
+  <p class="foot">Materi, video, narasi, dan soal ditulis orisinal oleh Whetio. Suara narasi dibuat dengan Gemini TTS. Sumber: UUD Negara Republik Indonesia Tahun 1945 Perubahan Kedua (peraturan.go.id) dan Putusan MK Nomor 2-3/PUU-V/2007.</p>
+</main>` + kaki();
+aktifkan(document.getElementById("app"), SOAL);
+</script>
+</body>
+</html>

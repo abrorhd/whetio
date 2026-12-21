@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deret Angka · Persiapan CPNS · Whetio</title>
+<meta name="description" content="Materi TIU SKD CPNS: lima pola deret angka, tiga langkah cek, deret selang-seling, video bernarasi, 5 soal latihan, dan drill deret tanpa batas.">
+<meta name="theme-color" content="#1F4E5F">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/whetio.css">
+<link rel="stylesheet" href="/cpns/materi/materi.css">
+</head>
+<body>
+<div id="app"><p class="muat">Memuat…</p></div>
+<script type="module">
+// Subbab TIU: deret angka. Teks dan soal ditulis orisinal oleh Whetio.
+import { kepalaSitus } from "/assets/js/kuis.js";
+import { kaki } from "/assets/js/beranda.js";
+import { pelatuk } from "/assets/js/merek.js";
+import { pelatukDepan } from "../pelatuk-depan.js";
+import { bagianLatihan, aktifkan } from "../materi.js";
+
+const SOAL = [
+  { q: 'Suku berikutnya dari deret <span class="deret-m">4, 9, 14, 19, 24, …</span> adalah …', o: ["28", "29", "30", "31", "34"], k: 1,
+    e: "Selisihnya tetap +5 (deret aritmetika). 24 + 5 = 29." },
+  { q: 'Suku berikutnya dari deret <span class="deret-m">1, 3, 7, 13, 21, …</span> adalah …', o: ["29", "30", "31", "33", "34"], k: 2,
+    e: "Selisihnya 2, 4, 6, 8 (naik 2), jadi selisih berikutnya 10. 21 + 10 = 31. Ini deret bertingkat." },
+  { q: 'Suku berikutnya dari deret <span class="deret-m">2, 6, 18, 54, …</span> adalah …', o: ["108", "156", "160", "162", "216"], k: 3,
+    e: "Setiap suku dikali 3 (deret geometri). 54 × 3 = 162. Opsi 108 adalah jebakan bagi yang mengira dikali 2." },
+  { q: 'Suku ketujuh dari deret <span class="deret-m">20, 3, 18, 6, 16, 9, …</span> adalah …', o: ["14", "12", "13", "15", "10"], k: 0,
+    e: "Deret selang-seling. Suku ganjil: 20, 18, 16 (turun 2). Suku genap: 3, 6, 9 (naik 3). Suku ketujuh ikut deret ganjil: 16 − 2 = 14." },
+  { q: 'Suku berikutnya dari deret <span class="deret-m">2, 3, 5, 8, 13, 21, …</span> adalah …', o: ["29", "31", "33", "34", "35"], k: 3,
+    e: "Setiap suku adalah jumlah dua suku sebelumnya (pola Fibonacci): 13 + 21 = 34." },
+];
+const POLA = [
+  ["+", "Aritmetika", "Selisih tetap", "3, 7, 11, 15, 19"],
+  ["Δ", "Bertingkat", "Selisihnya membentuk deret sendiri", "2, 3, 5, 8, 12, 17"],
+  ["×", "Geometri", "Dikali bilangan tetap", "3, 6, 12, 24, 48"],
+  ["⇄", "Selang-seling", "Dua deret bergantian dalam satu baris", "5, 10, 8, 13, 11, 16, 14"],
+  ["F", "Fibonacci", "Suku = jumlah dua suku sebelumnya", "1, 1, 2, 3, 5, 8, 13"],
+  ["n²", "Kuadrat", "Bilangan kuadrat, kadang ditambah tetap", "1, 4, 9, 16, 25, 36"],
+  ["+×", "Operasi bergantian", "Dua operasi berselang, misal +2 lalu ×2", "3, 5, 10, 12, 24, 26"],
+];
+
+document.getElementById("app").innerHTML = kepalaSitus("cpns") + `<main class="wrap">
+  <div class="remah"><a href="/cpns/">Persiapan CPNS</a> › TIU › Numerik › Deret angka</div>
+
+  <section class="sek g-b h-hero">
+    <div class="pd" aria-hidden="true">${pelatukDepan("lambai")}</div>
+    <div class="lbl-bab">Persiapan CPNS · TIU · Numerik</div>
+    <h1>Deret <span>angka</span></h1>
+    <p style="margin:0;font-weight:600">Lima pola utama · tiga langkah cek</p>
+    <div class="h-meta"><span>Video bernarasi ±3,3 menit</span><span>Baca ±4 menit</span><span>5 soal + drill tanpa batas</span></div>
+    <div class="vid"><video controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+    <p style="margin:14px 0 0;font-size:14.5px;line-height:1.5">TIU berisi 35 soal dan dikerjakan bersama TWK dan TKP dalam 100 menit, jadi rata-rata Anda hanya punya kurang dari satu menit per soal. Deret angka bisa selesai jauh lebih cepat kalau Anda punya urutan cek yang tetap.</p>
+    <div class="daun3"><div><b>3</b>langkah cek yang selalu sama</div><div><b>5</b>pola utama yang paling sering keluar</div><div><b>&lt;60</b>detik target per soal</div></div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka" aria-hidden="true">3</div>
+    <div class="lbl-bab">Bagian 1 · Cara cek</div>
+    <h2>Tiga langkah, selalu urut</h2>
+    <ol class="h-langkah">
+      <li>Tulis <mark class="stab">selisih</mark> antarsuku di bawah deret. Kalau tetap, selesai: deret aritmetika.</li>
+      <li>Kalau selisihnya tidak tetap, cek apakah <mark class="stab">selisihnya membentuk pola</mark> (bertingkat) atau sukunya <mark class="stab">dikali/dibagi</mark> tetap (geometri).</li>
+      <li>Kalau masih buntu, pisahkan <mark class="stab">suku ganjil dan genap</mark>. Deret yang naik-turun bergantian hampir selalu selang-seling.</li>
+    </ol>
+    <div class="kotak-a"><div class="jd" style="color:#1F4E5F">CEK TERAKHIR</div>Sebelum memilih opsi, cocokkan pola yang Anda temukan ke <b>semua</b> suku, bukan hanya dua atau tiga suku pertama.</div>
+  </section>
+
+  <section class="sek g-b">
+    <div class="lbl-bab">Bagian 2 · Peta pola</div>
+    <h2>Pola yang <span>paling sering</span> keluar</h2>
+    <p style="margin:0">Lima pola pertama menjawab sebagian besar soal. Dua terakhir muncul sesekali.</p>
+    <div class="h-peta">${POLA.map(([s, n, d, c]) => `<div class="daun"><b>${s}</b>${n} · ${d}<span class="mono" style="font-size:13px">${c}</span></div>`).join("")}</div>
+  </section>
+
+  <section class="sek g-c">
+    <div class="lbl-bab">Bagian 3 · Kartu ingat</div>
+    <h2>Tebak suku berikutnya</h2>
+    <p style="margin:0">Kerjakan dulu di kertas buram, baru balik kartunya.</p>
+    <div class="tumpukan">
+      <div class="pd-c" aria-hidden="true">${pelatukDepan("fokus")}</div>
+      <div class="flip"><div class="dalam">
+        <div class="h-kartu muka">
+          <div class="atas"><span class="jenis biru">TEBAK DULU</span><span class="pojok">TIU · deret</span></div>
+          <h3>Berapa suku berikutnya?</h3>
+          <p class="deret-m" style="font-size:26px;margin:18px 0">2, 6, 12, 20, 30, <span style="color:var(--spark)">?</span></p>
+          <div class="tombol"><button class="h-tbl utama" data-aksi="balik">Balik kartu</button></div>
+        </div>
+        <div class="h-kartu muka belakang">
+          <div class="atas"><span class="jenis hijau">JAWABAN</span><span class="pojok">TIU · deret</span></div>
+          <p class="deret-m" style="font-size:26px;margin:6px 0">2, 6, 12, 20, 30, <span style="color:var(--spark)">42</span></p>
+          <p style="margin:6px 0 0"><b>Cara 1, selisih:</b> +4, +6, +8, +10, lalu +12.</p>
+          <p style="margin:6px 0 0"><b>Cara 2, perkalian berurutan:</b> 1×2, 2×3, 3×4, 4×5, 5×6, lalu 6×7 = 42.</p>
+          <div class="tombol"><button class="h-tbl" data-aksi="balik">↺ Balik lagi</button></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka" aria-hidden="true">7</div>
+    <div class="lbl-bab">Bagian 4 · Selang-seling</div>
+    <h2>Pisahkan suku <mark class="stab">ganjil</mark> dan <mark class="stab">genap</mark></h2>
+    <div class="h-isi">
+      <div class="baris"><b class="k">deret</b><span class="deret-m">5, 10, 8, 13, 11, 16, ?</span></div>
+      <div class="baris"><b class="k">ganjil</b><span><span class="deret-m">5, 8, 11</span> → naik 3</span></div>
+      <div class="baris"><b class="k">genap</b><span><span class="deret-m">10, 13, 16</span> → naik 3</span></div>
+      <div class="kotak-a"><div class="jd" style="color:#D64534">SUKU YANG DITANYA DI POSISI MANA?</div>Suku ketujuh berada di posisi ganjil, jadi ikut deret ganjil: 11 + 3 = <b>14</b>. Kesalahan paling umum adalah melanjutkan deret genap.</div>
+    </div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="lbl-bab">Strategi</div>
+    <h2>Hemat waktu di ruang ujian</h2>
+    <ol class="h-langkah"><li>Batasi diri 60 detik. Kalau belum ketemu, tandai ragu-ragu, isi tebakan terbaik, dan lanjut.</li><li>Lihat opsi setelah menemukan pola, bukan sebelumnya. Opsi sengaja dibuat dari pola yang keliru.</li><li>Deret huruf diubah dulu ke nomor urut alfabet (A = 1, B = 2, … Z = 26), lalu kerjakan seperti deret angka.</li></ol>
+    <h2 style="margin-top:18px;color:#D64534">Jebakan yang sering muncul</h2>
+    <ul class="jebak">
+      <li>Pola hanya dicek pada dua suku pertama.</li>
+      <li>Salah posisi pada deret selang-seling (ganjil dan genap tertukar).</li>
+      <li>Mengira geometri ×2 padahal ×3, atau sebaliknya. Cek dengan suku terakhir.</li>
+      <li>Deret yang menurun dikira salah ketik. Pola juga bisa dikurangi atau dibagi.</li>
+    </ul>
+    <div class="pel-a" aria-hidden="true">${pelatuk("fokus")}</div>
+  </section>
+
+  ${bagianLatihan(SOAL, "5 soal, satu kartu sekali jawab", { href: "/cpns/drill/?sub=tiu&topik=deret&mulai=1", teks: "Drill deret angka tanpa batas" })}
+
+  <section class="sek g-b">
+    <div class="lbl-bab">Penutup</div>
+    <h2>Ingat ini</h2>
+    <div class="papan3">
+      <div><em>Cek selisih</em> dulu, lalu perkalian.</div>
+      <div>Buntu? <em>Pisahkan</em> suku ganjil dan genap.</div>
+      <div><em>Cocokkan</em> pola ke semua suku sebelum memilih.</div>
+    </div>
+    <p class="h-slogan">Asah sedikit, tajam tiap hari.</p>
+  </section>
+
+  <p class="foot">Materi, video, narasi, dan soal ditulis orisinal oleh Whetio. Suara narasi dibuat dengan Gemini TTS. Soal drill deret dibuat oleh mesin Whetio dan diperiksa otomatis.</p>
+</main>` + kaki();
+
+aktifkan(document.getElementById("app"), SOAL);
+</script>
+</body>
+</html>

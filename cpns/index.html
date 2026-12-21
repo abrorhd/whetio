@@ -3,30 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Program Persiapan CPNS · Whetio</title>
-<meta name="description" content="Program Persiapan CPNS di Whetio: segera hadir.">
+<title>Program Persiapan CPNS 2026 · Whetio</title>
+<meta name="description" content="Program Persiapan CPNS 2026 di Whetio: simulasi SKD CAT 110 soal, drill TWK, TIU, dan TKP dengan pembahasan, materi bervideo, dan cek nilai ambang batas per formasi.">
 <meta name="theme-color" content="#1F4E5F">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="/assets/whetio.css">
+<link rel="stylesheet" href="/cpns/cpns.css">
 </head>
 <body>
 <div id="app"></div>
 <script type="module">
-// Program Persiapan CPNS: belum tersedia, halaman ini hanya pemberitahuan "segera hadir".
+// Program Persiapan CPNS: pusat simulasi SKD, drill, dan materi bervideo. Progres tersimpan di perangkat.
 import { kepalaSitus } from "/assets/js/kuis.js";
-import { pelatuk } from "/assets/js/merek.js";
 import { kaki } from "/assets/js/beranda.js";
-document.getElementById("app").innerHTML = kepalaSitus("cpns") + `<main class="wrap"><section class="tip card segera-hadir">
-  ${pelatuk("fokus")}
-  <div><span class="tag spark">Segera hadir</span></div>
-  <h1>Program Persiapan CPNS</h1>
-  <p class="hint">Program ini sedang kami siapkan dan akan dibuka di halaman ini begitu siap.</p>
-  <div class="cta" style="justify-content:center;margin-top:14px"><a class="btn pri" href="/">Kembali ke laman depan</a><button type="button" class="btn" data-saran>Kirim saran</button></div>
-  <p class="hint" style="margin-top:16px">Punya kebutuhan khusus untuk persiapan CPNS? Sampaikan lewat Kritik dan Saran agar bisa kami utamakan.</p>
-</section></main>` + kaki();
+import { pelatukDepan } from "/cpns/materi/pelatuk-depan.js";
+import { baca, KUNCI, FORMASI } from "/cpns/js/cat.js";
+
+// Subbab per subtes. "u" = slug halaman materi yang sudah terbit.
+const MATERI = {
+  twk: { nama: "TWK", lengkap: "Tes Wawasan Kebangsaan", info: "30 soal · maks 150", subbab: [
+    ["Sejarah perumusan Pancasila", "sejarah-pancasila"], ["HAM dalam UUD 1945 (Pasal 28A–28J)", "ham-uud-1945"],
+    ["Pembukaan dan amandemen UUD 1945"], ["Lembaga negara dan hierarki peraturan"], ["NKRI dan wawasan nusantara"],
+    ["Bhinneka Tunggal Ika"], ["Integritas, nasionalisme, bela negara"], ["Bahasa Indonesia (EYD V)"]] },
+  tiu: { nama: "TIU", lengkap: "Tes Intelegensia Umum", info: "35 soal · maks 175", subbab: [
+    ["Deret angka", "deret-angka"], ["Silogisme"], ["Analogi verbal"], ["Hitung cepat dan perbandingan kuantitatif"], ["Soal cerita"], ["Figural"]] },
+  tkp: { nama: "TKP", lengkap: "Tes Karakteristik Pribadi", info: "45 soal · maks 225", subbab: [
+    ["Pelayanan publik: pola jawaban bernilai 5", "tkp-pelayanan-publik"], ["Jejaring kerja"], ["Sosial budaya"], ["Teknologi informasi dan komunikasi"], ["Profesionalisme"], ["Anti radikalisme"]] },
+};
+const SKD = Date.UTC(2027, 1, 1, 17); // 2 Feb 2027 00.00 WIB
+function hitung() {
+  const ms = SKD - Date.now();
+  if (ms <= 0) return `<div><b>2–21</b><span>Feb 2027: SKD berlangsung</span></div>`;
+  const h = Math.floor(ms / 864e5), j = Math.floor((ms % 864e5) / 36e5);
+  return `<div><b>${h}</b><span>hari</span></div><div><b>${j}</b><span>jam</span></div><div><b>${Math.ceil(h / 7)}</b><span>pekan latihan</span></div>`;
+}
+const d = baca(KUNCI.drill) || {}, riw = baca(KUNCI.riwayat) || [], aktif = baca(KUNCI.sim);
+const pc = (k) => (d[k] && d[k].maks ? Math.round((d[k].b / d[k].maks) * 100) : null);
+const terakhir = riw[0];
+
+document.getElementById("app").innerHTML = kepalaSitus("cpns") + `<main class="wrap cpns">
+<section class="c-hero"><span class="pd">${pelatukDepan("lambai")}</span>
+  <div class="lbl">Program Persiapan CPNS 2026</div>
+  <h1>Lolos SKD dengan <span>latihan rutin</span></h1>
+  <p>Simulasi CAT 110 soal, drill per topik dengan pembahasan, dan materi bervideo. Semua soal ditulis orisinal oleh Whetio sesuai kisi-kisi SKD 2026.</p>
+  <div class="c-hitung" aria-label="Hitung mundur SKD">${hitung()}</div>
+  <div class="cta"><a class="btn spark" href="/cpns/simulasi/">${aktif && !aktif.selesai ? "Lanjutkan simulasi" : "Mulai simulasi SKD"}</a><a class="btn" href="/cpns/drill/">Drill per subtes</a></div>
+</section>
+
+${terakhir ? `<section class="c-blok"><div class="c-kartu-gelap"><div><h2>Simulasi terakhir: ${terakhir.total}/550</h2><p>TWK ${terakhir.twk} · TIU ${terakhir.tiu} · TKP ${terakhir.tkp} · ${FORMASI.umum.lulus(terakhir) ? "memenuhi NAB umum" : "belum memenuhi NAB umum"}${riw.length > 1 ? ` · ${riw.length} kali simulasi` : ""}</p></div><a class="btn spark" href="/cpns/simulasi/">Simulasi lagi</a></div></section>` : ""}
+
+<section class="c-blok"><h2>Materi dan latihan per subtes</h2><p class="hint">Titik jingga menandai subbab yang sudah terbit lengkap dengan video. Subbab lain menyusul bertahap.</p>
+<div class="c-tiga">${Object.entries(MATERI).map(([k, m]) => { const p = pc(k); return `<article class="c-subtes">
+  <div class="kp"><b>${m.nama}</b><span>${m.info}</span></div><div class="hint" style="margin-top:-6px">${m.lengkap}</div>
+  <ul>${m.subbab.map(([t, u]) => u ? `<li class="ada"><a href="/cpns/materi/${u}/">${t}</a><span class="tag spark">video</span></li>` : `<li>${t}</li>`).join("")}</ul>
+  ${p != null ? `<div class="hint">Capaian drill ${p}% dari ${d[k].n} soal</div><div class="meter-k"><i style="width:${p}%"></i></div>` : ""}
+  <div class="aksi"><a class="btn pri kecil" href="/cpns/drill/?sub=${k}&mulai=1">Drill ${m.nama}</a><a class="btn kecil" href="/cpns/drill/?sub=${k}">Pilih topik</a></div>
+</article>`; }).join("")}</div></section>
+
+<section class="c-blok c-kertas"><h2>Aturan SKD CPNS 2026</h2>
+<table class="tbl"><thead><tr><th>Subtes</th><th class="n">Soal</th><th class="n">Maks</th><th>Penilaian</th></tr></thead><tbody>
+<tr><td>TWK</td><td class="n">30</td><td class="n">150</td><td>Benar 5, salah atau kosong 0</td></tr>
+<tr><td>TIU</td><td class="n">35</td><td class="n">175</td><td>Benar 5, salah atau kosong 0</td></tr>
+<tr><td>TKP</td><td class="n">45</td><td class="n">225</td><td>Setiap opsi bernilai 1–5, kosong 0</td></tr></tbody></table>
+<p class="catat">110 soal dalam 100 menit, satu sesi di CAT BKN. Tidak ada pengurangan nilai untuk jawaban salah, jadi jangan ada nomor yang kosong.</p>
+<h3 style="margin:16px 0 6px;font-size:16px">Nilai ambang batas (NAB)</h3>
+<table class="tbl nab"><thead><tr><th>Jenis formasi</th><th>Syarat</th></tr></thead><tbody>
+${Object.values(FORMASI).map((f) => `<tr><td>${f.nama}</td><td><b>${f.syarat}</b></td></tr>`).join("")}</tbody></table>
+<p class="catat">Dasar: KepmenPANRB 674/2026. Lulus SKD berarti memenuhi NAB dan masuk peringkat 3× jumlah formasi jabatan. Nilai akhir = SKD 40% + SKB 60%.</p></section>
+
+<section class="c-blok"><h2>Jadwal nasional</h2><p class="hint">Sumber: jadwal seleksi CASN 2026 di SSCASN BKN. Cek ulang pengumuman instansi Anda.</p>
+<div class="c-jadwal">
+<div><b>5–8 Jan 2027</b>Pengumuman hasil administrasi</div>
+<div><b>27 Jan – 1 Feb 2027</b>Pengumuman jadwal SKD</div>
+<div class="utama"><b>2–21 Feb 2027</b>Pelaksanaan SKD</div>
+<div><b>1–7 Mar 2027</b>Pengumuman hasil SKD</div>
+<div><b>30 Mar – 6 Apr 2027</b>SKB CAT</div>
+<div><b>15–20 Apr 2027</b>Pengumuman hasil akhir</div>
+</div></section>
+
+<section class="panel"><h2>Cara memakai program ini</h2><ol style="margin:0;padding-left:20px">
+<li>Kerjakan satu <a href="/cpns/simulasi/">simulasi SKD</a> untuk tahu posisi awal.</li>
+<li>Buka rincian per topik di hasil simulasi, lalu drill topik yang capaiannya di bawah 70%.</li>
+<li>Pelajari subbab bervideo untuk topik yang masih lemah, lalu ulangi drill.</li>
+<li>Ulangi simulasi tiap pekan sampai ketiga subtes aman di atas ambang batas.</li></ol>
+<p class="hint" style="margin-top:10px">Semua fitur CPNS gratis. Progres disimpan di perangkat ini. Ada soal yang keliru atau usulan materi? <button type="button" class="tautan" data-saran>Kirim kritik dan saran</button>.</p></section>
+</main>` + kaki();
 </script>
 </body>
 </html>

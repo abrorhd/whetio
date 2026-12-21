@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sejarah Perumusan Pancasila · Persiapan CPNS · Whetio</title>
+<meta name="description" content="Materi TWK SKD CPNS: sidang BPUPKI, pidato 1 Juni 1945, Panitia Sembilan dan Piagam Jakarta, pengesahan PPKI 18 Agustus 1945, video bernarasi, dan 5 soal latihan terbahas.">
+<meta name="theme-color" content="#1F4E5F">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/whetio.css">
+<link rel="stylesheet" href="/cpns/materi/materi.css">
+</head>
+<body>
+<div id="app"><p class="muat">Memuat…</p></div>
+<script type="module">
+// Subbab TWK: sejarah perumusan Pancasila. Teks ditulis orisinal oleh Whetio; fakta dicek ke Pembukaan UUD 1945 dan Keppres 24/2016.
+import { kepalaSitus } from "/assets/js/kuis.js";
+import { kaki } from "/assets/js/beranda.js";
+import { pelatuk } from "/assets/js/merek.js";
+import { pelatukDepan } from "../pelatuk-depan.js";
+import { bagianLatihan, aktifkan } from "../materi.js";
+
+const SOAL = [
+  { q: "Panitia yang menyusun rumusan dasar negara yang dikenal sebagai Piagam Jakarta pada 22 Juni 1945 adalah …",
+    o: ["PPKI", "Panitia Sembilan", "Komite Nasional Indonesia Pusat", "Panitia Perancang Undang-Undang Dasar", "Badan Pekerja KNIP"], k: 1,
+    e: "Piagam Jakarta disusun Panitia Sembilan yang diketuai Soekarno. PPKI baru dibentuk 7 Agustus 1945, sedangkan KNIP lahir setelah proklamasi." },
+  { q: "Ketua BPUPKI yang dilantik pada 28 Mei 1945 adalah …",
+    o: ["Soekarno", "Mohammad Hatta", "Radjiman Wedyodiningrat", "Soepomo", "Muhammad Yamin"], k: 2,
+    e: "BPUPKI diketuai dr. K.R.T. Radjiman Wedyodiningrat. Soekarno memimpin Panitia Sembilan dan PPKI, jadi jangan tertukar." },
+  { q: "Dalam pidato 1 Juni 1945, Soekarno menawarkan lima dasar yang dapat “diperas” menjadi tiga, lalu menjadi satu. Dasar tunggal yang ia sebut adalah …",
+    o: ["Gotong royong", "Ketuhanan yang berkebudayaan", "Sosio-nasionalisme", "Kesejahteraan sosial", "Persatuan Indonesia"], k: 0,
+    e: "Lima dasar (Pancasila) diperas menjadi Trisila: sosio-nasionalisme, sosio-demokrasi, dan ketuhanan. Trisila diperas lagi menjadi Ekasila, yaitu gotong royong." },
+  { q: "Rumusan Pancasila yang sah dan berlaku sampai sekarang tercantum dalam …",
+    o: ["Piagam Jakarta 22 Juni 1945", "Pidato Soekarno 1 Juni 1945", "Pembukaan UUD 1945 alinea ketiga", "Pembukaan UUD 1945 alinea keempat", "Pasal 1 UUD 1945"], k: 3,
+    e: "Lima sila yang sah tercantum dalam Pembukaan UUD 1945 alinea keempat, yang disahkan PPKI pada 18 Agustus 1945. Alinea ketiga berisi pernyataan kemerdekaan." },
+  { q: "Urutan peristiwa yang benar adalah …",
+    o: ["Sidang I BPUPKI → Piagam Jakarta → PPKI dibentuk → UUD 1945 disahkan", "Piagam Jakarta → Sidang I BPUPKI → PPKI dibentuk → UUD 1945 disahkan", "Sidang I BPUPKI → PPKI dibentuk → Piagam Jakarta → UUD 1945 disahkan", "PPKI dibentuk → Sidang I BPUPKI → Piagam Jakarta → UUD 1945 disahkan", "Sidang I BPUPKI → Piagam Jakarta → UUD 1945 disahkan → PPKI dibentuk"], k: 0,
+    e: "29 Mei–1 Juni 1945 sidang I BPUPKI, 22 Juni 1945 Piagam Jakarta, 7 Agustus 1945 PPKI dibentuk, 18 Agustus 1945 PPKI mengesahkan UUD 1945." },
+];
+
+document.getElementById("app").innerHTML = kepalaSitus("cpns") + `<main class="wrap">
+  <div class="remah"><a href="/cpns/">Persiapan CPNS</a> › TWK › Pilar negara › Pancasila</div>
+
+  <section class="sek g-b h-hero">
+    <div class="pd" aria-hidden="true">${pelatukDepan("lambai")}</div>
+    <div class="lbl-bab">Persiapan CPNS · TWK · Pancasila</div>
+    <h1>Sejarah perumusan <span>Pancasila</span></h1>
+    <p style="margin:0;font-weight:600">BPUPKI · Piagam Jakarta · PPKI</p>
+    <div class="h-meta"><span>Video bernarasi ±3,5 menit</span><span>Baca ±5 menit</span><span>5 soal latihan</span></div>
+    <div class="vid"><video controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+    <p style="margin:14px 0 0;font-size:14.5px;line-height:1.5">Pancasila adalah salah satu dari empat konsensus kebangsaan yang diuji di TWK. Soal sejarahnya hampir selalu soal urutan: siapa berpidato kapan, panitia mana menyusun apa, dan tanggal berapa rumusannya sah.</p>
+    <div class="daun3"><div><b>1 Jun</b>Soekarno menamai Pancasila</div><div><b>22 Jun</b>Piagam Jakarta disusun</div><div><b>18 Agu</b>rumusan final disahkan PPKI</div></div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka kecil" aria-hidden="true">1945</div>
+    <div class="lbl-bab">Bagian 1 · BPUPKI</div>
+    <h2>BPUPKI membahas <mark class="stab">dasar negara</mark></h2>
+    <div class="h-isi">
+      <div class="baris"><b class="k">28 Mei 1945</b><span>BPUPKI dilantik. Ketuanya <b>dr. K.R.T. Radjiman Wedyodiningrat</b>.</span></div>
+      <div class="baris"><b class="k">29 Mei–1 Jun</b><span>Sidang pertama BPUPKI membahas <b>dasar negara</b>.</span></div>
+      <div class="baris"><b class="k">10–17 Jul</b><span>Sidang kedua BPUPKI membahas rancangan undang-undang dasar.</span></div>
+      <div class="kotak-a"><div class="jd" style="color:#D64534">TIGA PEMBICARA DASAR NEGARA DI SIDANG PERTAMA</div><b>29 Mei</b> Muhammad Yamin · <b>31 Mei</b> Soepomo · <b>1 Juni</b> Soekarno. Hanya Soekarno yang memberi nama <b>Pancasila</b> pada usulannya.</div>
+    </div>
+  </section>
+
+  <section class="sek g-b">
+    <div class="lbl-bab">Bagian 2 · Pidato 1 Juni 1945</div>
+    <h2>Lima dasar usulan <span>Soekarno</span></h2>
+    <p style="margin:0">Urutan menurut pidatonya. Perhatikan bahwa ketuhanan disebut terakhir, berbeda dengan rumusan final.</p>
+    <div class="h-peta">
+      <div class="daun"><b>1</b>Kebangsaan Indonesia</div>
+      <div class="daun"><b>2</b>Internasionalisme atau perikemanusiaan</div>
+      <div class="daun"><b>3</b>Mufakat atau demokrasi</div>
+      <div class="daun"><b>4</b>Kesejahteraan sosial</div>
+      <div class="daun"><b>5</b>Ketuhanan yang berkebudayaan</div>
+      <div class="daun"><b>3→1</b>Bisa diperas: <strong>Trisila</strong> (sosio-nasionalisme, sosio-demokrasi, ketuhanan), lalu <strong>Ekasila</strong>: gotong royong</div>
+    </div>
+    <p style="margin:12px 0 0">Tanggal pidato ini ditetapkan sebagai <b>Hari Lahir Pancasila</b> melalui Keputusan Presiden Nomor 24 Tahun 2016. Yang lahir pada 1 Juni adalah nama dan gagasannya, bukan rumusan resminya.</p>
+  </section>
+
+  <section class="sek g-c">
+    <div class="lbl-bab">Bagian 3 · Kartu ingat</div>
+    <h2>Panitia Sembilan dan Piagam Jakarta</h2>
+    <p style="margin:0">Coba sebutkan dulu anggotanya dalam hati, baru balik kartunya.</p>
+    <div class="tumpukan">
+      <div class="pd-c" aria-hidden="true">${pelatukDepan("fokus")}</div>
+      <div class="flip"><div class="dalam">
+        <div class="h-kartu muka">
+          <div class="atas"><span class="jenis biru">TEBAK DULU</span><span class="pojok">22 Juni 1945</span></div>
+          <h3>Siapa ketua dan anggota <span style="color:var(--spark)">Panitia Sembilan</span>?</h3>
+          <div class="slot" style="grid-template-rows:repeat(5,auto)">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<div>${n}<i></i></div>`).join("")}</div>
+          <div class="tombol"><button class="h-tbl utama" data-aksi="balik">Balik kartu</button></div>
+        </div>
+        <div class="h-kartu muka belakang">
+          <div class="atas"><span class="jenis hijau">JAWABAN</span><span class="pojok">22 Juni 1945</span></div>
+          <ol class="tujuh"><li>Soekarno (ketua)</li><li>Mohammad Hatta (wakil ketua)</li><li>Muhammad Yamin</li><li>Achmad Soebardjo</li><li>A.A. Maramis</li><li>Abikoesno Tjokrosoejoso</li><li>Abdul Kahar Muzakir</li><li>H. Agus Salim</li><li>K.H. Wahid Hasjim</li></ol>
+          <div class="strip-jebak">Sila pertama versi Piagam Jakarta: “Ketuhanan, dengan kewajiban menjalankan syari’at Islam bagi pemeluk-pemeluknya.”</div>
+          <div class="tombol"><button class="h-tbl" data-aksi="balik">↺ Balik lagi</button></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="h-angka" aria-hidden="true">18</div>
+    <div class="lbl-bab">Bagian 4 · PPKI</div>
+    <h2>PPKI <mark class="stab">mengesahkan</mark> rumusan final</h2>
+    <div class="h-isi">
+      <div class="baris"><b class="k">7 Agu 1945</b><span>PPKI dibentuk. Ketua <b>Soekarno</b>, wakil ketua <b>Mohammad Hatta</b>.</span></div>
+      <div class="baris"><b class="k">18 Agu 1945</b><span>Sidang PPKI mengesahkan <b>UUD 1945</b> beserta Pembukaannya, serta memilih Soekarno dan Hatta sebagai Presiden dan Wakil Presiden.</span></div>
+      <div class="kotak-a"><div class="jd" style="color:#1F4E5F">SILA PERTAMA DIUBAH DEMI PERSATUAN</div><s style="color:#5B6672">Ketuhanan, dengan kewajiban menjalankan syari’at Islam bagi pemeluk-pemeluknya</s><br>→ <b>Ketuhanan Yang Maha Esa</b></div>
+      <div class="kotak-a" style="border-color:#1F4E5F"><div class="jd" style="color:#1F4E5F">RUMUSAN SAH · PEMBUKAAN UUD 1945 ALINEA KEEMPAT</div>
+        <ol style="margin:4px 0 0;padding-left:20px"><li>Ketuhanan Yang Maha Esa</li><li>Kemanusiaan yang adil dan beradab</li><li>Persatuan Indonesia</li><li>Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan</li><li>Keadilan sosial bagi seluruh rakyat Indonesia</li></ol></div>
+    </div>
+  </section>
+
+  <section class="sek g-a">
+    <div class="lbl-bab">Strategi</div>
+    <h2>Langkah menjawab soal sejarah</h2>
+    <ol class="h-langkah"><li>Tandai kata kerja di soal: <b>dinamai</b> (1 Juni), <b>disusun</b> (22 Juni), <b>disahkan</b> (18 Agustus).</li><li>Tandai lembaganya: BPUPKI membahas, Panitia Sembilan menyusun, PPKI mengesahkan.</li><li>Untuk soal urutan, susun dulu garis waktu di kertas buram sebelum membaca opsi.</li></ol>
+    <h2 style="margin-top:18px;color:#D64534">Jebakan yang sering muncul</h2>
+    <ul class="jebak">
+      <li>Ketua BPUPKI adalah <b>Radjiman</b>, bukan Soekarno. Soekarno memimpin Panitia Sembilan dan PPKI.</li>
+      <li><b>17 Agustus</b> adalah proklamasi. Pengesahan UUD 1945 terjadi <b>18 Agustus</b>.</li>
+      <li>Rumusan sah ada di Pembukaan alinea <b>keempat</b>, bukan di batang tubuh UUD.</li>
+      <li>Urutan usulan Soekarno menaruh ketuhanan di nomor lima. Rumusan final menaruhnya di nomor satu.</li>
+    </ul>
+    <div class="pel-a" aria-hidden="true">${pelatuk("fokus")}</div>
+  </section>
+
+  ${bagianLatihan(SOAL, "5 soal, satu kartu sekali jawab", { href: "/cpns/drill/?sub=twk&topik=Pancasila&mulai=1", teks: "Drill TWK: Pancasila" })}
+
+  <section class="sek g-b">
+    <div class="lbl-bab">Penutup</div>
+    <h2>Ingat ini</h2>
+    <div class="papan3">
+      <div><em>29 Mei–1 Juni 1945</em>: sidang I BPUPKI membahas dasar negara.</div>
+      <div><em>22 Juni 1945</em>: Panitia Sembilan menyusun Piagam Jakarta.</div>
+      <div><em>18 Agustus 1945</em>: PPKI mengesahkan rumusan final.</div>
+    </div>
+    <p class="h-slogan">Asah sedikit, tajam tiap hari.</p>
+  </section>
+
+  <p class="foot">Materi, video, narasi, dan soal ditulis orisinal oleh Whetio. Suara narasi dibuat dengan Gemini TTS. Sumber: Pembukaan UUD NRI 1945, Keputusan Presiden Nomor 24 Tahun 2016 tentang Hari Lahir Pancasila (setkab.go.id), dan risalah sidang BPUPKI–PPKI.</p>
+</main>` + kaki();
+
+aktifkan(document.getElementById("app"), SOAL);
+</script>
+</body>
+</html>
