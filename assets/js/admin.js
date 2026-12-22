@@ -66,7 +66,8 @@ function renderBayar(h) {
   const j = bayar.jumlah || {}, semua = Object.values(j).reduce((a, b) => a + b, 0);
   h += `<p class="panel">Paywall: <b>${bayar.aktif ? "aktif" : "belum aktif"}</b> · Akses Penuh aktif: <b>${bayar.aksesAktif}</b> akun</p>`;
   h += `<div class="modebar"><div class="seg">${ST_BAYAR.map(([s, t]) => `<button data-filter-bayar="${s}" aria-pressed="${filterBayar === s}">${t} <span class="mono">${s ? j[s] || 0 : semua}</span></button>`).join("")}</div></div>`;
-  h += `<section class="panel"><h2>Aktifkan manual</h2><div class="nav lp-aksi"><input class="isian-admin" id="manual" placeholder="Kode dua kata (mis. pelatuk tajam) atau email akun"><button class="btn kecil pri" data-manual>Aktifkan</button></div></section>`;
+  h += `<section class="panel"><h2>Aktifkan manual</h2><div class="nav lp-aksi"><input class="isian-admin" id="manual" placeholder="Kode dua kata (mis. pelatuk tajam) atau email akun"><label class="hint" style="display:flex;align-items:center;gap:6px">Berlaku s.d. <input type="date" class="isian-admin" id="manual-sampai" style="width:auto"></label><button class="btn kecil pri" data-manual>Aktifkan</button></div>
+    <p class="hint">Kosongkan tanggal untuk masa Akses Penuh biasa. Email yang belum punya akun tetap bisa diaktifkan: aksesnya menempel saat pemilik email itu mendaftar dan masuk.</p></section>`;
   const kl = bayar.klaim || [], mn = bayar.menunggu || [];
   h += `<details class="panel"${kl.length ? " open" : ""}><summary><b>Klaim “sudah bayar, lupa kode”</b> <span class="mono">${kl.length}</span></summary>
     ${kl.length ? `<table class="tbl"><thead><tr><th>Dikirim</th><th>Email akun</th><th>Nama Trakteer · waktu bayar</th></tr></thead><tbody>${kl.map((k) => `<tr><td>${waktu(k.dibuat)}</td><td>${esc(k.email)}</td><td>${esc((k.konteks || {}).nama_trakteer || "")} · ${esc((k.konteks || {}).waktu_bayar || "")}</td></tr>`).join("")}</tbody></table>` : '<p class="hint">Belum ada klaim.</p>'}</details>`;
@@ -82,12 +83,17 @@ async function muatBayar() {
   if (!r.ok) return render("Database sedang bermasalah. Coba lagi sebentar lagi.");
   bayar = await r.json(); render();
 }
-async function aktifkan(tujuan, pembayaran_id, tombol) {
+async function aktifkan(tujuan, pembayaran_id, tombol, sampai) {
   if (!tujuan) return;
   tombol.disabled = true;
-  const r = await fetch("/api/bayar/", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ aksi: "aktifkan", tujuan, pembayaran_id }) }).catch(() => null);
+  const r = await fetch("/api/bayar/", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ aksi: "aktifkan", tujuan, pembayaran_id, sampai: sampai || undefined }) }).catch(() => null);
   const d = r ? await r.json().catch(() => ({})) : {};
-  if (r && r.ok) { tombol.textContent = `Aktif: ${d.email || "✓"}`; setTimeout(muatBayar, 900); } else { tombol.disabled = false; tombol.textContent = d.message ? "Gagal" : "Gagal, coba lagi"; if (d.message) alert(d.message); }
+  if (r && r.ok) {
+    const tgl = d.sampai ? new Date(d.sampai).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Makassar" }) : "";
+    tombol.textContent = `${d.tertunda ? "Menunggu daftar" : "Aktif"}: ${d.email || "✓"}${tgl ? " s.d. " + tgl : ""}`;
+    if (d.tertunda) alert(`${d.email} belum punya akun. Akses Penuh${tgl ? " s.d. " + tgl : ""} akan aktif otomatis setelah ia mendaftar di whetio.com/akun/ dan memverifikasi email.`);
+    setTimeout(muatBayar, 900);
+  } else { tombol.disabled = false; tombol.textContent = d.message ? "Gagal" : "Gagal, coba lagi"; if (d.message) alert(d.message); }
 }
 
 function render(pesan) {
@@ -125,7 +131,7 @@ app.addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.tab) { tab = b.dataset.tab; history.replaceState(null, "", tab === "bayar" ? "?tab=bayar" : location.pathname); render(); return tab === "bayar" ? muatBayar() : muat(); }
   if (b.dataset.filterBayar !== undefined) { filterBayar = b.dataset.filterBayar; bayar = null; render(); return muatBayar(); }
-  if (b.dataset.manual !== undefined) return aktifkan(document.getElementById("manual").value.trim(), null, b);
+  if (b.dataset.manual !== undefined) return aktifkan(document.getElementById("manual").value.trim(), null, b, (document.getElementById("manual-sampai") || {}).value || "");
   const kb = b.closest("[data-bayar]");
   if (kb && b.dataset.isi) { const i = kb.querySelector("input.isian-admin"); i.value = b.dataset.isi; i.focus(); return; }
   if (kb && b.dataset.aktifkan !== undefined) return aktifkan(kb.querySelector("input.isian-admin").value.trim(), kb.dataset.bayar, b);

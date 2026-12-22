@@ -85,11 +85,21 @@ export function adalahAdmin(u) {
 export async function aksesDari(q, u) {
   if (!u) return null;
   if (adalahAdmin(u)) return { sampai: BERLAKU_SAMPAI, sumber: "admin" };
-  const [a] = await q`SELECT berlaku_sampai, sumber FROM akses WHERE user_id = ${u.id} AND berlaku_sampai > now()`;
+  let [a] = await q`SELECT berlaku_sampai, sumber FROM akses WHERE user_id = ${u.id} AND berlaku_sampai > now()`;
+  if (!a && u.verified && u.email) {
+    // Akses yang diberikan admin sebelum akun dibuat disimpan dengan user_id "email:<email>"; dipindah ke akun saat pemiliknya masuk.
+    const kunci = "email:" + u.email.toLowerCase();
+    const [t] = await q`SELECT berlaku_sampai, sumber, ref FROM akses WHERE user_id = ${kunci} AND berlaku_sampai > now()`;
+    if (t) {
+      await berikanAkses(q, u.id, u.email, t.sumber, t.ref, new Date(t.berlaku_sampai).toISOString());
+      await q`DELETE FROM akses WHERE user_id = ${kunci}`;
+      a = t;
+    }
+  }
   return a ? { sampai: new Date(a.berlaku_sampai).toISOString(), sumber: a.sumber } : null;
 }
-export async function berikanAkses(q, userId, email, sumber, ref) {
-  await q`INSERT INTO akses (user_id, email, berlaku_sampai, sumber, ref) VALUES (${userId}, ${email || null}, ${BERLAKU_SAMPAI}, ${sumber}, ${ref || null})
+export async function berikanAkses(q, userId, email, sumber, ref, sampai = BERLAKU_SAMPAI) {
+  await q`INSERT INTO akses (user_id, email, berlaku_sampai, sumber, ref) VALUES (${userId}, ${email || null}, ${sampai}, ${sumber}, ${ref || null})
     ON CONFLICT (user_id) DO UPDATE SET berlaku_sampai = GREATEST(akses.berlaku_sampai, EXCLUDED.berlaku_sampai), sumber = EXCLUDED.sumber, ref = EXCLUDED.ref, diubah = now()`;
 }
 

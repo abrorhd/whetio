@@ -4,7 +4,8 @@
 // GET  /api/bayar/?admin=1&status=  → daftar pembayaran (khusus admin)
 // POST /api/bayar/ { aksi:"kode" }  → buat/ambil kode pembayaran milik pengguna
 // POST /api/bayar/ { aksi:"klaim", nama, waktu, catatan? } → "sudah bayar tapi lupa kode" (masuk ke admin)
-// POST /api/bayar/ { aksi:"aktifkan", pembayaran_id?, tujuan:"pelatuk tajam"|email } → aktifkan manual (admin)
+// POST /api/bayar/ { aksi:"aktifkan", pembayaran_id?, tujuan:"pelatuk tajam"|email, sampai?:"YYYY-MM-DD" } → aktifkan manual (admin).
+//   Email yang belum punya akun diberi akses tertunda; akses itu menempel saat pemiliknya masuk dengan email terverifikasi.
 // POST /api/bayar/ { aksi:"tandai", pembayaran_id, status } → ubah status pembayaran (admin)
 import { sql, pastikanSkema, penggunaDari, bodyJSON, adalahAdmin, aksesDari, berikanAkses, paywallAktif, HARGA, BERLAKU_SAMPAI, TRAKTEER_URL } from "./_lib.js";
 
@@ -95,6 +96,14 @@ export default async function handler(req, res) {
       if (!adalahAdmin(u)) return res.status(u ? 403 : 401).json({ message: "Khusus admin." });
       if (b.aksi === "aktifkan") {
         const tujuan = String(b.tujuan || "").trim();
+        let sampai = BERLAKU_SAMPAI;
+        if (b.sampai) {
+          const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(b.sampai));
+          const iso = m ? `${m[1]}-${m[2]}-${m[3]}T23:59:59+08:00` : "";
+          const t = Date.parse(iso);
+          if (!m || !t || t < Date.now() || t > Date.parse("2031-01-01T00:00:00+08:00")) return res.status(400).json({ message: "Tanggal berlaku tidak valid (harus setelah hari ini, paling lambat 2030)." });
+          sampai = iso;
+        }
         let target = null;
         const calon = tujuan.includes("@") ? [] : calonKode(tujuan);
         if (calon.length) [target] = await q`SELECT user_id, email FROM pesanan WHERE kode = ANY(${calon}) ORDER BY (status = 'menunggu') DESC, dibuat DESC LIMIT 1`;
@@ -103,13 +112,18 @@ export default async function handler(req, res) {
           if (!target) [target] = await q`SELECT user_id, email FROM profil WHERE lower(email) = lower(${tujuan}) LIMIT 1`;
           if (!target) [target] = await q`SELECT user_id, email FROM laporan WHERE user_id IS NOT NULL AND lower(email) = lower(${tujuan}) ORDER BY dibuat DESC LIMIT 1`;
         }
+        if (!target && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(tujuan) && !b.pembayaran_id) {
+          const email = tujuan.toLowerCase();
+          await berikanAkses(q, "email:" + email, email, "manual", null, sampai);
+          return res.status(200).json({ ok: true, email, tertunda: true, sampai });
+        }
         if (!target) return res.status(404).json({ message: "Kode atau email tidak ditemukan. Pengguna perlu masuk ke Whetio dan membuka halaman Akses Penuh sekali." });
         const pid = b.pembayaran_id ? String(b.pembayaran_id) : null;
-        await berikanAkses(q, target.user_id, target.email, "manual", pid);
+        await berikanAkses(q, target.user_id, target.email, "manual", pid, sampai);
         await q`UPDATE pesanan SET status = 'lunas', dibayar = now(), pembayaran_id = ${pid} WHERE user_id = ${target.user_id} AND status = 'menunggu'`;
         if (pid) await q`UPDATE pembayaran SET status = 'manual', user_id = ${target.user_id}, diubah = now() WHERE id = ${pid}`;
         await q`UPDATE laporan SET status = 'selesai', catatan = 'Akses Penuh diaktifkan manual', diubah = now() WHERE kategori = 'bayar' AND user_id = ${target.user_id} AND status IN ('baru', 'ditinjau')`;
-        return res.status(200).json({ ok: true, email: target.email });
+        return res.status(200).json({ ok: true, email: target.email, sampai });
       }
       if (b.aksi === "tandai") {
         const st = String(b.status || "");
