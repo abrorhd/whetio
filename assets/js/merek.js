@@ -63,6 +63,39 @@ function sementara(el, mood, ms) {
   el.dataset.mood = mood; clearTimeout(el._t);
   el._t = setTimeout(() => { el.dataset.mood = el._asal; el._asal = null; }, ms);
 }
+// Suara "tok" paruh mengetuk kayu, disintesis dengan Web Audio (tanpa berkas audio). Konteks audio baru dibuat
+// saat klik pertama, sesuai aturan autoplay peramban.
+let audio = null;
+function tok(tunda = 0) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audio) {
+      const ctx = new AC(), keluar = ctx.createGain();
+      keluar.gain.value = 0.75; keluar.connect(ctx.destination);
+      const n = Math.floor(ctx.sampleRate * 0.03), derau = ctx.createBuffer(1, n, ctx.sampleRate), d = derau.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      audio = { ctx, keluar, derau };
+    }
+    const { ctx, keluar, derau } = audio;
+    if (ctx.state === "suspended") ctx.resume();
+    const t = ctx.currentTime + tunda, nada = 1 + (Math.random() - 0.5) * 0.12;   // sedikit beda tiap ketukan
+    // Badan kayu: dua nada sinus yang turun cepat dan cepat redam.
+    [[880, 0.5], [1740, 0.18]].forEach(([f, v]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(f * nada, t); o.frequency.exponentialRampToValueAtTime(f * nada * 0.62, t + 0.05);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+      o.connect(g).connect(keluar); o.start(t); o.stop(t + 0.09);
+    });
+    // Ujung paruh menyentuh kayu: derau pendek lewat filter bandpass.
+    const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = derau; bp.type = "bandpass"; bp.frequency.value = 2400 * nada; bp.Q.value = 3;
+    g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    src.connect(bp).connect(g).connect(keluar); src.start(t);
+  } catch (e) {}
+}
+
 function picu(el, kelas, ms) { el.classList.remove(kelas); void el.getBoundingClientRect(); el.classList.add(kelas); setTimeout(() => el.classList.remove(kelas), ms); }
 
 // Kawanan pelatuk kecil di latar, dan dialog laporan/kritik-saran.
@@ -84,6 +117,10 @@ if (typeof document !== "undefined" && !window.__pelatukHidup) {
   });
   document.addEventListener("click", (e) => {
     const p = e.target.closest && e.target.closest("svg.pelatuk");
-    if (p && !tenang()) picu(p, "anim-patuk", 950);
+    if (p && !tenang()) {
+      picu(p, "anim-patuk", 950);
+      // anim-patuk: kepala maju 3 kali (0,3 dtk per patukan), paruh menyentuh batang di tengah tiap patukan.
+      [0.15, 0.45, 0.75].forEach((w) => tok(w));
+    }
   });
 }
