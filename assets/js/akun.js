@@ -1,4 +1,4 @@
-// Halaman /akun/: daftar, masuk, verifikasi kode email, lupa password, sinkron, keluar, hapus akun.
+// Halaman /akun/: daftar, masuk, verifikasi kode email, lupa password, ubah password, sinkron, keluar, hapus akun.
 import { kepalaSitus } from "./kuis.js";
 import { pelatuk } from "./merek.js";
 import { kaki } from "./beranda.js";
@@ -10,9 +10,13 @@ const app = document.getElementById("app");
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const lanjut = (() => { const x = new URLSearchParams(location.search).get("lanjut") || ""; return /^\/(?!\/)[\w\-./?=&%]*$/.test(x) && !x.startsWith("/akun") ? x : ""; })();
 let v = { layar: "muat", email: "", pesan: "", galat: "", sibuk: false, user: null };
+// Panel ubah password punya status sendiri agar tidak bercampur dengan pesan sinkron.
+const pw = { buka: false, sibuk: false, galat: "", pesan: "" };
 
 const PESAN_GALAT = [
   [/invalid email or password|invalid_email_or_password|INVALID_EMAIL_OR_PASSWORD/i, "Email atau password salah."],
+  [/INVALID_PASSWORD|^\s*invalid password/i, "Password saat ini salah."],
+  [/PASSWORD_TOO_LONG|password.*too long/i, "Password terlalu panjang."],
   [/already exists|USER_ALREADY_EXISTS/i, "Email ini sudah terdaftar. Silakan masuk, atau pakai Lupa password."],
   [/not verified|EMAIL_NOT_VERIFIED/i, "Email belum diverifikasi. Kami kirimkan kode verifikasi."],
   [/password.*(short|least)|PASSWORD_TOO_SHORT/i, "Password minimal 8 karakter."],
@@ -43,7 +47,8 @@ function layar() {
   if (L === "lupa") return form(`<h2 style="margin-top:0">Lupa password</h2><p class="hint" style="font-size:14px">Kami kirimkan kode 6 digit untuk membuat password baru.</p>` + fld("email", "Email", "email", `autocomplete="email" required value="${esc(v.email)}"`) +
     `<p style="margin:8px 0 0"><a href="#" data-layar="masuk">Kembali ke Masuk</a></p>`, "Kirim kode", "lupa");
   if (L === "reset") return form(`<h2 style="margin-top:0">Buat password baru</h2><p class="hint" style="font-size:14px">Masukkan kode yang dikirim ke <b>${esc(v.email)}</b>.</p>` + fld("otp", "Kode", "text", 'inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6}" maxlength="6"') +
-    fld("password", "Password baru (minimal 8 karakter)", "password", 'autocomplete="new-password" required minlength="8"'), "Simpan password baru", "reset");
+    fld("password", "Password baru (minimal 8 karakter)", "password", 'autocomplete="new-password" required minlength="8"') +
+    (v.user ? `<p style="margin:8px 0 0"><a href="#" data-layar="profil">Batal, kembali ke akun</a></p>` : ""), "Simpan password baru", "reset");
   // profil
   const a = A.akun() || {};
   return `<section class="panel" style="max-width:520px;margin:14px auto;text-align:center">${pelatuk("ramah", "akun-pl anim-masuk")}
@@ -54,7 +59,47 @@ function layar() {
     <p class="hint" style="margin-top:14px">Progres otomatis tersimpan ke akun setiap kali satu subtes selesai, dan diambil lagi saat Anda membuka situs di perangkat lain.</p></section>
     ${paywall() ? `<section class="panel akses-ringkas" style="max-width:520px;margin:14px auto"><h2>Akses Penuh</h2>${penuh() ? `<p style="margin:0"><span class="tag ok">aktif</span> sampai <b>${tglPendek((bacaAkses() || {}).sampai)}</b>. Semua arsip paket dan latihan tanpa batas terbuka.</p>`
       : `<p style="margin:0 0 10px">Akun gratis: paket hari ini dan ${BATAS.gratis.sesi} sesi latihan bebas per hari.</p><a class="btn spark kecil" href="/akses/">Buka Akses Penuh · ${rupiah((bacaAkses() || {}).harga || 10000)}</a>`}</section>` : ""}
+    ${panelPassword(a.email || (v.user && v.user.email) || "")}
     <section class="panel" style="max-width:520px;margin:14px auto"><h2>Hapus akun</h2><p class="hint" style="font-size:13.5px">Menghapus semua progres yang tersimpan di server beserta akun Anda. Progres di browser ini tidak ikut terhapus.${paywall() && penuh() ? " <b>Akses Penuh yang sudah dibayar ikut hilang.</b>" : ""}</p><button class="btn kecil" data-aksi-link="hapus">Hapus akun &amp; data</button></section>`;
+}
+function panelPassword(email) {
+  const info = pw.pesan ? `<p class="ok-t" role="status">${esc(pw.pesan)}</p>` : "";
+  if (!pw.buka) return `<section class="panel" id="ubah-password" style="max-width:520px;margin:14px auto"><h2>Ubah password</h2>${info}
+    <p class="hint" style="font-size:13.5px">Ganti password akun ini. Anda perlu memasukkan password yang sekarang.</p><button class="btn kecil" data-aksi-link="pw-buka">Ubah password</button></section>`;
+  return `<section class="panel" id="ubah-password" style="max-width:520px;margin:14px auto"><h2>Ubah password</h2>
+    <form data-aksi="ubah-password" novalidate><input type="email" name="username" autocomplete="username" value="${esc(email)}" hidden>
+    ${fld("pw-lama", "Password saat ini", "password", 'autocomplete="current-password" required')}
+    ${fld("pw-baru", "Password baru (minimal 8 karakter)", "password", 'autocomplete="new-password" required minlength="8" maxlength="128"')}
+    ${fld("pw-ulang", "Ulangi password baru", "password", 'autocomplete="new-password" required minlength="8" maxlength="128"')}
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;font-size:13.5px"><input type="checkbox" name="pw-cabut" checked style="margin-top:3px"> <span>Keluarkan akun ini dari perangkat lain <span class="hint">(perangkat ini tetap masuk)</span></span></label>
+    ${pw.galat ? `<p class="no-t" role="alert">${esc(pw.galat)}</p>` : ""}
+    <div class="cta" style="margin-top:10px"><button class="btn pri kecil" type="submit"${pw.sibuk ? " disabled" : ""}>${pw.sibuk ? "Menyimpan…" : "Simpan password baru"}</button><button class="btn kecil" type="button" data-aksi-link="pw-tutup"${pw.sibuk ? " disabled" : ""}>Batal</button></div>
+    <p style="margin:10px 0 0;font-size:13.5px"><a href="#" data-aksi-link="pw-lupa">Lupa password saat ini?</a> Kami kirimkan kode ke ${esc(email)}.</p></form></section>`;
+}
+async function ubahPassword(fd) {
+  const lama = fd["pw-lama"] || "", baru = fd["pw-baru"] || "", ulang = fd["pw-ulang"] || "", cabut = !!fd["pw-cabut"];
+  const galat = !lama ? "Isi password saat ini." : baru.length < 8 ? "Password baru minimal 8 karakter." : baru.length > 128 ? "Password terlalu panjang."
+    : baru !== ulang ? "Ulangi password baru belum sama." : baru === lama ? "Password baru harus berbeda dari password saat ini." : "";
+  // Render ulang mengosongkan isian; kembalikan isinya agar pengguna tidak mengetik ulang semuanya.
+  const kembalikan = (tanpaLama) => {
+    const set = (id, x) => { const el = document.getElementById(id); if (el) el.value = x; };
+    if (!tanpaLama) set("f-pw-lama", lama); set("f-pw-baru", baru); set("f-pw-ulang", ulang);
+    const c = document.querySelector('#ubah-password input[name="pw-cabut"]'); if (c) c.checked = cabut;
+    const f = document.getElementById(tanpaLama ? "f-pw-lama" : baru !== ulang ? "f-pw-ulang" : "f-pw-baru"); if (f) f.focus();
+  };
+  if (galat) { Object.assign(pw, { galat, pesan: "" }); render(); kembalikan(!lama); return; }
+  Object.assign(pw, { sibuk: true, galat: "", pesan: "" }); render();
+  try {
+    await A.ubahPassword(lama, baru, cabut);
+    v.user = (await A.sesi()) || v.user;
+    Object.assign(pw, { buka: false, sibuk: false, pesan: "Password berhasil diubah." + (cabut ? " Perangkat lain perlu masuk lagi dengan password baru." : "") });
+  } catch (e) {
+    Object.assign(pw, { sibuk: false, galat: e && e.status === 401 && !/INVALID_PASSWORD/i.test(e.kode || "") ? "Sesi berakhir. Keluar lalu masuk lagi, kemudian ulangi." : terjemah(e) });
+    render(); kembalikan(true);
+    return;
+  }
+  render();
+  const el = document.getElementById("ubah-password"); if (el) el.scrollIntoView({ block: "nearest" });
 }
 function render() {
   const ajak = lanjut && v.layar !== "profil" ? `<p class="panel" style="max-width:440px;margin:10px auto 0;text-align:center"><b>Silakan masuk untuk menyimpan progres belajar ${lanjut.startsWith("/cpns") ? "CPNS" : "psikotes"}.</b><br><span class="hint">Belum punya akun? Pilih tab Daftar — gratis.</span></p>` : "";
@@ -76,6 +121,7 @@ async function setelahMasuk() {
 app.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const fd = Object.fromEntries(new FormData(ev.target)), aksi = ev.target.dataset.aksi;
+  if (aksi === "ubah-password") return ubahPassword(fd);
   if (fd.email) v.email = fd.email.trim().toLowerCase();
   set({ sibuk: true, galat: "", pesan: "" });
   try {
@@ -108,6 +154,15 @@ app.addEventListener("click", async (ev) => {
   ev.preventDefault();
   if (t.dataset.layar) return set({ layar: t.dataset.layar, galat: "", pesan: "" });
   const a = t.dataset.aksiLink;
+  if (a === "pw-buka") { Object.assign(pw, { buka: true, galat: "", pesan: "" }); render(); const f = document.getElementById("f-pw-lama"); if (f) f.focus(); return; }
+  if (a === "pw-tutup") { Object.assign(pw, { buka: false, galat: "" }); return render(); }
+  if (a === "pw-lupa") {
+    const email = ((A.akun() || {}).email || (v.user && v.user.email) || "").toLowerCase();
+    if (!email) return;
+    Object.assign(pw, { sibuk: true, galat: "" }); render();
+    try { await A.kirimKodeReset(email); Object.assign(pw, { buka: false, sibuk: false }); v.email = email; return set({ layar: "reset", galat: "", pesan: "Kode sudah dikirim ke email Anda." }); }
+    catch (e) { Object.assign(pw, { sibuk: false, galat: terjemah(e) }); return render(); }
+  }
   if (a === "kirim-ulang") { try { await A.kirimKodeVerifikasi(v.email); set({ pesan: "Kode baru sudah dikirim.", galat: "" }); } catch (e) { set({ galat: terjemah(e) }); } }
   if (a === "sinkron") { set({ sibuk: true, galat: "", pesan: "Menyinkronkan…" }); try { const r = await A.sinkronPenuh(); set({ sibuk: false, pesan: `Sinkron selesai${r.berubah ? ` — ${r.berubah} hasil diambil` : ""}.` }); } catch (e) { set({ sibuk: false, pesan: "", galat: terjemah(e) }); } }
   if (a === "keluar") { await A.keluar(); set({ layar: "masuk", user: null, pesan: "Anda sudah keluar. Masuk lagi untuk melanjutkan latihan.", galat: "" }); }

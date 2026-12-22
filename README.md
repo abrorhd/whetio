@@ -29,7 +29,7 @@ Whetio adalah situs persiapan ujian dengan beberapa program. Laman depan hanya b
 | `/psikotes/latihan/` | Latihan bebas tanpa batas: pilih subtes, jumlah soal, tempo 150/100/80% |
 | `/psikotes/metode/` | Metode belajar, teknik per subtes, panduan kepribadian, rencana harian sampai hari H |
 | `/tip/` | Dukungan lewat Trakteer (trakteer.id/whetio) |
-| `/akun/` | Daftar/masuk (email + password, verifikasi kode email), sinkron progres, keluar, hapus akun |
+| `/akun/` | Daftar/masuk (email + password, verifikasi kode email), ubah password (password saat ini wajib, opsi keluarkan perangkat lain; lewat `change-password` Neon Auth), sinkron progres, keluar, hapus akun |
 | `/privasi/` | Kebijakan privasi |
 
 ## Susunan paket simulasi penuh

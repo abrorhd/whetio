@@ -27,6 +27,8 @@ export const kirimKodeVerifikasi = (email) => auth("email-otp/send-verification-
 export const verifikasiEmail = (email, otp) => auth("email-otp/verify-email", { email, otp });
 export const kirimKodeReset = (email) => auth("email-otp/send-verification-otp", { email, type: "forget-password" });
 export const resetPassword = (email, otp, password) => auth("email-otp/reset-password", { email, otp, password });
+// Ubah password saat sudah masuk; password saat ini wajib. revokeOtherSessions mengeluarkan sesi di perangkat lain.
+export const ubahPassword = (lama, baru, cabutLain) => auth("change-password", { currentPassword: lama, newPassword: baru, revokeOtherSessions: !!cabutLain });
 export async function sesi() {
   const d = await auth("get-session").catch(() => null);
   if (d && d.user) { const a = akun() || {}; tulis(K_AKUN, { ...a, email: d.user.email, nama: d.user.name || "" }); return d.user; }
