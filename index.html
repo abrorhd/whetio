@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Whetio — Asah sedikit, tajam tiap hari</title>
-<meta name="description" content="Whetio: latihan persiapan ujian harian yang singkat dan presisi. Program: Persiapan UPKP (Psikotes, TPA, dan TBI UPKP 2027), Persiapan CPNS (simulasi SKD, drill, materi), serta IELTS/TOEFL (segera hadir).">
+<meta name="description" content="Whetio: latihan persiapan ujian harian yang singkat dan presisi. Program: Persiapan UPKP (Psikotes, TPA, dan TBI UPKP 2027), Persiapan CPNS (simulasi SKD, drill, materi), serta TBI dan IELTS/TOEFL (segera hadir).">
 <meta name="theme-color" content="#1F4E5F">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +29,7 @@ const PROGRAM = () => {
   return [
     { href: "/upkp/", ikon: "target", tag: statusUpkp(), judul: "Persiapan UPKP", sub: "Persiapan Psikotes UPKP 2027 (simulasi, materi, latihan bebas), serta Persiapan TPA dan TBI UPKP 2027 (segera hadir).", aksi: "Buka" },
     { href: "/cpns/", ikon: "buku", tag: skdStatus(), judul: "Program Persiapan CPNS", sub: "Simulasi SKD CAT 110 soal, drill TWK/TIU/TKP dengan pembahasan, dan materi bervideo.", aksi: "Buka" },
+    { href: "/upkp/tbi/", ikon: "bahasa", tag: "Segera hadir", judul: "Persiapan TBI", sub: "Latihan Tes Bahasa Inggris (TBI). Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
     { href: "/ielts-toefl/", ikon: "bahasa", tag: "Segera hadir", judul: "Persiapan IELTS/TOEFL", sub: "Latihan bahasa Inggris untuk tes IELTS dan TOEFL. Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
   ];
 };

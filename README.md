@@ -16,7 +16,7 @@ Whetio adalah situs persiapan ujian dengan beberapa program. Laman depan hanya b
 
 | Path | Isi |
 | --- | --- |
-| `/` | Laman depan Whetio: daftar program (Persiapan UPKP, Persiapan CPNS; IELTS/TOEFL segera hadir), traktir, kritik & saran |
+| `/` | Laman depan Whetio: daftar program (Persiapan UPKP, Persiapan CPNS; TBI dan IELTS/TOEFL segera hadir), traktir, kritik & saran |
 | `/upkp/` | Laman Persiapan UPKP: hitung mundur ke 15 Nov 2027, kartu Psikotes UPKP 2027, TPA dan TBI UPKP 2027 (segera hadir) |
 | `/upkp/tpa/`, `/upkp/tbi/` | Persiapan TPA dan TBI UPKP 2027: pemberitahuan "segera hadir" |
 | `/psikotes/` | Laman Persiapan Psikotes UPKP 2027: hitung mundur ke UPKP 15 Nov 2027, paket terbaru, menu program (Materi, Latihan bebas, Metode, Akun, Akses Penuh), fokus latihan, progres, semua paket |
