@@ -32,15 +32,19 @@ const PROGRAM = () => [
   { href: "/upkp/tbi/", ilus: "buku", tag: "Segera hadir", judul: "Persiapan TBI", sub: "Latihan Tes Bahasa Inggris (TBI). Program ini sedang disiapkan.", bagian: "diumumkan nanti", aksi: "Lihat", segera: true },
   { href: "/ielts-toefl/", ilus: "dunia", tag: "Segera hadir", judul: "Persiapan IELTS/TOEFL", sub: "Latihan bahasa Inggris untuk tes IELTS dan TOEFL. Program ini sedang disiapkan.", bagian: "diumumkan nanti", aksi: "Lihat", segera: true },
 ];
-// Narasi "materi melimpah, tempat mengasah sedikit" (pola 2): kisi ikon sumber belajar vs slot latihan.
-const IK = {
-  putar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',
-  dengar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H4zM17 15h3v5h-3z"/></svg>',
-  baca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',
-  utas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="5" cy="7" r="1" fill="currentColor"/><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="5" cy="17" r="1" fill="currentColor"/></svg>',
-  ulang: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
-};
-const SUMBER = "putar dengar baca utas putar dengar utas baca putar dengar utas baca dengar utas baca putar dengar utas baca putar dengar utas baca putar".split(" ");
+// Narasi "Kenapa Whetio" (Opsi A di kanvas "Rekomendasi Visual Whetio"): batang pohon berlubang patukan.
+// Satu lubang = satu sesi latihan; lubang bercincin oranye = patukan hari ini, sedang dipatuk Si Pelatuk
+// (maskot samping dari merek.js tanpa batangnya sendiri; diklik → mematuk dengan suara tok tok).
+const LUBANG = [[128, 26], [156, 54], [132, 82], [158, 110], [130, 138], [154, 166], [134, 194], [160, 222], [128, 250], [154, 276]];
+const batangPatukan = () => `<svg class="na-batang" viewBox="0 0 240 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Batang pohon dengan sepuluh lubang patukan lama dan satu lubang bercincin oranye untuk patukan hari ini yang sedang dipatuk Si Pelatuk">
+  <rect x="100" y="-60" width="104" height="560" rx="40" fill="#B9A58A"/>
+  <rect x="180" y="-60" width="24" height="560" rx="12" fill="#9C8669"/>
+  <g stroke="#A08B6E" stroke-width="3" stroke-linecap="round" fill="none"><path d="M116 4v34M172 64v30M114 150v44M174 236v34M168 320v44M118 372v40"/></g>
+  <g fill="#4A3B2A">${LUBANG.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="9"/>`).join("")}</g>
+  <ellipse cx="121" cy="310" rx="8" ry="10" fill="#4A3B2A" stroke="#E8891C" stroke-width="3.5"/>
+  ${pelatuk("patuk").replace("<svg ", '<svg x="-4" y="266" width="130" height="130" ')}
+</svg>`;
+const LEGENDA = (warna, tebal) => `<svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="10" rx="6" ry="7.5" fill="#4A3B2A" stroke="${warna}" stroke-width="${tebal}"/></svg>`;
 function render() {
 const a = akun(), pw = paywall();
 document.getElementById("app").innerHTML = kepalaSitus("") + `<main class="wrap">
@@ -65,14 +69,19 @@ document.getElementById("app").innerHTML = kepalaSitus("") + `<main class="wrap"
 </section>
 
 <section class="narasi-asah" aria-labelledby="narasi-judul">
-  <p class="label-kecil">Kenapa Whetio</p>
-  <h2 id="narasi-judul">Materinya melimpah, <span>tempat mengasahnya sedikit</span>.</h2>
-  <p>Video, podcast, PDF, dan utas tentang UPKP dan CPNS ada di mana-mana. Tempat berlatih berulang dengan waktu seperti ujian dan pembahasan yang benar masih jarang. Whetio mengisi bagian itu.</p>
-  <div class="na-kisi">
-    <figure><div class="na-grid na-sumber">${SUMBER.map((k) => `<span>${IK[k]}</span>`).join("")}</div><figcaption><b>Sumber belajar</b><span>video · podcast · PDF · utas</span></figcaption></figure>
-    <span class="na-vs" aria-hidden="true">vs</span>
-    <figure><div class="na-grid na-slot">${Array.from({ length: 24 }, (_, i) => (i === 8 ? `<span class="isi">${IK.ulang}</span>` : "<span></span>")).join("")}</div><figcaption><b>Tempat mengasah</b><span>latihan berwaktu dengan pembahasan</span></figcaption></figure>
+  <div class="na-teks">
+    <p class="label-kecil">Kenapa Whetio</p>
+    <h2 id="narasi-judul">Banyak yang membaca. <span>Sedikit yang mengasah tiap hari.</span></h2>
+    <p>Video, podcast, PDF, dan utas tentang UPKP dan CPNS ada di mana-mana. Yang jarang adalah latihan singkat yang rutin, dengan waktu seperti ujian dan pembahasan yang benar.</p>
   </div>
+  <div class="na-aksi">
+    <ul class="na-legenda">
+      <li>${LEGENDA("#B9A58A", 2)}Satu lubang patukan = satu sesi latihan</li>
+      <li>${LEGENDA("#E8891C", 2.6)}Patukan hari ini</li>
+    </ul>
+    <a class="tautan-garis" href="#program">Mulai patukan pertamamu</a>
+  </div>
+  <figure class="na-gambar">${batangPatukan()}</figure>
 </section>
 
 <section class="cara-kerja" aria-labelledby="cara-judul">

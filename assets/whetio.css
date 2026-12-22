@@ -550,25 +550,24 @@ details.langkah[open] summary{margin-bottom:6px}
 .kp-bagian b{color:var(--ink)}
 .kp-buka{align-self:flex-start;font-size:14px;margin-top:2px}
 @media (hover:none){.kartu-program:hover{transform:none;box-shadow:none}}
-/* Narasi: materi melimpah, tempat mengasah sedikit */
-.narasi-asah{position:relative;margin:24px 0;border-radius:24px;padding:28px 24px 24px 58px;background:linear-gradient(160deg,#21566A 0%,#173C49 70%,#12313C 100%);color:#F4F1EA;overflow:hidden}
-.narasi-asah::before{content:"";position:absolute;left:18px;top:-10px;bottom:-10px;width:18px;border-radius:9px;background:#B9A58A;box-shadow:inset -5px 0 0 #9C8669}
+/* Narasi "Kenapa Whetio": batang patukan (Opsi A). Satu lubang = satu sesi latihan; Si Pelatuk mematuk lubang hari ini. */
+.narasi-asah{margin:24px 0;border-radius:24px;padding:30px 30px 28px 36px;background:linear-gradient(160deg,#21566A 0%,#173C49 70%,#12313C 100%);color:#F4F1EA;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 220px;grid-template-areas:"teks gambar" "aksi gambar";column-gap:28px;row-gap:18px;align-items:start}
 .narasi-asah .label-kecil{color:#BFD6DE}
-.narasi-asah h2{font-size:clamp(25px,4.4vw,36px);line-height:1.1;letter-spacing:-.04em;margin:6px 0 10px;max-width:22ch}
-.narasi-asah h2 span{color:#F5AE55}
-.narasi-asah p{color:#D5E2E7;margin:0;max-width:58ch}
-.na-kisi{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:start;margin-top:20px;padding-top:18px;border-top:1px solid rgba(244,241,234,.18)}
-.na-kisi figure{margin:0}
-.na-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-.na-grid>span{aspect-ratio:5/4;border-radius:8px;display:grid;place-items:center;box-sizing:border-box}
-.na-grid svg{width:16px;height:16px}
-.na-sumber>span{background:rgba(244,241,234,.07);border:1px solid rgba(244,241,234,.28);color:#D5E2E7}
-.na-slot>span{border:1.5px dashed rgba(244,241,234,.32)}
-.na-slot>span.isi{background:#E8891C;border:0;color:#1B1206}
-.na-vs{align-self:center;font-family:var(--mono);font-size:14px;color:#BFD6DE}
-.na-kisi figcaption{margin-top:10px;display:flex;flex-direction:column}
-.na-kisi figcaption b{font-size:15px}
-.na-kisi figcaption span{font-size:12.5px;color:#D5E2E7}
+.narasi-asah h2{font-size:clamp(25px,4.4vw,36px);line-height:1.1;letter-spacing:-.04em;margin:6px 0 12px;max-width:20ch}
+.narasi-asah h2 span{color:#F5AE55;display:block;text-wrap:balance}
+.narasi-asah p{color:#D5E2E7;margin:0;max-width:56ch}
+.na-teks{grid-area:teks}
+.na-aksi{grid-area:aksi;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.na-legenda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.4;color:#D5E2E7}
+.na-legenda li{display:flex;align-items:center;gap:10px}
+.na-legenda svg{width:18px;height:18px;flex:none}
+.narasi-asah .tautan-garis{color:#F4F1EA;text-decoration-color:#F5AE55;font-size:15px;padding:4px 0}
+.narasi-asah .tautan-garis:hover{color:#F5AE55}
+/* Batang menembus tepi atas dan bawah panel; gambar dipotong dari bawah (lubang hari ini dan maskot selalu tampak). */
+.na-gambar{grid-area:gambar;margin:-30px 0 -28px;min-height:420px;position:relative}
+.na-batang{position:absolute;inset:0;width:100%;height:100%;display:block}
+.na-batang svg.pelatuk{overflow:visible}
+.na-batang .pl-batang{display:none}
 /* Cara kerja 01–03 */
 .cara-kerja{margin:24px 0;border-radius:22px;padding:26px 24px;background:var(--spark-soft);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center}
 .cara-kerja h2{font-size:clamp(24px,4vw,32px);line-height:1.1;letter-spacing:-.03em;margin:6px 0 10px}
@@ -605,8 +604,9 @@ details.langkah[open] summary{margin-bottom:6px}
 @media (max-width:760px){.kartu-program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .cara-kerja{grid-template-columns:1fr;gap:12px;padding:22px 18px}
-  .narasi-asah{padding:22px 18px 20px 46px}.narasi-asah::before{left:14px;width:14px}
-  .na-kisi{grid-template-columns:1fr;gap:12px}.na-vs{justify-self:start}
+  .narasi-asah{padding:24px 18px 20px;grid-template-columns:minmax(0,1fr) 116px;grid-template-areas:"teks teks" "aksi gambar";column-gap:12px;row-gap:12px}
+  .na-aksi{align-self:center}
+  .na-gambar{margin:0 0 -20px;min-height:236px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 56px);mask-image:linear-gradient(to bottom,transparent,#000 56px)}
   .hero-segera{grid-template-columns:1fr;gap:22px;padding:26px 20px}
   .ubin-maskot{width:118px;height:118px;border-radius:30px}.ubin-maskot svg{width:84px;height:97px}
   .tiket{grid-template-columns:84px minmax(0,1fr)}.tiket::before,.tiket::after{left:73px}
@@ -614,4 +614,5 @@ details.langkah[open] summary{margin-bottom:6px}
   .deret-angka>div{padding:0 14px}
 }
 @media (max-width:460px){.kartu-program-grid{grid-template-columns:1fr}.kp-ilus{height:124px}}
+@media (max-width:380px){.narasi-asah{grid-template-columns:minmax(0,1fr) 96px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
