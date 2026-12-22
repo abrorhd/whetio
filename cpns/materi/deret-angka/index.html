@@ -22,6 +22,7 @@ import { kaki } from "/assets/js/beranda.js";
 import { pelatuk } from "/assets/js/merek.js";
 import { pelatukDepan } from "../pelatuk-depan.js";
 import { bagianLatihan, aktifkan } from "../materi.js";
+import { pasangTamu } from "/assets/js/tamu.js";
 
 const SOAL = [
   { q: 'Suku berikutnya dari deret <span class="deret-m">4, 9, 14, 19, 24, …</span> adalah …', o: ["28", "29", "30", "31", "34"], k: 1,
@@ -145,6 +146,7 @@ document.getElementById("app").innerHTML = kepalaSitus("cpns") + `<main class="w
 </main>` + kaki();
 
 aktifkan(document.getElementById("app"), SOAL);
+pasangTamu();
 </script>
 </body>
 </html>

@@ -57,7 +57,7 @@ function layar() {
     <section class="panel" style="max-width:520px;margin:14px auto"><h2>Hapus akun</h2><p class="hint" style="font-size:13.5px">Menghapus semua progres yang tersimpan di server beserta akun Anda. Progres di browser ini tidak ikut terhapus.${paywall() && penuh() ? " <b>Akses Penuh yang sudah dibayar ikut hilang.</b>" : ""}</p><button class="btn kecil" data-aksi-link="hapus">Hapus akun &amp; data</button></section>`;
 }
 function render() {
-  const ajak = lanjut && v.layar !== "profil" ? `<p class="panel" style="max-width:440px;margin:10px auto 0;text-align:center"><b>Silakan masuk untuk menyimpan progres belajar psikotes.</b><br><span class="hint">Belum punya akun? Pilih tab Daftar — gratis.</span></p>` : "";
+  const ajak = lanjut && v.layar !== "profil" ? `<p class="panel" style="max-width:440px;margin:10px auto 0;text-align:center"><b>Silakan masuk untuk menyimpan progres belajar ${lanjut.startsWith("/cpns") ? "CPNS" : "psikotes"}.</b><br><span class="hint">Belum punya akun? Pilih tab Daftar — gratis.</span></p>` : "";
   app.innerHTML = kepalaSitus("akun") + `<main class="wrap"><div class="pk-head" style="text-align:center"><h1>Akun</h1><div class="sub">${paywall() ? "Akun gratis untuk menyimpan progres di semua perangkat. Arsip paket dan latihan tanpa batas tersedia lewat Akses Penuh." : "Akun gratis untuk menyimpan progres, membuka arsip paket, dan latihan tanpa batas di semua perangkat."}</div></div>${ajak}${layar()}</main>` + kaki();
   const f = app.querySelector("form input"); if (f && v.layar !== "profil") f.focus();
 }
@@ -67,7 +67,7 @@ async function setelahMasuk() {
   v.user = await A.sesi();
   if (!v.user) { set({ layar: "masuk", sibuk: false, galat: "Sesi tidak terbentuk. Pastikan cookie tidak diblokir, lalu coba lagi." }); return; }
   set({ layar: "profil", sibuk: true, galat: "", pesan: "Menyinkronkan progres…" });
-  try { const r = await A.sinkronPenuh(); set({ sibuk: false, pesan: `Sinkron selesai${r.berubah ? ` — ${r.berubah} hasil subtes diambil dari akun` : ""}.` }); }
+  try { const r = await A.sinkronPenuh(); set({ sibuk: false, pesan: `Sinkron selesai${r.berubah ? ` — ${r.berubah} hasil diambil dari akun` : ""}.` }); }
   catch (e) { set({ sibuk: false, pesan: "", galat: "Masuk berhasil, tetapi sinkron gagal: " + terjemah(e) }); }
   await muatAkses(); render();
   if (lanjut) location.replace(lanjut);

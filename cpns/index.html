@@ -20,7 +20,9 @@
 import { kepalaSitus } from "/assets/js/kuis.js";
 import { kaki } from "/assets/js/beranda.js";
 import { pelatukDepan } from "/cpns/materi/pelatuk-depan.js";
-import { baca, KUNCI, FORMASI } from "/cpns/js/cat.js";
+import { baca, bacaDrill, KUNCI, FORMASI } from "/cpns/js/cat.js";
+import { akun } from "/assets/js/sinkron.js";
+import { pasangTamu } from "/assets/js/tamu.js";
 
 // Subbab per subtes. "u" = slug halaman materi yang sudah terbit.
 const MATERI = {
@@ -43,7 +45,8 @@ function hitung() {
   const h = Math.floor(ms / 864e5), j = Math.floor((ms % 864e5) / 36e5);
   return `<div><b>${h}</b><span>hari</span></div><div><b>${j}</b><span>jam</span></div><div><b>${Math.ceil(h / 7)}</b><span>pekan latihan</span></div>`;
 }
-const d = baca(KUNCI.drill) || {}, riw = baca(KUNCI.riwayat) || [], aktif = baca(KUNCI.sim);
+function render() {
+const d = bacaDrill(), riw = baca(KUNCI.riwayat) || [], aktif = baca(KUNCI.sim);
 const pc = (k) => (d[k] && d[k].maks ? Math.round((d[k].b / d[k].maks) * 100) : null);
 const terakhir = riw[0];
 
@@ -92,8 +95,12 @@ ${Object.values(FORMASI).map((f) => `<tr><td>${f.nama}</td><td><b>${f.syarat}</b
 <li>Buka rincian per topik di hasil simulasi, lalu drill topik yang capaiannya di bawah 70%.</li>
 <li>Pelajari subbab bervideo untuk topik yang masih lemah, lalu ulangi drill.</li>
 <li>Ulangi simulasi tiap pekan sampai ketiga subtes aman di atas ambang batas.</li></ol>
-<p class="hint" style="margin-top:10px">Semua fitur CPNS gratis. Progres disimpan di perangkat ini. Ada soal yang keliru atau usulan materi? <button type="button" class="tautan" data-saran>Kirim kritik dan saran</button>.</p></section>
+<p class="hint" style="margin-top:10px">Semua fitur CPNS gratis. ${akun() ? "Progres tersimpan di perangkat ini dan ikut akun Anda." : 'Tanpa akun, progres disimpan di perangkat ini. <a href="/akun/?lanjut=%2Fcpns%2F">Masuk gratis</a> agar progres ikut akun.'} Ada soal yang keliru atau usulan materi? <button type="button" class="tautan" data-saran>Kirim kritik dan saran</button>.</p></section>
 </main>` + kaki();
+}
+render();
+pasangTamu();
+window.addEventListener("whetio:cpns-sinkron", render);
 </script>
 </body>
 </html>

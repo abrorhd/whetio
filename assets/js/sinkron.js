@@ -55,6 +55,7 @@ function kumpulkanLokal() {
   }
   const latihan = (baca(K_DRILL) || []).filter((d) => d && d.t).map((d) => ({ t: d.t, data: d }));
   let tgl = null; try { tgl = localStorage.getItem(K_TGL); } catch (e) {}
+  hasil.push(...barisCpns());
   return { hasil, latihan, profil: { tgl_ujian: tgl } };
 }
 async function kirim(isi) {
@@ -64,8 +65,9 @@ async function kirim(isi) {
 }
 function gabungkan(d) {
   const ringkas = baca(K_RINGKAS) || {};
-  let berubah = 0;
+  let berubah = 0, cpns = 0;
   for (const row of d.hasil || []) {
+    if (row.paket_id === "cpns") { cpns += gabungCpns(row); continue; }
     const key = kunciPaket(row.paket_id), st = baca(key) || {};
     st.hasil = st.hasil || {};
     const lokal = st.hasil[row.kode];
@@ -84,13 +86,15 @@ function gabungkan(d) {
     tulis(K_DRILL, log.slice(-200));
   }
   if (d.profil && d.profil.tgl_ujian) { try { if (!localStorage.getItem(K_TGL)) localStorage.setItem(K_TGL, d.profil.tgl_ujian); } catch (e) {} }
-  return berubah;
+  if (cpns) { try { window.dispatchEvent(new CustomEvent("whetio:cpns-sinkron", { detail: cpns })); } catch (e) {} }
+  return berubah + cpns;
 }
 // Tarik dari server lalu dorong semua yang lokal (dipakai saat masuk dan tombol "Sinkronkan sekarang").
 export async function sinkronPenuh() {
   const d = await panggil(API);
   const berubah = gabungkan(d);
   await kirim(kumpulkanLokal());
+  tandaiCpns(barisCpns());
   tulis(K_AKUN, { ...(akun() || {}), email: d.email, sinkron: Date.now() });
   try { localStorage.removeItem(K_ANTRE); } catch (e) {}
   return { berubah };
@@ -124,3 +128,78 @@ async function dorong(isi) {
 export const kirimHasil = (paketId, kode, h, r) => dorong({ hasil: [{ paket_id: paketId, kode, t: h.t || 0, data: { h, r } }] });
 export const kirimLatihan = (d) => dorong({ latihan: [{ t: d.t, data: d }] });
 export const kirimTgl = (tgl) => dorong({ profil: { tgl_ujian: tgl } });
+
+// ---------- CPNS ----------
+// Disimpan sebagai tiga baris tabel hasil dengan paket_id "cpns":
+// SIM = riwayat simulasi (digabung per seed), DRL = capaian drill per perangkat (dijumlah saat ditampilkan),
+// PAK = id soal yang sudah keluar (agar simulasi di perangkat lain tidak mengulang soal).
+const C_SIM = "whetio:cpns:sim:riwayat", C_DRL = "whetio:cpns:drill", C_LAIN = "whetio:cpns:drill:lain", C_PAK = "whetio:cpns:terpakai";
+const K_PERANGKAT = "whetio:perangkat", K_SERVER = "whetio:cpns:server";
+export function idPerangkat() {
+  try {
+    let id = localStorage.getItem(K_PERANGKAT);
+    if (!id) { id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem(K_PERANGKAT, id); }
+    return id;
+  } catch (e) { return "perangkat"; }
+}
+const kanon = {
+  SIM: (d) => (d.sim || []).map((r) => r && r.seed).filter(Boolean).sort().join(","),
+  DRL: (d) => Object.entries(d.dev || {}).map(([k, v]) => `${k}:${(v && v.terakhir) || 0}`).sort().join(","),
+  PAK: (d) => Object.entries(d.pak || {}).map(([k, v]) => `${k}:${(Array.isArray(v) ? v.slice() : []).sort().join(".")}`).sort().join(","),
+};
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + ":" + s.length; }
+function barisCpns() {
+  const t = Date.now(), rows = [];
+  const sim = baca(C_SIM), drl = baca(C_DRL), lain = baca(C_LAIN) || {}, pak = baca(C_PAK);
+  if (Array.isArray(sim) && sim.length) rows.push({ paket_id: "cpns", kode: "SIM", t, data: { sim: sim.slice(0, 30) } });
+  const dev = { ...lain }; if (drl && drl.terakhir) dev[idPerangkat()] = drl;
+  if (Object.keys(dev).length) rows.push({ paket_id: "cpns", kode: "DRL", t, data: { dev } });
+  if (pak && typeof pak === "object" && Object.keys(pak).length) rows.push({ paket_id: "cpns", kode: "PAK", t, data: { pak } });
+  return rows;
+}
+function catatServer(kode, data) { const s = baca(K_SERVER) || {}; s[kode] = hash(kanon[kode](data)); tulis(K_SERVER, s); }
+function tandaiCpns(rows) { rows.forEach((r) => catatServer(r.kode, r.data)); }
+function gabungCpns(row) {
+  const d = row.data || {}; let n = 0;
+  if (!kanon[row.kode]) return 0;
+  if (row.kode === "SIM" && Array.isArray(d.sim)) {
+    const lokal = baca(C_SIM) || [], ada = new Set(lokal.map((r) => r && r.seed));
+    d.sim.forEach((r) => { if (r && r.seed && r.t && !ada.has(r.seed)) { lokal.push(r); ada.add(r.seed); n++; } });
+    if (n) { lokal.sort((a, b) => b.t - a.t); tulis(C_SIM, lokal.slice(0, 30)); }
+  } else if (row.kode === "DRL" && d.dev && typeof d.dev === "object") {
+    const id = idPerangkat(), lain = baca(C_LAIN) || {};
+    for (const [k, v] of Object.entries(d.dev)) {
+      if (k === id || !v || typeof v !== "object") continue;
+      if (!lain[k] || (v.terakhir || 0) > (lain[k].terakhir || 0)) { lain[k] = v; n++; }
+    }
+    if (n) tulis(C_LAIN, lain);
+  } else if (row.kode === "PAK" && d.pak && typeof d.pak === "object") {
+    const lokal = baca(C_PAK) || {};
+    for (const [sub, ids] of Object.entries(d.pak)) {
+      if (!Array.isArray(ids)) continue;
+      const punya = lokal[sub] || [], set = new Set(punya), baru = ids.filter((x) => !set.has(x));
+      if (baru.length) { lokal[sub] = baru.concat(punya).slice(-300); n += baru.length; }
+    }
+    if (n) tulis(C_PAK, lokal);
+  }
+  catatServer(row.kode, d);
+  return n;
+}
+// Tarik perubahan, lalu kirim baris CPNS yang isinya belum sama dengan yang ada di server. Diam bila belum masuk.
+let _cpnsJalan = null;
+export function sinkronCpns() {
+  if (!akun()) return Promise.resolve(0);
+  if (_cpnsJalan) return _cpnsJalan;
+  _cpnsJalan = (async () => {
+    const n = await tarik();
+    if (!akun()) return n;
+    const srv = baca(K_SERVER) || {};
+    const kirimkan = barisCpns().filter((r) => srv[r.kode] !== hash(kanon[r.kode](r.data)));
+    if (kirimkan.length) {
+      try { await kirim({ hasil: kirimkan, latihan: [], profil: {} }); tandaiCpns(kirimkan); }
+      catch (e) { if (e.status === 401) { try { localStorage.removeItem(K_AKUN); } catch (x) {} } }
+    }
+    return n;
+  })().finally(() => { _cpnsJalan = null; });
+  return _cpnsJalan;
+}

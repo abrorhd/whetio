@@ -3,6 +3,8 @@ import { kepalaSitus } from "../../assets/js/kuis.js";
 import { pelatuk } from "../../assets/js/merek.js";
 import { kaki } from "../../assets/js/beranda.js";
 import { bukaLapor } from "../../assets/js/laporan.js";
+import { akun, sinkronCpns } from "../../assets/js/sinkron.js";
+import { pasangTamu } from "../../assets/js/tamu.js";
 import { buatRng, esc } from "../../assets/js/gen/rng.js";
 import { TWK } from "../bank/twk.js";
 import { TKP, PILAR, POLA } from "../bank/tkp.js";
@@ -54,6 +56,19 @@ const KUOTA_TWK = { "Pancasila": 5, "UUD 1945": 5, "Lembaga negara": 4, "NKRI": 
 const KUOTA_TKP = { PP: 8, JK: 7, SB: 8, TIK: 7, PR: 8, AR: 7 };
 // Simulasi versi 1 (sebelum 22 Des 2026) memakai bank awal dan komposisi TIU lama; dipertahankan agar sesi lama tetap cocok.
 const KOMPOSISI_V1 = [["silogisme", 8], ["analogi", 7], ["deret", 8], ["hitung", 5], ["perbandingan", 3], ["cerita", 4]];
+// Capaian drill di perangkat ini ditambah perangkat lain yang tersinkron lewat akun.
+export function bacaDrill() {
+  const tot = JSON.parse(JSON.stringify(baca(KUNCI.drill) || {})), lain = baca("whetio:cpns:drill:lain") || {};
+  const tambah = (a, b, f) => { f.forEach((k) => { a[k] = (a[k] || 0) + (Number(b[k]) || 0); }); };
+  Object.values(lain).forEach((x) => {
+    if (!x || typeof x !== "object") return;
+    ["twk", "tiu", "tkp"].forEach((s) => { if (x[s]) tambah(tot[s] = tot[s] || {}, x[s], ["n", "b", "maks", "sesi"]); });
+    Object.entries(x.topik || {}).forEach(([k, v]) => { tot.topik = tot.topik || {}; tambah(tot.topik[k] = tot.topik[k] || {}, v || {}, ["n", "b", "maks"]); });
+    tot.terakhir = Math.max(tot.terakhir || 0, x.terakhir || 0);
+  });
+  return tot;
+}
+const tempatProgres = () => (akun() ? "di perangkat ini dan ikut akun Anda" : "di perangkat ini");
 function terpakai() { return baca(KUNCI.terpakai) || {}; }
 function catatTerpakai(sub, ids) {
   const t = terpakai();
@@ -150,6 +165,7 @@ function catatDrill(sub, hasil) {
   });
   d[sub] = a; d.terakhir = Date.now();
   tulis(KUNCI.drill, d);
+  sinkronCpns().catch(() => {});
 }
 
 // ---------- DRILL ----------
@@ -160,7 +176,7 @@ export function mulaiDrill(app) {
   const pasang = (html) => { app.innerHTML = kepalaSitus("cpns") + `<main class="wrap cpns">${html}</main>` + kaki(); };
 
   function setelan() {
-    const d = baca(KUNCI.drill) || {};
+    const d = bacaDrill();
     const ringkas = (k) => { const a = d[k]; return a && a.maks ? `${Math.round((a.b / a.maks) * 100)}% dari ${a.n} soal` : "belum ada"; };
     pasang(`<p class="remah"><a href="/cpns/">Persiapan CPNS</a> · Drill</p>
       <section class="card intro"><span class="tag">Drill per subtes</span><h1 class="c-judul">Asah satu kemampuan sampai tajam</h1>
@@ -168,7 +184,7 @@ export function mulaiDrill(app) {
       <h3 class="c-sub">Subtes</h3><div class="c-chips">${Object.entries(SUBTES).map(([k, s]) => `<button class="chip" data-sub="${k}" aria-pressed="${st.sub === k}">${s.singkat}<span class="c-kecil">${ringkas(k)}</span></button>`).join("")}</div>
       <h3 class="c-sub">Topik</h3><div class="c-chips"><button class="chip" data-topik="" aria-pressed="${!st.topik}">Semua topik</button>${TOPIK[st.sub].map(([k, t]) => { const a = (d.topik || {})[st.sub + ":" + k]; return `<button class="chip" data-topik="${esc(k)}" aria-pressed="${st.topik === k}">${esc(t)}${a && a.maks ? `<span class="c-kecil">${Math.round((a.b / a.maks) * 100)}%</span>` : ""}</button>`; }).join("")}</div>
       <h3 class="c-sub">Jumlah soal</h3><div class="c-chips">${[5, 10, 20, 30].map((n) => `<button class="chip" data-n="${n}" aria-pressed="${st.n === n}">${n}</button>`).join("")}</div>
-      <p class="hint">${st.sub === "tiu" ? "Soal TIU dibuat mesin Whetio, jadi tidak pernah habis." : `Bank ${SUBTES[st.sub].singkat} Whetio saat ini ${st.sub === "twk" ? TWK.length : TKP.length} soal orisinal dan terus bertambah.`} Progres tersimpan di perangkat ini.</p>
+      <p class="hint">${st.sub === "tiu" ? "Soal TIU dibuat mesin Whetio, jadi tidak pernah habis." : `Bank ${SUBTES[st.sub].singkat} Whetio saat ini ${st.sub === "twk" ? TWK.length : TKP.length} soal orisinal dan terus bertambah.`} Progres tersimpan ${tempatProgres()}.</p>
       <div class="nav"><a class="btn" href="/cpns/">Kembali</a><button class="btn pri" data-act="mulai">Mulai drill</button></div></section>`);
   }
   function mulai() {
@@ -217,6 +233,8 @@ export function mulaiDrill(app) {
     else if ((e.key === "Enter" || e.key === "ArrowRight") && st.tampil[st.i]) { const b = app.querySelector('[data-act="lanjut"]'); if (b) b.click(); }
   });
   if (u.get("mulai")) mulai(); else setelan();
+  pasangTamu({ pesan: "Skor drill Anda baru tersimpan di perangkat ini." });
+  window.addEventListener("whetio:cpns-sinkron", () => { if (!st.soal) setelan(); });
 }
 
 // ---------- SIMULASI ----------
@@ -226,7 +244,9 @@ export function mulaiSimulasi(app) {
   const pasang = (html) => { app.innerHTML = kepalaSitus("cpns") + `<main class="wrap cpns">${html}</main>` + kaki(); };
   const sekarang = () => Date.now();
 
+  let diPembuka = false;
   function pembuka() {
+    diPembuka = true;
     const aktif = st && !st.selesai;
     const riw = baca(KUNCI.riwayat) || [];
     pasang(`<p class="remah"><a href="/cpns/">Persiapan CPNS</a> · Simulasi SKD</p>
@@ -238,8 +258,8 @@ export function mulaiSimulasi(app) {
       <p class="hint">Ambang batas: ${FORMASI[formasi].syarat}. Hasil simulasi akan dicek terhadap semua jenis formasi.</p>
       ${aktif ? `<div class="fb"><div class="v">Ada simulasi yang belum selesai.</div><p>Sisa waktu ${jamStr(st.akhir - sekarang())}. ${st.jw.filter((x) => x != null).length} dari 110 nomor sudah dijawab.</p></div>` : ""}
       <div class="nav"><a class="btn" href="/cpns/">Kembali</a>${aktif ? '<button class="btn" data-act="buang">Mulai ulang</button><button class="btn pri" data-act="lanjut">Lanjutkan</button>' : '<button class="btn pri" data-act="mulai">Mulai simulasi</button>'}</div>
-      <p class="hint" style="margin-top:12px">Pintasan papan ketik: A–E memilih jawaban, panah kiri/kanan pindah nomor, R menandai ragu-ragu. Progres tersimpan di perangkat ini, jadi halaman boleh tertutup dan dibuka lagi.</p></section>
-      ${riw.length ? `<section class="panel"><h2>Riwayat simulasi di perangkat ini</h2><table class="tbl"><thead><tr><th>Tanggal</th><th class="n">TWK</th><th class="n">TIU</th><th class="n">TKP</th><th class="n">Total</th><th>Umum</th></tr></thead><tbody>${riw.slice(0, 10).map((r) => `<tr><td>${new Date(r.t).toLocaleDateString("id-ID", { day: "numeric", month: "short" })} ${new Date(r.t).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</td><td class="n">${r.twk}</td><td class="n">${r.tiu}</td><td class="n">${r.tkp}</td><td class="n"><b>${r.total}</b></td><td>${FORMASI.umum.lulus(r) ? '<span class="tag ok">Lulus NAB</span>' : '<span class="tag no">Belum</span>'}</td></tr>`).join("")}</tbody></table></section>` : ""}`);
+      <p class="hint" style="margin-top:12px">Pintasan papan ketik: A–E memilih jawaban, panah kiri/kanan pindah nomor, R menandai ragu-ragu. Progres tersimpan di perangkat ini, jadi halaman boleh tertutup dan dibuka lagi.${akun() ? " Hasil yang selesai ikut tersimpan di akun Anda." : ""}</p></section>
+      ${riw.length ? `<section class="panel"><h2>Riwayat simulasi${akun() ? "" : " di perangkat ini"}</h2><table class="tbl"><thead><tr><th>Tanggal</th><th class="n">TWK</th><th class="n">TIU</th><th class="n">TKP</th><th class="n">Total</th><th>Umum</th></tr></thead><tbody>${riw.slice(0, 10).map((r) => `<tr><td>${new Date(r.t).toLocaleDateString("id-ID", { day: "numeric", month: "short" })} ${new Date(r.t).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</td><td class="n">${r.twk}</td><td class="n">${r.tiu}</td><td class="n">${r.tkp}</td><td class="n"><b>${r.total}</b></td><td>${FORMASI.umum.lulus(r) ? '<span class="tag ok">Lulus NAB</span>' : '<span class="tag no">Belum</span>'}</td></tr>`).join("")}</tbody></table></section>` : ""}`);
   }
   function mulaiBaru() {
     const seed = "sim-" + sekarang().toString(36);
@@ -253,6 +273,7 @@ export function mulaiSimulasi(app) {
     return kel.map(([k, a, b]) => `<div class="c-peta-kel"><span>${SUBTES[k].singkat}</span><div class="peta">${Array.from({ length: b - a }, (_, j) => { const i = a + j; const c = st.rg[i] ? "rg" : st.jw[i] != null ? "isi" : ""; return `<button class="${c}${i === st.i ? " kini" : ""}" data-go="${i}" aria-label="Nomor ${i + 1}${st.rg[i] ? ", ragu-ragu" : st.jw[i] != null ? ", terjawab" : ", kosong"}">${i + 1}</button>`; }).join("")}</div></div>`).join("");
   }
   function jalan() {
+    diPembuka = false;
     const q = soal[st.i], sisa = st.akhir - sekarang(), dijawab = st.jw.filter((x) => x != null).length;
     pasang(`<div class="run-top"><div class="r1"><span class="nm">SKD · ${SUBTES[bagian(st.i)].singkat}</span><span class="qno">${st.i + 1}/110</span>${pelatuk("fokus", "mini")}<span class="jam${sisa < 5 * 60000 ? " kritis" : ""}" id="jam">${jamStr(sisa)}</span></div>
       <div class="bar-waktu" id="bar-waktu"><i style="transform:scaleX(${Math.max(0, sisa / DURASI)})"></i></div></div>
@@ -291,10 +312,11 @@ export function mulaiSimulasi(app) {
     const s = skor(soal, st.jw);
     st.skor = s; tulis(KUNCI.sim, st);
     const riw = baca(KUNCI.riwayat) || [];
-    if (!riw.some((r) => r.seed === st.seed)) { riw.unshift({ seed: st.seed, t: st.berakhir, twk: s.twk, tiu: s.tiu, tkp: s.tkp, total: s.total, menit: Math.round((st.berakhir - st.mulai) / 60000) }); tulis(KUNCI.riwayat, riw.slice(0, 30)); }
+    if (!riw.some((r) => r.seed === st.seed)) { riw.unshift({ seed: st.seed, t: st.berakhir, twk: s.twk, tiu: s.tiu, tkp: s.tkp, total: s.total, menit: Math.round((st.berakhir - st.mulai) / 60000) }); tulis(KUNCI.riwayat, riw.slice(0, 30)); sinkronCpns().catch(() => {}); }
     hasil();
   }
   function hasil() {
+    diPembuka = false;
     const s = st.skor || skor(soal, st.jw), f = FORMASI[st.formasi] || FORMASI.umum, lulus = f.lulus(s);
     const perTopik = {};
     soal.forEach((q, i) => { const k = q.sub + ":" + q.topik; const t = (perTopik[k] = perTopik[k] || { sub: q.sub, topik: q.topik, n: 0, b: 0 }); t.n++; t.b += nilai(q, st.jw[i]); });
@@ -348,4 +370,6 @@ export function mulaiSimulasi(app) {
   });
   if (st && st.selesai && st.skor) { soal = bangunSimulasi(st.seed, st.ids); hasil(); }
   else pembuka();
+  pasangTamu({ pesan: "Hasil simulasi Anda baru tersimpan di perangkat ini." });
+  window.addEventListener("whetio:cpns-sinkron", () => { if (diPembuka) pembuka(); });
 }

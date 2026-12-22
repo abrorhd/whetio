@@ -10,6 +10,7 @@ import { bagianLatihan, aktifkan } from "./materi.js";
 import { TWK } from "../bank/twk.js";
 import { TKP, POLA } from "../bank/tkp.js";
 import { soalTIU } from "../js/tiu.js";
+import { pasangTamu } from "/assets/js/tamu.js";
 
 const NAMA_SUB = { twk: "TWK", tiu: "TIU", tkp: "TKP" };
 
@@ -79,4 +80,5 @@ export function tampilkanSubbab(D) {
   <p class="foot">Materi dan soal ditulis orisinal oleh Whetio.${D.sumber ? ` Sumber: ${D.sumber}.` : ""}</p>
 </main>` + kaki();
   aktifkan(document.getElementById("app"), SOAL);
+  pasangTamu();
 }

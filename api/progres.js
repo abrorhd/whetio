@@ -4,7 +4,7 @@
 // DELETE /api/progres/ → hapus seluruh data progres pengguna (laporan yang pernah dikirim dianonimkan)
 import { sql, pastikanSkema, penggunaDari, bodyJSON } from "./_lib.js";
 
-const PAKET = /^(\d{4}-\d{2}-\d{2}|latihan)$/;
+const PAKET = /^(\d{4}-\d{2}-\d{2}|latihan|cpns)$/; // "cpns": baris SIM, DRL, PAK dari program CPNS
 const KODE = /^[A-Z]{2,4}$/;
 const TGL = /^\d{4}-\d{2}-\d{2}$/;
 const MAKS_BARIS = 60, MAKS_DATA = 60 * 1024, MAKS_BODY = 900 * 1024;
