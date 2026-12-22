@@ -16,17 +16,15 @@
 <div id="app"></div>
 <script type="module">
 // Persiapan TBI UPKP 2027: belum tersedia, halaman ini hanya pemberitahuan "segera hadir".
-import { kepalaSitus } from "/assets/js/kuis.js";
-import { pelatuk } from "/assets/js/merek.js";
-import { kaki } from "/assets/js/beranda.js";
-document.getElementById("app").innerHTML = kepalaSitus("tbi") + `<main class="wrap"><section class="tip card segera-hadir">
-  ${pelatuk("fokus")}
-  <div><span class="tag spark">Segera hadir</span></div>
-  <h1>Persiapan TBI UPKP 2027</h1>
-  <p class="hint">Program latihan Tes Bahasa Inggris untuk UPKP sedang kami siapkan dan akan dibuka di halaman ini begitu siap.</p>
-  <div class="cta" style="justify-content:center;margin-top:14px"><a class="btn pri" href="/upkp/">Kembali ke Persiapan UPKP</a><button type="button" class="btn" data-saran>Kirim saran</button></div>
-  <p class="hint" style="margin-top:16px">Sambil menunggu, <a href="/psikotes/">Persiapan Psikotes UPKP 2027</a> sudah bisa dipakai.</p>
-</section></main>` + kaki();
+import { halamanSegera } from "/assets/js/segera.js";
+halamanSegera({
+  aktif: "tbi",
+  label: "Segera hadir · UPKP 2027",
+  judul: "Persiapan TBI UPKP 2027",
+  isi: "Program latihan Tes Bahasa Inggris untuk UPKP sedang kami siapkan dan akan dibuka di halaman ini begitu siap. Punya kebutuhan khusus? Kirim saran agar bisa kami utamakan.",
+  kembali: { href: "/upkp/", teks: "Kembali ke Persiapan UPKP" },
+  sambil: 'Persiapan Psikotes UPKP 2027 sudah bisa dipakai: <a class="tautan-garis" href="/psikotes/">buka simulasi dan latihan psikotes</a>.',
+});
 </script>
 </body>
 </html>

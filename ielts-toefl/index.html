@@ -16,17 +16,15 @@
 <div id="app"></div>
 <script type="module">
 // Program Persiapan IELTS/TOEFL: belum tersedia, halaman ini hanya pemberitahuan "segera hadir".
-import { kepalaSitus } from "/assets/js/kuis.js";
-import { pelatuk } from "/assets/js/merek.js";
-import { kaki } from "/assets/js/beranda.js";
-document.getElementById("app").innerHTML = kepalaSitus("ielts") + `<main class="wrap"><section class="tip card segera-hadir">
-  ${pelatuk("fokus")}
-  <div><span class="tag spark">Segera hadir</span></div>
-  <h1>Persiapan IELTS/TOEFL</h1>
-  <p class="hint">Program ini sedang kami siapkan dan akan dibuka di halaman ini begitu siap.</p>
-  <div class="cta" style="justify-content:center;margin-top:14px"><a class="btn pri" href="/">Kembali ke laman depan</a><button type="button" class="btn" data-saran>Kirim saran</button></div>
-  <p class="hint" style="margin-top:16px">Punya kebutuhan khusus untuk persiapan IELTS atau TOEFL? Sampaikan lewat Kritik dan Saran agar bisa kami utamakan.</p>
-</section></main>` + kaki();
+import { halamanSegera } from "/assets/js/segera.js";
+halamanSegera({
+  aktif: "ielts",
+  label: "Segera hadir",
+  judul: "Persiapan IELTS/TOEFL",
+  isi: "Program latihan bahasa Inggris untuk tes IELTS dan TOEFL sedang kami siapkan dan akan dibuka di halaman ini begitu siap. Punya kebutuhan khusus? Kirim saran agar bisa kami utamakan.",
+  kembali: { href: "/", teks: "Kembali ke laman depan" },
+  sambil: 'Coba program yang sudah tersedia: <a class="tautan-garis" href="/upkp/">Persiapan UPKP</a> atau <a class="tautan-garis" href="/cpns/">Persiapan CPNS</a>.',
+});
 </script>
 </body>
 </html>

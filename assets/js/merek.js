@@ -57,6 +57,15 @@ export const IKON = {
   kopi: ik('<path d="M4.5 9.5h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M15.5 10.5h1.3a2.6 2.6 0 0 1 0 5.2h-1.6M8 3.5c-.7.9.7 1.8 0 2.8M11.5 3.5c-.7.9.7 1.8 0 2.8"/>'),
 };
 
+// Ilustrasi garis untuk kartu program (warna garis = currentColor, aksen = oranye --spark). Gambar orisinal Whetio.
+const ilus = (d) => `<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const ILUSTRASI = {
+  tangga: ilus('<path d="M10 86h100"/><path d="M14 86V72h22V58h22V44h22V30h22v56"/><path d="M92 30V8"/><path d="M92 8l16 6-16 6z" style="fill:var(--spark)" stroke-width="2.2"/><path d="M22 72v-8M44 58v-8M66 44v-8" stroke-width="2" opacity=".45"/>'),
+  dokumen: ilus('<path d="M34 10h40l12 12v68H34z"/><path d="M74 10v12h12"/><path d="M42 40l4 4 8-8M42 58l4 4 8-8" style="stroke:var(--spark)" stroke-width="2.6"/><path d="M60 42h18M60 60h18M42 76h36"/>'),
+  buku: ilus('<path d="M60 30c-10-8-26-10-42-8v56c16-2 32 0 42 8 10-8 26-10 42-8V22c-16-2-32 0-42 8z"/><path d="M60 30v56"/><path d="M28 66l8-22 8 22M31 58h10"/><path d="M72 50h18M72 58h18M72 66h12" stroke-width="2.2" opacity=".55"/><path d="M26 74h20" style="stroke:var(--spark)" stroke-width="3"/>'),
+  dunia: ilus('<circle cx="56" cy="54" r="32"/><ellipse cx="56" cy="54" rx="13" ry="32" stroke-width="2.2"/><path d="M26 44h60M26 64h60" stroke-width="2.2"/><path d="M90 14l20-6-7 19-5-8z" style="fill:var(--spark)" stroke-width="2"/><path d="M98 19l-6 6" stroke-width="2"/>'),
+};
+
 export function ubahMood(el, mood) { if (el && el.dataset.mood !== mood) el.dataset.mood = mood; }
 function sementara(el, mood, ms) {
   if (!el._asal) el._asal = el.dataset.mood;
@@ -100,6 +109,32 @@ function picu(el, kelas, ms) { el.classList.remove(kelas); void el.getBoundingCl
 
 // Kawanan pelatuk kecil di latar, dan dialog laporan/kritik-saran.
 if (typeof document !== "undefined") { import("./kawanan.js"); import("./laporan.js"); }
+
+// Tombol "Ke atas" melayang: muncul setelah menggulir hampir satu layar; tidak tampil saat mengerjakan soal (.run-top)
+// atau saat dialog terbuka. Dipasang sekali per halaman.
+if (typeof document !== "undefined" && !window.__keAtas) {
+  window.__keAtas = true;
+  const pasangKeAtas = () => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ke-atas"; b.tabIndex = -1; b.setAttribute("aria-hidden", "true");
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Ke atas';
+    document.body.appendChild(b);
+    let raf = 0;
+    const cek = () => {
+      raf = 0;
+      const tampak = scrollY > innerHeight * 0.9 && !document.querySelector(".run-top, dialog[open]");
+      b.classList.toggle("tampak", tampak); b.tabIndex = tampak ? 0 : -1;
+      if (tampak) b.removeAttribute("aria-hidden"); else b.setAttribute("aria-hidden", "true");
+    };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(cek); }, { passive: true });
+    b.addEventListener("click", () => {
+      const tenang = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: 0, behavior: tenang ? "auto" : "smooth" });
+    });
+    cek();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pasangKeAtas); else pasangKeAtas();
+}
 
 // Reaksi: kursor mendekat → berkedip + menyapa/memiringkan kepala, disentuh/diklik → mematuk. Dipasang sekali per halaman.
 if (typeof document !== "undefined" && !window.__pelatukHidup) {

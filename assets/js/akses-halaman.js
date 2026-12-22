@@ -1,7 +1,7 @@
 // Halaman /akses/: beli Akses Penuh lewat Trakteer (kode otomatis → salin & buka Trakteer → bayar QRIS → aktif otomatis).
 import { kepalaSitus } from "./kuis.js";
 import { kaki } from "./beranda.js";
-import { pelatuk } from "./merek.js";
+import { pelatuk, logo } from "./merek.js";
 import { akun } from "./sinkron.js";
 import { BATAS } from "./gerbang.js";
 import { muatAkses, mintaKode, bacaAkses, penuh, rupiah, tglPendek } from "./akses.js";
@@ -32,8 +32,9 @@ function isi() {
     <a class="btn pri" href="/akun/?lanjut=%2Fakses%2F">Masuk / Daftar</a></section>`;
   const kode = a.kode, harga = rupiah(a.harga || 10000);
   // Satu kartu bayar: kode dibuat otomatis, satu tombol menyalin kode sekaligus membuka Trakteer, lalu bayar dengan scan QRIS.
-  let h = `<section class="panel bayar"><h2>Bayar ${harga} lewat Trakteer</h2>
-    <p class="hint" style="margin-top:0">Sekali bayar, aktif untuk <b>${esc(u.email)}</b> sampai ${tglPendek(a.batas)}.</p>
+  // Tiket harga (pola 5 di kanvas "Rekomendasi Visual Whetio"): sobekan berisi logo dan masa aktif, badan berisi harga.
+  let h = `<section class="panel bayar"><p class="label-kecil oranye">Akses Penuh</p><h2 style="margin-top:6px">Bayar sekali, <span class="stabilo">buka semua.</span></h2>
+    <div class="tiket"><div class="tiket-stub">${logo(40)}<span>s.d. ${tglPendek(a.batas)}</span></div><div class="tiket-isi"><span class="lbl">Akses Penuh</span><b>${harga}</b><small>Sekali bayar · untuk ${esc(u.email)}</small></div></div>
     ${kode ? `<div class="kode-bayar"><div><div class="hint">Kode pembayaran Anda</div><span class="kode-kata" id="kode">${esc(kode)}</span></div></div>`
       : `<p>${v.sibuk ? "Menyiapkan kode pembayaran…" : `<button class="btn pri" data-aksi="kode">Buat kode pembayaran</button>`}</p>`}
     ${kode && a.tautan ? `<a class="btn spark besar" href="${esc(a.tautan)}" target="_blank" rel="noopener" data-aksi="trakteer">${v.tersalin ? "Kode tersalin ✓ · buka Trakteer lagi" : "Salin kode &amp; buka Trakteer"}</a>` : ""}
@@ -42,6 +43,7 @@ function isi() {
       <li><span><b>Pilih QRIS</b>, lalu scan kodenya dengan aplikasi m-banking atau e-wallet apa pun. Bisa juga pilih e-wallet atau transfer bank.</span></li>
       <li><span><b>Kembali ke halaman ini.</b> Akses terbuka otomatis, biasanya kurang dari satu menit.</span></li>
     </ol>
+    <div class="chip-bayar">Bayar dengan <b>QRIS</b><b>e-wallet</b><b>transfer bank</b> lewat Trakteer</div>
     <div class="status-bayar">${v.menunggu ? '<span class="tunggu-titik" aria-hidden="true"></span><span>Menunggu pembayaran masuk…</span>' : '<span class="hint">Sudah bayar? Halaman ini mengecek otomatis saat Anda kembali.</span>'}
       <button class="btn kecil" data-aksi="cek"${v.sibuk || !kode ? " disabled" : ""}>Cek status</button></div>
     <p class="hint">Cukup 1 unit. Lebih dari 1 unit dianggap dukungan tambahan dan tidak dikembalikan.</p></section>

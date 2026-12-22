@@ -57,6 +57,9 @@ Generator memakai benih tanggal, jadi paket sebuah tanggal selalu sama. Kunci pi
 | `assets/js/gen/*.js` | Generator per subtes + metadata (`index.js`); dipakai browser (latihan bebas) dan Node (penerbit paket) |
 | `assets/js/kuis.js` | Mesin simulasi: timer subtes & per soal, 4 jenis jawaban, hasil, pembahasan, kunci, rekap |
 | `assets/js/beranda.js`, `latihan.js`, `paket.js`, `rencana.js`, `merek.js` | Beranda, latihan bebas, pemuat paket, rencana belajar, logo & maskot |
+| `assets/js/merek.js` (lanjutan) | Ikon (`IKON`), ilustrasi kartu program (`ILUSTRASI`), tombol "Ke atas" melayang, suara tok saat maskot diklik |
+| `assets/js/segera.js` | Halaman program "segera hadir" (TPA, TBI, IELTS/TOEFL): hero navy dengan ubin maskot miring |
+| `assets/whetio.css` · bagian "Pola visual" | Komponen dari kanvas Rekomendasi Visual: `.stabilo`, `.label-kecil`, `.deret-angka`, `.tautan-garis`, `.pejal`, `.ke-atas`, `.kartu-program`, `.narasi-asah`, `.cara-kerja`, `.tiket`, `.chip-bayar`, `.hero-segera`, `.ubin-maskot` |
 | `scripts/buat-paket.mjs` | Terbitkan paket: `node scripts/buat-paket.mjs <YYYY-MM-DD> --verbal <verbal.json>` |
 | `scripts/cek-verbal.mjs` | Validasi soal verbal (jumlah, format, tidak mengulang 7 paket terakhir, panjang kata tidak jadi petunjuk, variasi PK) |
 | `scripts/uji-generator.mjs` | Uji tahan banting generator di banyak benih |

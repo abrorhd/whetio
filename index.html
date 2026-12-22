@@ -18,21 +18,29 @@
 // Laman depan Whetio: daftar program persiapan ujian. Menu khusus tiap program (materi, latihan, metode, Akses Penuh)
 // ada di laman programnya masing-masing, mis. /psikotes/.
 import { kepalaSitus } from "/assets/js/kuis.js";
-import { logo, pelatuk, IKON } from "/assets/js/merek.js";
+import { logo, pelatuk, IKON, ILUSTRASI } from "/assets/js/merek.js";
 import { kaki } from "/assets/js/beranda.js";
 import { akun } from "/assets/js/sinkron.js";
 import { paywall, muatAkses } from "/assets/js/akses.js";
 import { statusUpkp } from "/assets/js/rencana.js";
 // SKD CPNS 2026 dimulai 2 Feb 2027 (WIB).
-const skdStatus = () => { const h = Math.ceil((Date.UTC(2027, 1, 1, 17) - Date.now()) / 864e5); return h > 0 ? `SKD H-${h} · 2 Feb 2027` : h > -20 ? "SKD 2–21 Feb 2027" : "SKD CPNS 2026"; };
-const PROGRAM = () => {
-  return [
-    { href: "/upkp/", ikon: "target", tag: statusUpkp(), judul: "Persiapan UPKP", sub: "Persiapan Psikotes UPKP 2027 (simulasi, materi, latihan bebas), serta Persiapan TPA dan TBI UPKP 2027 (segera hadir).", aksi: "Buka" },
-    { href: "/cpns/", ikon: "buku", tag: skdStatus(), judul: "Program Persiapan CPNS", sub: "Simulasi SKD CAT 110 soal, drill TWK/TIU/TKP dengan pembahasan, dan materi bervideo.", aksi: "Buka" },
-    { href: "/upkp/tbi/", ikon: "bahasa", tag: "Segera hadir", judul: "Persiapan TBI", sub: "Latihan Tes Bahasa Inggris (TBI). Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
-    { href: "/ielts-toefl/", ikon: "bahasa", tag: "Segera hadir", judul: "Persiapan IELTS/TOEFL", sub: "Latihan bahasa Inggris untuk tes IELTS dan TOEFL. Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
-  ];
+const skdStatus = () => { const h = Math.ceil((Date.UTC(2027, 1, 1, 17) - Date.now()) / 864e5); return h > 0 ? `SKD H-${h}` : h > -20 ? "SKD 2–21 Feb 2027" : "SKD CPNS 2026"; };
+// Kartu program berilustrasi (pola 3 di kanvas "Rekomendasi Visual Whetio").
+const PROGRAM = () => [
+  { href: "/upkp/", ilus: "tangga", tag: statusUpkp(), judul: "Persiapan UPKP", sub: "Simulasi psikotes 11 subtes, latihan bebas, dan materi. Menuju UPKP 15 November 2027.", bagian: "Psikotes · TPA · TBI", aksi: "Buka" },
+  { href: "/cpns/", ilus: "dokumen", tag: skdStatus(), judul: "Persiapan CPNS", sub: "Simulasi SKD CAT 110 soal, drill TWK, TIU, dan TKP dengan pembahasan, serta materi. Gratis.", bagian: "TWK · TIU · TKP", aksi: "Buka" },
+  { href: "/upkp/tbi/", ilus: "buku", tag: "Segera hadir", judul: "Persiapan TBI", sub: "Latihan Tes Bahasa Inggris (TBI). Program ini sedang disiapkan.", bagian: "diumumkan nanti", aksi: "Lihat", segera: true },
+  { href: "/ielts-toefl/", ilus: "dunia", tag: "Segera hadir", judul: "Persiapan IELTS/TOEFL", sub: "Latihan bahasa Inggris untuk tes IELTS dan TOEFL. Program ini sedang disiapkan.", bagian: "diumumkan nanti", aksi: "Lihat", segera: true },
+];
+// Narasi "materi melimpah, tempat mengasah sedikit" (pola 2): kisi ikon sumber belajar vs slot latihan.
+const IK = {
+  putar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',
+  dengar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H4zM17 15h3v5h-3z"/></svg>',
+  baca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',
+  utas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="5" cy="7" r="1" fill="currentColor"/><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="5" cy="17" r="1" fill="currentColor"/></svg>',
+  ulang: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
 };
+const SUMBER = "putar dengar baca utas putar dengar utas baca putar dengar utas baca dengar utas baca putar dengar utas baca putar dengar utas baca putar".split(" ");
 function render() {
 const a = akun(), pw = paywall();
 document.getElementById("app").innerHTML = kepalaSitus("") + `<main class="wrap">
@@ -42,16 +50,45 @@ document.getElementById("app").innerHTML = kepalaSitus("") + `<main class="wrap"
   <span class="slogan">Asah sedikit, tajam tiap hari.</span>
   <p class="lead" style="margin-top:14px">Seperti batu asah: gesekan kecil yang rutin membuat pisau tetap tajam. Whetio memberi latihan persiapan ujian yang singkat setiap hari — terukur, berwaktu, dan langsung kelihatan bagian mana yang masih tumpul.</p>
   <div class="cta"><a class="btn spark" href="#program">Pilih program</a>${a ? `<a class="btn" href="/akun/">Akun saya</a>` : `<a class="btn pri" href="/akun/">Masuk / Daftar</a>`}</div>
-  ${a ? `<p class="hint" style="margin-top:10px">Masuk sebagai <b>${a.email}</b> · progres tersinkron.</p>` : `<p class="hint" style="margin-top:10px">Latihan gratis tanpa akun (terbatas). Masuk untuk menyimpan progres belajar${pw ? "" : " dan membuka semua fitur"}.</p>`}
+  ${a ? `<p class="hint" style="margin-top:12px">Masuk sebagai <b>${a.email}</b> · progres tersinkron.</p>` : `<p class="hint" style="margin-top:12px">Latihan gratis tanpa akun (terbatas). Masuk untuk menyimpan progres belajar${pw ? "" : " dan membuka semua fitur"}.</p>`}
 </div>${pelatuk("ramah", "anim-masuk")}</section>
-<h2 class="judul-program" id="program">Program</h2>
-<div class="program-daftar">
-  ${PROGRAM().map((p) => `<a class="program-utama${p.segera ? " segera" : ""}" href="${p.href}">
-  <span class="pu-ikon">${IKON[p.ikon]}</span>
-  <span class="pu-teks"><span class="tag${p.segera ? " o" : " spark"}">${p.tag}</span><b>${p.judul}</b><span>${p.sub}</span></span>
-  <span class="pu-aksi">${p.aksi}<span aria-hidden="true">→</span></span>
-</a>`).join("")}
-</div>
+
+<section id="program" style="margin-top:10px">
+  <p class="label-kecil">Program</p>
+  <h2 class="judul-program" style="margin-top:6px;font-size:clamp(22px,3.6vw,28px);letter-spacing:-.03em">Pilih ujian yang ingin <span class="stabilo">diasah.</span></h2>
+  <div class="kartu-program-grid">
+    ${PROGRAM().map((p) => `<a class="kartu-program${p.segera ? " segera" : ""}" href="${p.href}">
+      <span class="kp-ilus">${ILUSTRASI[p.ilus]}<span class="tag${p.segera ? " o" : " spark"}">${p.tag}</span></span>
+      <span class="kp-isi"><b>${p.judul}</b><span class="kp-sub">${p.sub}</span><span class="kp-bagian">Bagian: <b>${p.bagian}</b></span><span class="tautan-garis kp-buka">${p.aksi}</span></span>
+    </a>`).join("")}
+  </div>
+</section>
+
+<section class="narasi-asah" aria-labelledby="narasi-judul">
+  <p class="label-kecil">Kenapa Whetio</p>
+  <h2 id="narasi-judul">Materinya melimpah, <span>tempat mengasahnya sedikit</span>.</h2>
+  <p>Video, podcast, PDF, dan utas tentang UPKP dan CPNS ada di mana-mana. Tempat berlatih berulang dengan waktu seperti ujian dan pembahasan yang benar masih jarang. Whetio mengisi bagian itu.</p>
+  <div class="na-kisi">
+    <figure><div class="na-grid na-sumber">${SUMBER.map((k) => `<span>${IK[k]}</span>`).join("")}</div><figcaption><b>Sumber belajar</b><span>video · podcast · PDF · utas</span></figcaption></figure>
+    <span class="na-vs" aria-hidden="true">vs</span>
+    <figure><div class="na-grid na-slot">${Array.from({ length: 24 }, (_, i) => (i === 8 ? `<span class="isi">${IK.ulang}</span>` : "<span></span>")).join("")}</div><figcaption><b>Tempat mengasah</b><span>latihan berwaktu dengan pembahasan</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="cara-kerja" aria-labelledby="cara-judul">
+  <div>
+    <p class="label-kecil oranye">Cara kerja</p>
+    <h2 id="cara-judul">Sedikit tiap hari, tajam saat ujian.</h2>
+    <p>Whetio memakai siklus ukur–asah: kerjakan simulasi untuk tahu posisi, latih bagian yang masih tumpul, lalu ukur lagi. Kemajuan terlihat dari skor dan detik per soal.</p>
+    <a class="btn pri" href="/psikotes/metode/">Lihat metode belajar <span aria-hidden="true">→</span></a>
+  </div>
+  <ol class="ck-langkah">
+    <li><span class="no">01</span><b>Ukur posisi awal</b><span>Satu simulasi penuh sebagai diagnostik.</span></li>
+    <li><span class="no">02</span><b>Asah titik yang tumpul</b><span>Drill subtes atau topik yang capaiannya di bawah 70%.</span></li>
+    <li><span class="no">03</span><b>Pantau skor dan tempo</b><span>Bandingkan hasil dan detik per soal dengan target, lalu ulangi tiap pekan.</span></li>
+  </ol>
+</section>
+
 <a class="pita" href="/tip/"><span class="mk-ikon">${IKON.kopi}</span><span class="pita-teks"><b>Traktir Whetio di Trakteer</b><span>Kalau Whetio membantu, kirim dukungan lewat trakteer.id/whetio.</span></span><span class="pita-panah" aria-hidden="true">→</span></a>
 <div class="panel"><h2>Kenapa pelatuk?</h2><p style="margin:0">Burung pelatuk mematuk dengan gerakan pendek yang rutin, cepat, dan tepat sasaran — persis cara Whetio mengajak Anda berlatih: sedikit, setiap hari, fokus pada titik yang perlu diasah.</p></div>
 <div class="kotak-bawah">
