@@ -23,7 +23,7 @@ Whetio adalah situs persiapan ujian dengan beberapa program. Laman depan hanya b
 | `/cpns/` | Hub Persiapan CPNS 2026: hitung mundur SKD, aturan & NAB 2026, peta materi TWK/TIU/TKP, jadwal nasional |
 | `/cpns/simulasi/` | Simulasi SKD CAT: 30 TWK + 35 TIU + 45 TKP, 100 menit, ragu-ragu, peringatan nomor kosong, skor per subtes, cek NAB per formasi, pembahasan. Progres di localStorage |
 | `/cpns/drill/` | Drill per subtes/topik dengan pembahasan langsung (`?sub=twk\|tiu\|tkp&topik=…&mulai=1`) |
-| `/cpns/materi/<subbab>/` | Subbab bervideo (narasi Gemini TTS) + materi tiga gaya + 5 soal: `ham-uud-1945`, `sejarah-pancasila`, `deret-angka`, `tkp-pelayanan-publik` |
+| `/cpns/materi/<subbab>/` | 20 subbab (6+2 TWK, 6 TIU, 6 TKP). Bervideo: `ham-uud-1945`, `sejarah-pancasila`, `deret-angka`, `tkp-pelayanan-publik`. Materi ringkas berbasis data (`cpns/materi/subbab.js`): `pembukaan-amandemen-uud`, `lembaga-negara`, `nkri-wawasan-nusantara`, `bhinneka-tunggal-ika`, `integritas-bela-negara`, `bahasa-indonesia-eyd`, `silogisme`, `analogi-verbal`, `hitung-cepat`, `soal-cerita`, `figural`, `tkp-jejaring-kerja`, `tkp-sosial-budaya`, `tkp-tik`, `tkp-profesionalisme`, `tkp-anti-radikalisme` |
 | `/ielts-toefl/` | Persiapan IELTS/TOEFL: pemberitahuan "segera hadir" |
 | `/psikotes/paket/<tanggal>/` | Simulasi penuh 11 subtes (mode simulasi berwaktu / latihan bebas), tab Kunci dan Rekap |
 | `/psikotes/latihan/` | Latihan bebas tanpa batas: pilih subtes, jumlah soal, tempo 150/100/80% |
@@ -91,6 +91,8 @@ Cloudflare Workers (Workers Builds, terhubung ke repo): setiap push ke `main` di
 ## Program Persiapan CPNS
 
 - Mesin: `cpns/js/cat.js` (drill + simulasi), `cpns/js/tiu.js` (generator TIU: deret, hitung cepat, perbandingan kuantitatif, ditambah silogisme dan aritmetika sosial dari `assets/js/gen/`), gaya `cpns/cpns.css`.
-- Bank soal orisinal: `cpns/bank/twk.js` (TWK), `cpns/bank/tkp.js` (TKP enam pilar 2026, nilai opsi 1–5), `cpns/bank/analogi.js` (analogi TIU).
+- Bank soal orisinal: `cpns/bank/twk.js` (TWK, 134 butir), `cpns/bank/tkp.js` (TKP enam pilar 2026, 120 butir, nilai opsi 1–5), `cpns/bank/analogi.js` (analogi TIU, 60 butir). TIU figural dibuat `cpns/js/figural.js` (SVG).
+- Simulasi memilih TWK/TKP per kuota topik dan mengutamakan soal yang belum keluar (riwayat di localStorage `whetio:cpns:terpakai`). Sesi simulasi lama (tanpa `ids`) tetap dibangun dengan bank dan komposisi versi 1.
+- Halaman subbab ringkas: isi berupa objek data di `index.html` masing-masing, dirender `cpns/materi/subbab.js`. Latihan diambil dari bank (id tetap) atau generator TIU dengan benih tetap.
 - Subbab materi: `cpns/materi/materi.css` dan `materi.js` (kartu balik + dek latihan) dipakai semua halaman subbab; `video.mp4` dan `poster.jpg` ada di folder subbab.
 - NAB SKD 2026 (KepmenPANRB 674/2026): umum TWK ≥ 65, TIU ≥ 80, TKP ≥ 166; cum laude total ≥ 311 dan TIU ≥ 85; disabilitas dan Putra/Putri Papua total ≥ 286 dan TIU ≥ 60.

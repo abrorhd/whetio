@@ -25,13 +25,16 @@ import { baca, KUNCI, FORMASI } from "/cpns/js/cat.js";
 // Subbab per subtes. "u" = slug halaman materi yang sudah terbit.
 const MATERI = {
   twk: { nama: "TWK", lengkap: "Tes Wawasan Kebangsaan", info: "30 soal · maks 150", subbab: [
-    ["Sejarah perumusan Pancasila", "sejarah-pancasila"], ["HAM dalam UUD 1945 (Pasal 28A–28J)", "ham-uud-1945"],
-    ["Pembukaan dan amandemen UUD 1945"], ["Lembaga negara dan hierarki peraturan"], ["NKRI dan wawasan nusantara"],
-    ["Bhinneka Tunggal Ika"], ["Integritas, nasionalisme, bela negara"], ["Bahasa Indonesia (EYD V)"]] },
+    ["Sejarah perumusan Pancasila", "sejarah-pancasila", 1], ["HAM dalam UUD 1945 (Pasal 28A–28J)", "ham-uud-1945", 1],
+    ["Pembukaan dan amandemen UUD 1945", "pembukaan-amandemen-uud"], ["Lembaga negara dan hierarki peraturan", "lembaga-negara"],
+    ["NKRI dan wawasan nusantara", "nkri-wawasan-nusantara"], ["Bhinneka Tunggal Ika dan simbol negara", "bhinneka-tunggal-ika"],
+    ["Integritas, nasionalisme, bela negara", "integritas-bela-negara"], ["Bahasa Indonesia (EYD V)", "bahasa-indonesia-eyd"]] },
   tiu: { nama: "TIU", lengkap: "Tes Intelegensia Umum", info: "35 soal · maks 175", subbab: [
-    ["Deret angka", "deret-angka"], ["Silogisme"], ["Analogi verbal"], ["Hitung cepat dan perbandingan kuantitatif"], ["Soal cerita"], ["Figural"]] },
+    ["Deret angka", "deret-angka", 1], ["Silogisme", "silogisme"], ["Analogi verbal", "analogi-verbal"],
+    ["Hitung cepat dan perbandingan kuantitatif", "hitung-cepat"], ["Soal cerita", "soal-cerita"], ["Figural", "figural"]] },
   tkp: { nama: "TKP", lengkap: "Tes Karakteristik Pribadi", info: "45 soal · maks 225", subbab: [
-    ["Pelayanan publik: pola jawaban bernilai 5", "tkp-pelayanan-publik"], ["Jejaring kerja"], ["Sosial budaya"], ["Teknologi informasi dan komunikasi"], ["Profesionalisme"], ["Anti radikalisme"]] },
+    ["Pelayanan publik: pola jawaban bernilai 5", "tkp-pelayanan-publik", 1], ["Jejaring kerja", "tkp-jejaring-kerja"], ["Sosial budaya", "tkp-sosial-budaya"],
+    ["Teknologi informasi dan komunikasi", "tkp-tik"], ["Profesionalisme", "tkp-profesionalisme"], ["Anti radikalisme", "tkp-anti-radikalisme"]] },
 };
 const SKD = Date.UTC(2027, 1, 1, 17); // 2 Feb 2027 00.00 WIB
 function hitung() {
@@ -55,10 +58,10 @@ document.getElementById("app").innerHTML = kepalaSitus("cpns") + `<main class="w
 
 ${terakhir ? `<section class="c-blok"><div class="c-kartu-gelap"><div><h2>Simulasi terakhir: ${terakhir.total}/550</h2><p>TWK ${terakhir.twk} · TIU ${terakhir.tiu} · TKP ${terakhir.tkp} · ${FORMASI.umum.lulus(terakhir) ? "memenuhi NAB umum" : "belum memenuhi NAB umum"}${riw.length > 1 ? ` · ${riw.length} kali simulasi` : ""}</p></div><a class="btn spark" href="/cpns/simulasi/">Simulasi lagi</a></div></section>` : ""}
 
-<section class="c-blok"><h2>Materi dan latihan per subtes</h2><p class="hint">Titik jingga menandai subbab yang sudah terbit lengkap dengan video. Subbab lain menyusul bertahap.</p>
+<section class="c-blok"><h2>Materi dan latihan per subtes</h2><p class="hint">Semua subbab sudah bisa dipelajari. Label video menandai subbab yang dilengkapi video bernarasi; video subbab lain menyusul bertahap.</p>
 <div class="c-tiga">${Object.entries(MATERI).map(([k, m]) => { const p = pc(k); return `<article class="c-subtes">
   <div class="kp"><b>${m.nama}</b><span>${m.info}</span></div><div class="hint" style="margin-top:-6px">${m.lengkap}</div>
-  <ul>${m.subbab.map(([t, u]) => u ? `<li class="ada"><a href="/cpns/materi/${u}/">${t}</a><span class="tag spark">video</span></li>` : `<li>${t}</li>`).join("")}</ul>
+  <ul>${m.subbab.map(([t, u, v]) => `<li class="ada${v ? "" : " ringkas"}"><a href="/cpns/materi/${u}/">${t}</a>${v ? '<span class="tag spark">video</span>' : ""}</li>`).join("")}</ul>
   ${p != null ? `<div class="hint">Capaian drill ${p}% dari ${d[k].n} soal</div><div class="meter-k"><i style="width:${p}%"></i></div>` : ""}
   <div class="aksi"><a class="btn pri kecil" href="/cpns/drill/?sub=${k}&mulai=1">Drill ${m.nama}</a><a class="btn kecil" href="/cpns/drill/?sub=${k}">Pilih topik</a></div>
 </article>`; }).join("")}</div></section>

@@ -131,3 +131,9 @@ svg.fig{display:block;color:var(--ink);flex:none}
 @media (max-width:420px){.fig-baris svg.fig{width:54px;height:54px}.fig-baris{gap:6px}}
 .opts:has(svg.fig){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .opts:has(svg.fig) .opt{grid-template-columns:24px auto;gap:8px;padding:8px 10px;justify-content:start}
+.vid-segera{margin-top:14px;border-radius:16px;background:rgba(255,255,255,.07);border:1.5px dashed rgba(255,255,255,.35);padding:14px 16px;display:flex;gap:14px;align-items:center}
+.vid-segera .pd-s{width:54px;height:62px;flex:none}
+.vid-segera .pd-s svg{width:100%;height:100%}
+.vid-segera p{margin:0;font-size:14px;line-height:1.45;color:#D5E2E7}
+.vid-segera b{color:#F4F1EA}
+@media (max-width:620px){.h-hero .lbl-bab{padding-right:62px}}

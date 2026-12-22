@@ -104,3 +104,4 @@ svg.fig{display:block;color:var(--ink);flex:none}
 @media (max-width:420px){.fig-baris svg.fig{width:54px;height:54px}.fig-baris{gap:6px}}
 .opts:has(svg.fig){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .opts:has(svg.fig) .opt{grid-template-columns:24px auto;gap:8px;padding:8px 10px;justify-content:start}
+.c-subtes li.ringkas::before{background:var(--accent)}

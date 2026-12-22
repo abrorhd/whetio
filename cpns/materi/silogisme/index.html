@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Penalaran silogisme · Persiapan CPNS · Whetio</title>
+<meta name="description" content="Materi TIU SKD CPNS 2026: Penalaran silogisme. Semua · sebagian · tidak ada · jika–maka. Ringkasan, kartu ingat, strategi, jebakan, dan 5 soal latihan terbahas.">
+<meta name="theme-color" content="#1F4E5F">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/whetio.css">
+<link rel="stylesheet" href="/cpns/materi/materi.css">
+</head>
+<body>
+<div id="app"><p class="muat">Memuat…</p></div>
+<script type="module">
+// Subbab Verbal: materi ringkas ditulis orisinal oleh Whetio. Isi halaman ada di objek di bawah; tampilan diatur /cpns/materi/subbab.js.
+import { tampilkanSubbab } from "../subbab.js";
+tampilkanSubbab({
+ "slug": "silogisme",
+ "subtes": "tiu",
+ "label": "Verbal",
+ "jalur": "TIU › Verbal › Silogisme",
+ "judul": "Penalaran <span>silogisme<\/span>",
+ "sub": "Semua · sebagian · tidak ada · jika–maka",
+ "menit": 6,
+ "intro": "Silogisme menguji kemampuan menarik kesimpulan yang pasti dari dua premis, bukan dari pengetahuan umum. TIU memakai premis kategoris (semua, sebagian, tidak ada) dan premis kondisional (jika–maka).",
+ "daun3": [
+  [
+   "4",
+   "bentuk pernyataan kategoris"
+  ],
+  [
+   "3",
+   "pola jika–maka yang sah"
+  ],
+  [
+   "2",
+   "kesalahan klasik"
+  ]
+ ],
+ "bagian": [
+  {
+   "gaya": "a",
+   "angka": "A·E",
+   "lbl": "Bagian 1 · Kategoris",
+   "h2": "Empat bentuk <mark class=\"stab\">pernyataan<\/mark>",
+   "isi": "<div class=\"h-isi\"><div class=\"baris\"><b class=\"k\">A<\/b><span>Semua X adalah Y.<\/span><\/div><div class=\"baris\"><b class=\"k\">E<\/b><span>Tidak ada X yang Y.<\/span><\/div><div class=\"baris\"><b class=\"k\">I<\/b><span>Sebagian X adalah Y.<\/span><\/div><div class=\"baris\"><b class=\"k\">O<\/b><span>Sebagian X bukan Y.<\/span><\/div><div class=\"kotak-a\"><div class=\"jd\" style=\"color:#1F4E5F\">ATURAN CEPAT<\/div><ol style=\"margin:8px 0 0;padding-left:22px;line-height:1.5\"><li>Bila salah satu premis memakai sebagian, kesimpulan paling kuat juga sebagian.<\/li><li>Bila salah satu premis negatif, kesimpulan harus negatif.<\/li><li>Dua premis sebagian, atau dua premis negatif, tidak menghasilkan kesimpulan pasti.<\/li><\/ol><\/div><\/div>"
+  },
+  {
+   "gaya": "b",
+   "lbl": "Bagian 2 · Kondisional",
+   "h2": "Pola <span>jika–maka<\/span>",
+   "isi": "<div class=\"h-peta\"><div class=\"daun\"><b>✓<\/b>Modus ponens<span>Jika P maka Q. P terjadi. Jadi Q.<\/span><\/div><div class=\"daun\"><b>✓<\/b>Modus tollens<span>Jika P maka Q. Q tidak terjadi. Jadi P tidak terjadi.<\/span><\/div><div class=\"daun\"><b>✓<\/b>Silogisme hipotetis<span>Jika P maka Q; jika Q maka R. Jadi jika P maka R.<\/span><\/div><div class=\"daun\"><b>✓<\/b>Kontraposisi<span>Jika P maka Q setara dengan jika bukan Q maka bukan P.<\/span><\/div><div class=\"daun\"><b>✗<\/b>Mengiyakan akibat<span>Jika P maka Q. Q terjadi. Jadi P? Tidak pasti.<\/span><\/div><div class=\"daun\"><b>✗<\/b>Menyangkal sebab<span>Jika P maka Q. P tidak terjadi. Jadi bukan Q? Tidak pasti.<\/span><\/div><\/div>"
+  },
+  {
+   "gaya": "kartu",
+   "lbl": "Bagian 3 · Kartu ingat",
+   "h2": "Adakah kesimpulan yang pasti?",
+   "p": "Gambar diagram singkat di kertas buram, baru balik kartu.",
+   "pojok": "Silogisme",
+   "depan": "<h3>Semua pegawai baru mengikuti orientasi. Sebagian peserta orientasi mendapat kartu akses.<\/h3><p>Apakah pasti ada pegawai baru yang mendapat kartu akses?<\/p>",
+   "belakang": "<h3>Tidak pasti.<\/h3><p>Peserta orientasi yang mendapat kartu akses bisa saja bukan pegawai baru. Himpunan tengah (peserta orientasi) tidak pernah dibahas seluruhnya, jadi tidak ada kesimpulan pasti tentang pegawai baru dan kartu akses.<\/p>"
+  },
+  {
+   "gaya": "strategi",
+   "langkah": [
+    "Gambar diagram Venn sederhana untuk premis kategoris.",
+    "Uji setiap opsi: apakah opsi itu benar di semua gambar yang mungkin? Kalau ada satu gambar yang membuatnya salah, opsi itu tidak pasti.",
+    "Abaikan pengetahuan dunia nyata. Yang dinilai hanya apa yang dijamin premis."
+   ],
+   "jebakan": [
+    "Membalik semua X adalah Y menjadi semua Y adalah X.",
+    "Mengiyakan akibat atau menyangkal sebab pada premis jika–maka.",
+    "Memilih opsi yang benar di dunia nyata tetapi tidak dijamin premis.",
+    "Menganggap sebagian berarti tidak semua."
+   ]
+  }
+ ],
+ "latihan": {
+  "gen": "silogisme",
+  "seed": "materi-silogisme",
+  "n": 5
+ },
+ "drill": {
+  "href": "/cpns/drill/?sub=tiu&topik=silogisme&mulai=1",
+  "teks": "Drill silogisme tanpa batas"
+ },
+ "ingat": [
+  "Sebagian atau negatif di premis → kesimpulan ikut <em>melemah<\/em>.",
+  "Sah: <em>modus ponens, modus tollens<\/em>.",
+  "Uji opsi: <em>pasti<\/em> di semua gambar?"
+ ],
+ "video": 0
+});
+</script>
+</body>
+</html>
