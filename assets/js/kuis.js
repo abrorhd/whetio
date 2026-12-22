@@ -19,7 +19,7 @@ let kbAktif = null; // satu pendengar papan ketik per halaman
 
 // Menu atas: tombol garis tiga berisi Persiapan (submenu daftar program), Materi, Metode, dan Traktir.
 // Kode aktif: psikotes, cpns, ielts, materi, metode, tip; latihan dan akses termasuk bagian program psikotes.
-const PROGRAM_MENU = [["/psikotes/", "Persiapan Psikotes UPKP 2026", ["psikotes", "latihan", "akses"]], ["/cpns/", "Program Persiapan CPNS", ["cpns"]], ["/ielts-toefl/", "Persiapan IELTS/TOEFL", ["ielts"], "Segera hadir"]];
+const PROGRAM_MENU = [["/upkp/", "Persiapan UPKP", ["upkp", "psikotes", "latihan", "akses", "tpa", "tbi"]], ["/cpns/", "Program Persiapan CPNS", ["cpns"]], ["/ielts-toefl/", "Persiapan IELTS/TOEFL", ["ielts"], "Segera hadir"]];
 const menuKini = { buka: false, sub: null }; // keadaan buka/tutup dipertahankan saat halaman dirender ulang
 const GARIS_TIGA = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 export function kepalaSitus(aktif) {

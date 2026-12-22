@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Persiapan UPKP · Whetio</title>
+<meta name="description" content="Persiapan UPKP di Whetio: Persiapan Psikotes UPKP 2027, serta Persiapan TPA dan TBI UPKP 2027 (segera hadir).">
+<meta name="theme-color" content="#1F4E5F">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/whetio.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+// Persiapan UPKP: pintu masuk program UPKP 2027, yaitu Persiapan Psikotes (/psikotes/), serta Persiapan TPA dan TBI (segera hadir).
+import { kepalaSitus } from "/assets/js/kuis.js";
+import { pelatuk, IKON } from "/assets/js/merek.js";
+import { kaki } from "/assets/js/beranda.js";
+import { sisaHari, TGL_UPKP } from "/assets/js/rencana.js";
+const h = sisaHari(TGL_UPKP);
+const hitung = h > 0 ? `H-${h} menuju UPKP · 15 November 2027` : h === 0 ? "Hari ini UPKP. Tenang dan tajam!" : "UPKP 15 November 2027 sudah lewat";
+const PROGRAM = [
+  { href: "/psikotes/", ikon: "target", tag: "Tersedia", judul: "Persiapan Psikotes UPKP 2027", sub: "Simulasi penuh 11 subtes, materi, latihan bebas, dan rencana belajar.", aksi: "Buka" },
+  { href: "/upkp/tpa/", ikon: "buku", tag: "Segera hadir", judul: "Persiapan TPA UPKP 2027", sub: "Latihan Tes Potensi Akademik untuk UPKP. Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
+  { href: "/upkp/tbi/", ikon: "bahasa", tag: "Segera hadir", judul: "Persiapan TBI UPKP 2027", sub: "Latihan Tes Bahasa Inggris untuk UPKP. Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
+];
+document.getElementById("app").innerHTML = kepalaSitus("upkp") + `<main class="wrap">
+<section class="hero"><div>
+  <a class="hint balik" href="/">&larr; Semua program</a>
+  <span class="slogan">Asah sedikit, tajam tiap hari.</span>
+  <h1>Persiapan UPKP</h1>
+  <p class="lead">Latihan untuk UPKP 2027: psikotes, Tes Potensi Akademik (TPA), dan Tes Bahasa Inggris (TBI). Pilih bagian yang ingin diasah.</p>
+  <div class="hitung">${hitung}</div>
+</div>${pelatuk("ramah", "anim-masuk")}</section>
+<h2 class="judul-program">Program UPKP 2027</h2>
+<div class="program-daftar">
+  ${PROGRAM.map((p) => `<a class="program-utama${p.segera ? " segera" : ""}" href="${p.href}">
+  <span class="pu-ikon">${IKON[p.ikon]}</span>
+  <span class="pu-teks"><span class="tag${p.segera ? " o" : " spark"}">${p.tag}</span><b>${p.judul}</b><span>${p.sub}</span></span>
+  <span class="pu-aksi">${p.aksi}<span aria-hidden="true">→</span></span>
+</a>`).join("")}
+</div>
+<div class="kotak-bawah" style="margin-top:14px">
+  <div class="kotak-info segera"><b>Materi UPKP lain menyusul</b><span>Bagian baru akan hadir di halaman ini.</span></div>
+  <button type="button" class="kotak-info" data-saran><b>Kritik dan Saran</b><span>Sampaikan bagian UPKP yang paling ingin kamu latih.</span></button>
+</div>
+</main>` + kaki();
+</script>
+</body>
+</html>

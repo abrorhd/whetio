@@ -78,14 +78,17 @@ document.getElementById("kiat").innerHTML = '<table class="tbl"><thead><tr><th>S
   `<tr><td><b>${s.no}. ${esc(s.nama)}</b></td><td class="mono" style="font-size:12px;white-space:nowrap">${s.n} soal<br>${s.jenis === "likert" ? Math.round(s.durasi / 60) + " mnt" : Math.round(s.durasi / 6) / 10 + " mnt"}${s.batas ? `<br>≤${s.batas} dtk/soal` : ""}${s.target ? `<br>target ${s.target}` : ""}</td><td><ul style="margin:0;padding-left:16px">${s.kiat.map((k) => `<li>${esc(k)}</li>`).join("")}</ul></td></tr>`).join("") + "</tbody></table>";
 function rencana() {
   const t = tglUjian(), el = document.getElementById("rencana");
-  let h = `<h2>Rencana sampai hari H</h2><div class="tgl-uji">${PILIHAN_TGL.map(([v, l]) => `<button class="chip" data-tgl="${v}" aria-pressed="${t === v}">${l}</button>`).join("")}</div>`;
+  let h = `<h2>Rencana sampai hari H</h2>` + (PILIHAN_TGL.length < 2 ? "" : `<div class="tgl-uji">${PILIHAN_TGL.map(([v, l]) => `<button class="chip" data-tgl="${v}" aria-pressed="${t === v}">${l}</button>`).join("")}</div>`);
   if (!t) { el.innerHTML = h + '<p class="hint">Pilih tanggal psikotes Anda untuk melihat rencana harian.</p>'; return; }
-  const hari = [], now = new Date();
-  for (let d = 0; d <= Math.max(0, sisaHari(t)); d++) { const x = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d); hari.push(x); }
+  // Bila hari H masih jauh, hari-hari sebelum H-7 diringkas menjadi satu baris (Fase 1), lalu H-7 sampai H per hari.
+  const hari = [], now = new Date(), sisa = Math.max(0, sisaHari(t)), mulai = sisa > 8 ? sisa - 7 : 0;
+  for (let d = mulai; d <= sisa; d++) { const x = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d); hari.push(x); }
   const HR = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
-  h += `<p class="hint">Psikotes ${teksTgl(t)} · H-${sisaHari(t)}</p><table class="tbl"><thead><tr><th>Hari</th><th>Fase</th><th>Tugas utama</th></tr></thead><tbody>` + hari.map((x) => {
+  const tglPendek = (x) => `${x.getDate()}/${x.getMonth() + 1}/${x.getFullYear()}`, akhirF1 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + mulai - 1), f1 = fase(sisa);
+  const ringkas = mulai ? `<tr style="background:var(--spark-soft)"><td class="mono" style="white-space:nowrap">Hari ini – ${tglPendek(akhirF1)}<br><span class="hint">H-${sisa} s.d. H-8</span></td><td>${esc(f1.judul)}</td><td>${esc(f1.tugas[0])}</td></tr>` : "";
+  h += `<p class="hint">UPKP ${teksTgl(t)} · H-${sisaHari(t)}</p><table class="tbl"><thead><tr><th>Hari</th><th>Fase</th><th>Tugas utama</th></tr></thead><tbody>` + ringkas + hari.map((x) => {
     const n = sisaHari(t, x), f = fase(n);
-    return `<tr${n === sisaHari(t) ? ' style="background:var(--spark-soft)"' : ""}><td class="mono" style="white-space:nowrap">${HR[x.getDay()]} ${x.getDate()}/${x.getMonth() + 1}<br><span class="hint">${n ? "H-" + n : "H"}</span></td><td>${esc(f.judul)}</td><td>${esc(f.tugas[0])}</td></tr>`;
+    return `<tr${!mulai && n === sisaHari(t) ? ' style="background:var(--spark-soft)"' : ""}><td class="mono" style="white-space:nowrap">${HR[x.getDay()]} ${x.getDate()}/${x.getMonth() + 1}<br><span class="hint">${n ? "H-" + n : "H"}</span></td><td>${esc(f.judul)}</td><td>${esc(f.tugas[0])}</td></tr>`;
   }).join("") + "</tbody></table>";
   el.innerHTML = h;
 }

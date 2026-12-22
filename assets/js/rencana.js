@@ -1,8 +1,11 @@
-// Tanggal ujian (pilihan pengguna) dan rencana belajar per fase menuju psikotes.
+// Tanggal ujian dan rencana belajar per fase menuju UPKP. UPKP 2027: 15 November 2027 (dari pengguna, 22 Des 2026).
+// Bila nanti ada beberapa pilihan tanggal, tambahkan ke PILIHAN_TGL; tombol pilihan tanggal hanya tampil bila pilihannya lebih dari satu.
 import { kirimTgl } from "./sinkron.js";
-export const PILIHAN_TGL = [["2026-11-30", "Sen, 30 Nov"], ["2026-12-01", "Sel, 1 Des"], ["2026-12-02", "Rab, 2 Des"]];
+export const TGL_UPKP = "2027-11-15";
+export const PILIHAN_TGL = [[TGL_UPKP, "Sen, 15 Nov 2027"]];
 export const KUNCI_TGL = "whetio:psikotes:tgl";
-export function tglUjian() { try { return localStorage.getItem(KUNCI_TGL); } catch (e) { return null; } }
+// Tanggal tersimpan yang bukan pilihan saat ini (mis. tanggal psikotes 2026) diganti tanggal UPKP 2027.
+export function tglUjian() { let t = null; try { t = localStorage.getItem(KUNCI_TGL); } catch (e) {} return PILIHAN_TGL.some(([v]) => v === t) ? t : PILIHAN_TGL[0][0]; }
 export function setTglUjian(t) { try { localStorage.setItem(KUNCI_TGL, t); } catch (e) {} kirimTgl(t); }
 export function sisaHari(t, dari = new Date()) {
   if (!t) return null;
@@ -11,6 +14,8 @@ export function sisaHari(t, dari = new Date()) {
   return Math.round((new Date(y, m - 1, d) - a) / 864e5);
 }
 export const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+// Label singkat untuk kartu program: "H-328 · 15 Nov 2027".
+export function statusUpkp() { const h = sisaHari(TGL_UPKP); return h > 0 ? `H-${h} · 15 Nov 2027` : h === 0 ? "Hari ini UPKP" : "UPKP 2027 sudah lewat"; }
 export function teksTgl(t) { const [y, m, d] = t.split("-").map(Number); return `${d} ${BULAN[m - 1]} ${y}`; }
 
 export function fase(h) {

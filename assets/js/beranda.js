@@ -1,4 +1,4 @@
-// Beranda Persiapan Psikotes UPKP 2026: tanggal ujian, paket hari ini, menu program, fokus latihan, progres, daftar paket.
+// Beranda Persiapan Psikotes UPKP 2027 (bagian dari Persiapan UPKP, /upkp/): tanggal ujian, paket hari ini, menu program, fokus latihan, progres, daftar paket.
 import { SUBTES, KODE } from "./gen/index.js";
 import { kepalaSitus, KUNCI_RINGKAS } from "./kuis.js";
 import { pelatuk, IKON } from "./merek.js";
@@ -15,14 +15,17 @@ const app = document.getElementById("app");
 
 function hero() {
   const t = tglUjian(), h = sisaHari(t), f = fase(h);
-  const hitung = t == null ? "Pilih tanggal psikotes Anda:" : h > 0 ? `H-${h} menuju psikotes · ${teksTgl(t)}` : h === 0 ? "Hari ini psikotes. Tenang dan tajam!" : `Psikotes ${teksTgl(t)} sudah lewat`;
-  return `<section class="hero"><div><span class="slogan">Asah sedikit, tajam tiap hari.</span><h1>Persiapan Psikotes UPKP 2026</h1>
+  const hitung = t == null ? "Pilih tanggal ujian Anda:" : h > 0 ? `H-${h} menuju UPKP · ${teksTgl(t)}` : h === 0 ? "Hari ini UPKP. Tenang dan tajam!" : `UPKP ${teksTgl(t)} sudah lewat`;
+  return `<section class="hero"><div><a class="hint balik" href="/upkp/">&larr; Persiapan UPKP</a><span class="slogan">Asah sedikit, tajam tiap hari.</span><h1>Persiapan Psikotes UPKP 2027</h1>
     <p class="lead">Simulasi penuh psikotes UPKP — 11 subtes, jumlah soal dan waktu seperti aslinya — plus materi, latihan bebas${paywall() ? "" : " tanpa batas"} untuk mengejar tempo.</p>
     <div class="hitung" id="hitung">${hitung}</div>
-    <div class="tgl-uji" role="group" aria-label="Tanggal psikotes">${PILIHAN_TGL.map(([v, l]) => `<button class="chip" data-tgl="${v}" aria-pressed="${t === v}">${l}</button>`).join("")}</div>
+    ${PILIHAN_TGL.length < 2 ? "" : `<div class="tgl-uji" role="group" aria-label="Tanggal psikotes">${PILIHAN_TGL.map(([v, l]) => `<button class="chip" data-tgl="${v}" aria-pressed="${t === v}">${l}</button>`).join("")}</div>`}
     ${f ? `<div class="panel" style="margin-top:6px"><b>${esc(f.judul)}</b><ul style="margin:6px 0 0;padding-left:18px">${f.tugas.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><a class="hint" href="/psikotes/metode/">Lihat rencana lengkap &rarr;</a></div>` : ""}
     </div>${pelatuk("ramah", "anim-masuk")}</section>`;
 }
+
+// Tanggal perangkat dalam format YYYY-MM-DD, untuk membedakan paket hari ini dari paket terbaru yang lebih lama.
+const hariIni = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 function statusPaket(p) {
   const st = baca(p.kunci), hs = (st && st.hasil) || {};
@@ -57,7 +60,7 @@ function render(list) {
   const kini = list[0];
   if (kini) {
     const s = statusPaket(kini);
-    h += `<div class="panel"><h2>Paket hari ini · ${esc(kini.judul)}</h2><p class="hint" style="margin:0 0 8px">${Object.keys(kini.subtes).length} subtes · ${kini.jumlah} butir · ${s.sel ? `${s.sel}/${s.total} subtes selesai` : "belum dimulai"}</p>
+    h += `<div class="panel"><h2>${kini.id === hariIni() ? "Paket hari ini" : "Paket terbaru"} · ${esc(kini.judul)}</h2><p class="hint" style="margin:0 0 8px">${Object.keys(kini.subtes).length} subtes · ${kini.jumlah} butir · ${s.sel ? `${s.sel}/${s.total} subtes selesai` : "belum dimulai"}</p>
       <div class="bar-prog"><i style="width:${pct(s.sel, s.total)}%"></i></div><div class="cta" style="margin-top:12px"><a class="btn spark" href="/psikotes/paket/${kini.id}/">${s.sel ? (s.sel >= s.total ? "Lihat hasil" : "Lanjutkan simulasi") : "Mulai simulasi penuh"}</a><a class="btn" href="/psikotes/latihan/">Latihan bebas</a><a class="btn" href="/psikotes/materi/">Materi</a></div></div>`;
   }
   h += menuProgram();
@@ -95,8 +98,8 @@ function menuProgram() {
 
 // Catatan kaki: halaman program psikotes menyebut format UPKP; halaman umum memakai catatan umum.
 export function kaki() {
-  const psikotes = typeof location !== "undefined" && /^\/(psikotes|akses)\//.test(location.pathname);
-  const catatan = psikotes ? "Soal disusun orisinal mengikuti format psikotes UPKP; bukan materi resmi BPPK." : "Soal disusun orisinal mengikuti format ujian aslinya; bukan materi resmi penyelenggara ujian.";
+  const psikotes = typeof location !== "undefined" && /^\/(psikotes|akses|upkp)\//.test(location.pathname);
+  const catatan = psikotes ? "Soal disusun orisinal mengikuti format ujian UPKP; bukan materi resmi BPPK." : "Soal disusun orisinal mengikuti format ujian aslinya; bukan materi resmi penyelenggara ujian.";
   return `<footer class="situs"><div class="wrap">Whetio · Asah sedikit, tajam tiap hari. · ${catatan} · <button type="button" class="tautan" data-saran>Kritik &amp; saran</button> · <a href="/tip/">Traktir Whetio di Trakteer</a> · <a href="/privasi/">Privasi</a></div></footer>`;
 }
 

@@ -406,6 +406,8 @@ svg.pelatuk.anim-masuk{animation:pl-masuk .6s cubic-bezier(.2,.8,.3,1.2) both}
 .program-utama.segera:hover{border-color:var(--accent)}
 .program-utama.segera .pu-ikon{background:var(--accent-soft);color:var(--accent)}
 .program-utama.segera .pu-aksi{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.hero .balik{display:table;margin-bottom:10px;text-decoration:none;font-weight:600}
+.hero .balik:hover{color:var(--accent)}
 .segera-hadir h1{font-size:26px;margin:10px 0 4px}
 .segera-hadir .hint{font-size:14px}
 .panel+.menu-grid{margin-top:14px}

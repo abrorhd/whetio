@@ -5,7 +5,10 @@ Maskot: burung pelatuk — mematuk rutin, cepat, tepat sasaran.
 
 Whetio adalah situs persiapan ujian dengan beberapa program. Laman depan hanya berisi daftar program; menu khusus tiap program (materi, latihan, metode, Akses Penuh) ada di laman programnya.
 
-- **Persiapan Psikotes UPKP 2026** (psikotes UPKP Kemenkeu) di `/psikotes/`.
+- **Persiapan UPKP** di `/upkp/` (UPKP 2027: 15 November 2027, `TGL_UPKP` di `assets/js/rencana.js`):
+  - **Persiapan Psikotes UPKP 2027** di `/psikotes/` (paket simulasi 19 Nov – 2 Des 2026 tetap bisa dipakai);
+  - **Persiapan TPA UPKP 2027** di `/upkp/tpa/`: segera hadir;
+  - **Persiapan TBI UPKP 2027** di `/upkp/tbi/`: segera hadir.
 - **Program Persiapan CPNS 2026** di `/cpns/`: simulasi SKD CAT, drill TWK/TIU/TKP, dan materi subbab bervideo.
 - **Persiapan IELTS/TOEFL** di `/ielts-toefl/`: segera hadir.
 
@@ -13,8 +16,10 @@ Whetio adalah situs persiapan ujian dengan beberapa program. Laman depan hanya b
 
 | Path | Isi |
 | --- | --- |
-| `/` | Laman depan Whetio: daftar program (Psikotes UPKP 2026, Persiapan CPNS; IELTS/TOEFL segera hadir), traktir, kritik & saran |
-| `/psikotes/` | Laman Persiapan Psikotes UPKP 2026: pilih tanggal ujian (30 Nov – 2 Des), paket hari ini, menu program (Materi, Latihan bebas, Metode, Akun, Akses Penuh), fokus latihan, progres, semua paket |
+| `/` | Laman depan Whetio: daftar program (Persiapan UPKP, Persiapan CPNS; IELTS/TOEFL segera hadir), traktir, kritik & saran |
+| `/upkp/` | Laman Persiapan UPKP: hitung mundur ke 15 Nov 2027, kartu Psikotes UPKP 2027, TPA dan TBI UPKP 2027 (segera hadir) |
+| `/upkp/tpa/`, `/upkp/tbi/` | Persiapan TPA dan TBI UPKP 2027: pemberitahuan "segera hadir" |
+| `/psikotes/` | Laman Persiapan Psikotes UPKP 2027: hitung mundur ke UPKP 15 Nov 2027, paket terbaru, menu program (Materi, Latihan bebas, Metode, Akun, Akses Penuh), fokus latihan, progres, semua paket |
 | `/cpns/` | Hub Persiapan CPNS 2026: hitung mundur SKD, aturan & NAB 2026, peta materi TWK/TIU/TKP, jadwal nasional |
 | `/cpns/simulasi/` | Simulasi SKD CAT: 30 TWK + 35 TIU + 45 TKP, 100 menit, ragu-ragu, peringatan nomor kosong, skor per subtes, cek NAB per formasi, pembahasan. Progres di localStorage |
 | `/cpns/drill/` | Drill per subtes/topik dengan pembahasan langsung (`?sub=twk\|tiu\|tkp&topik=…&mulai=1`) |
