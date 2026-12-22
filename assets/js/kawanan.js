@@ -1,5 +1,6 @@
 // Kawanan pelatuk kecil di latar, di belakang konten.
-// - Kondisi biasa: beberapa burung terbang santai dan sesekali hinggap.
+// - Kondisi biasa: banyak burung (ukuran dan kepekatan berlapis) terbang santai dan sesekali hinggap.
+// - Sesekali rombongan burung melintas layar dalam formasi V.
 // - Saat pengguna diam: lebih banyak burung datang dan terbang lebih lincah; pergi lagi begitu ada input.
 // - Kursor mendekati burung: burung berkedip lalu menghindar.
 // - Tidak tampil saat mengerjakan soal (.run-top) atau bila pengguna memilih "kurangi animasi".
@@ -20,7 +21,7 @@ function mulaiKawanan() {
   window.__kawanan = true;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const kecil = innerWidth < 640;
-  const BIASA = kecil ? 3 : 5, TAMBAH = kecil ? 4 : 7;
+  const BIASA = kecil ? 6 : 12, TAMBAH = kecil ? 5 : 10, ROMBONGAN = kecil ? 5 : 7;
   const lapis = document.createElement("div");
   lapis.className = "kawanan";
   lapis.setAttribute("aria-hidden", "true");
@@ -31,7 +32,10 @@ function mulaiKawanan() {
     const el = document.createElement("div");
     el.className = "kw-burung";
     el.innerHTML = burungSVG();
-    el.style.setProperty("--uk", `${Math.round(acak(20, 38))}px`);
+    // Burung kecil tampak jauh (lebih pudar), burung besar tampak dekat.
+    const uk = Math.round(acak(16, 40));
+    el.style.setProperty("--uk", `${uk}px`);
+    el.style.setProperty("--op", (0.28 + ((uk - 16) / 24) * 0.32).toFixed(2));
     el.style.setProperty("--kd", `${(-Math.random() * 4).toFixed(2)}s`);
     lapis.appendChild(el);
     const b = { el, x: -80, y: 0, arah: 1, aktif: false, pergi: false, tamu: i >= BIASA, jeda: null, kaget: 0 };
@@ -51,7 +55,10 @@ function mulaiKawanan() {
   function terbang(b) {
     clearTimeout(b.jeda); b.el.classList.remove("hinggap");
     const w = innerWidth, h = innerHeight;
-    const x = acak(10, w - 50), y = acak(64, h - 60);
+    // Layar lebar: tiga perempat tujuan di tepi kiri/kanan, di luar kolom konten (lebar 860px), agar teks tetap terbaca.
+    const tepi = (w - 860) / 2;
+    const x = tepi > 110 && Math.random() < 0.75 ? (Math.random() < 0.5 ? acak(10, tepi - 40) : acak(w - tepi + 10, w - 50)) : acak(10, w - 50);
+    const y = acak(64, h - 60);
     const laju = diam ? acak(70, 120) : acak(35, 60);
     taruh(b, x, y, Math.max(1.8, Math.hypot(x - b.x, y - b.y) / laju));
   }
@@ -83,6 +90,44 @@ function mulaiKawanan() {
   }
   function selaraskan() {
     burung.forEach((b) => (harusAda(b) ? masuk(b) : keluar(b)));
+    if (rombonganJalan && !boleh()) pasukan.forEach((el) => { el.style.transitionDuration = "0s"; el.classList.remove("tampak"); });
+  }
+
+  // Rombongan: 3–7 burung melintas dari satu sisi ke sisi lain dalam formasi V, lalu dijadwalkan lagi.
+  const pasukan = Array.from({ length: ROMBONGAN }, () => {
+    const el = document.createElement("div");
+    el.className = "kw-burung kw-rombongan";
+    el.innerHTML = burungSVG();
+    el.style.setProperty("--kd", `${(-Math.random() * 4).toFixed(2)}s`);
+    lapis.appendChild(el);
+    return el;
+  });
+  let rombonganJalan = false;
+  const jadwalRombongan = () => setTimeout(rombongan, acak(kecil ? 9000 : 6000, kecil ? 16000 : 12000));
+  function rombongan() {
+    if (rombonganJalan || !boleh()) return jadwalRombongan();
+    rombonganJalan = true;
+    const w = innerWidth, h = innerHeight, kiri = Math.random() < 0.5, arah = kiri ? 1 : -1;
+    const n = Math.round(acak(3, ROMBONGAN)), uk = Math.round(acak(18, 28)), dur = acak(7, 11);
+    const y0 = acak(90, Math.max(120, h * 0.65)), naik = acak(-90, 60);
+    pasukan.slice(0, n).forEach((el, i) => {
+      const baris = Math.ceil(i / 2), sisi = i % 2 ? -1 : 1;      // pemimpin di depan, sisanya di dua sayap V
+      const mundur = baris * uk * 1.35, dy = sisi * baris * uk * 0.75;
+      const x0 = kiri ? -70 - mundur : w + 30 + mundur, x1 = kiri ? w + 70 + (n - baris) * 8 : -90 - (n - baris) * 8;
+      el.style.setProperty("--uk", `${uk + Math.round(acak(-2, 2))}px`);
+      el.style.setProperty("--op", "0.5");
+      el.style.transitionDuration = "0s";
+      el.style.transform = `translate(${x0}px, ${y0 + dy}px) scaleX(${arah})`;
+      el.classList.add("tampak");
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        el.style.transitionDuration = `${dur}s`;
+        el.style.transform = `translate(${x1}px, ${y0 + dy + naik}px) scaleX(${arah})`;
+      }));
+    });
+    setTimeout(() => {
+      pasukan.forEach((el) => { el.style.transitionDuration = "0s"; el.classList.remove("tampak"); });
+      rombonganJalan = false; jadwalRombongan();
+    }, dur * 1000 + 400);
   }
 
   // Kursor mendekati burung → berkedip lalu menghindar.
@@ -121,6 +166,7 @@ function mulaiKawanan() {
   setInterval(selaraskan, 1000);   // mis. saat mulai/selesai mengerjakan soal
   aktivitas();
   selaraskan();
+  setTimeout(rombongan, acak(2500, 5000));   // rombongan pertama tidak lama setelah halaman dibuka
 }
 
 if (typeof document !== "undefined") {
