@@ -28,7 +28,7 @@ export const TOPIK = {
   tkp: Object.entries(PILAR),
 };
 
-export const KUNCI = { drill: "whetio:cpns:drill", sim: "whetio:cpns:sim:aktif", riwayat: "whetio:cpns:sim:riwayat" };
+export const KUNCI = { drill: "whetio:cpns:drill", sim: "whetio:cpns:sim:aktif", riwayat: "whetio:cpns:sim:riwayat", terpakai: "whetio:cpns:terpakai" };
 export function baca(k) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
 function tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function hapus(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -49,13 +49,45 @@ export const nilai = (q, jw) => (jw == null ? 0 : q.sub === "tkp" ? q.s[jw] : jw
 const benar = (q, jw) => jw != null && (q.sub === "tkp" ? q.s[jw] === 5 : jw === q.k);
 const namaTopik = (sub, t) => (sub === "tiu" ? NAMA_TIPE[t] || t : sub === "tkp" ? PILAR[t] || t : t);
 
-export function bangunSimulasi(seed) {
+// Sebaran soal simulasi per topik/pilar, mengikuti cakupan resmi SKD 2026.
+const KUOTA_TWK = { "Pancasila": 5, "UUD 1945": 5, "Lembaga negara": 4, "NKRI": 4, "Bhinneka Tunggal Ika": 3, "Integritas": 2, "Bela negara": 2, "Nasionalisme": 2, "Bahasa Indonesia": 3 };
+const KUOTA_TKP = { PP: 8, JK: 7, SB: 8, TIK: 7, PR: 8, AR: 7 };
+// Simulasi versi 1 (sebelum 22 Des 2026) memakai bank awal dan komposisi TIU lama; dipertahankan agar sesi lama tetap cocok.
+const KOMPOSISI_V1 = [["silogisme", 8], ["analogi", 7], ["deret", 8], ["hitung", 5], ["perbandingan", 3], ["cerita", 4]];
+function terpakai() { return baca(KUNCI.terpakai) || {}; }
+function catatTerpakai(sub, ids) {
+  const t = terpakai();
+  t[sub] = (t[sub] || []).filter((x) => !ids.includes(x)).concat(ids).slice(-300);
+  tulis(KUNCI.terpakai, t);
+}
+// Ambil id soal per kelompok, utamakan yang belum pernah keluar, lalu yang paling lama tidak keluar.
+function pilihId(rng, bank, kel, kuota, sub) {
+  const riw = terpakai()[sub] || [], umur = new Map(riw.map((id, i) => [id, i]));
+  const skor = (x) => (umur.has(x.id) ? umur.get(x.id) : -1);
+  const out = [];
+  for (const [g, n] of Object.entries(kuota)) {
+    const calon = rng.shuffle(bank.filter((x) => kel(x) === g)).sort((a, b) => skor(a) - skor(b));
+    out.push(...calon.slice(0, n).map((x) => x.id));
+  }
+  return out;
+}
+export function pilihSimulasi(seed) {
+  const rng = buatRng(seed + ":pilih");
+  const ids = { twk: pilihId(rng.sub("twk"), TWK, (t) => t.topik, KUOTA_TWK, "twk"), tkp: pilihId(rng.sub("tkp"), TKP, (t) => t.pilar, KUOTA_TKP, "tkp") };
+  catatTerpakai("twk", ids.twk); catatTerpakai("tkp", ids.tkp);
+  return ids;
+}
+export function bangunSimulasi(seed, ids) {
   const rng = buatRng(seed);
-  const twk = rng.sub("twk").sample(TWK, 30).map((t, i) => dariTWK(rng.sub("twk" + i), t));
-  const tiuMentah = paketTIU(seed + ":tiu", KOMPOSISI_SIM);
-  const tipeUrut = KOMPOSISI_SIM.flatMap(([t, n]) => Array(n).fill(t));
+  const cari = (bank, daftar) => { const m = new Map(bank.map((t) => [t.id, t])); return daftar.map((id) => m.get(id)).filter(Boolean); };
+  const twkItem = ids ? rng.sub("twk-urut").shuffle(cari(TWK, ids.twk)) : rng.sub("twk").sample(TWK.slice(0, 40), 30);
+  const twk = twkItem.map((t, i) => dariTWK(rng.sub("twk" + i), t));
+  const komposisi = ids ? KOMPOSISI_SIM : KOMPOSISI_V1;
+  const tiuMentah = paketTIU(seed + ":tiu", komposisi);
+  const tipeUrut = komposisi.flatMap(([t, n]) => Array(n).fill(t));
   const tiu = rng.sub("tiu-urut").shuffle(tiuMentah.map((s, i) => dariTIU(s, tipeUrut[i])));
-  const tkp = rng.sub("tkp").shuffle(TKP).map((t, i) => dariTKP(rng.sub("tkp" + i), t));
+  const tkpItem = ids ? rng.sub("tkp-urut").shuffle(cari(TKP, ids.tkp)) : rng.sub("tkp").shuffle(TKP.slice(0, 45));
+  const tkp = tkpItem.map((t, i) => dariTKP(rng.sub("tkp" + i), t));
   return twk.concat(tiu, tkp);
 }
 const TIPE_KODE = Object.fromEntries(Object.entries(NAMA_TIPE).map(([k]) => [k, k]));
@@ -74,7 +106,10 @@ export function bangunDrill(seed, sub, topik, n) {
     return rng.sub("acak").shuffle(out);
   }
   const bank = (sub === "twk" ? TWK : TKP).filter((t) => !topik || (sub === "twk" ? t.topik : t.pilar) === topik);
-  return rng.sample(bank, Math.min(n, bank.length)).map((t, i) => (sub === "twk" ? dariTWK : dariTKP)(rng.sub("o" + i), t));
+  const ids = pilihId(rng, bank, () => "semua", { semua: Math.min(n, bank.length) }, sub);
+  catatTerpakai(sub, ids);
+  const m = new Map(bank.map((t) => [t.id, t]));
+  return rng.sub("urut").shuffle(ids.map((id) => m.get(id))).map((t, i) => (sub === "twk" ? dariTWK : dariTKP)(rng.sub("o" + i), t));
 }
 export function skor(soal, jw) {
   const s = { twk: 0, tiu: 0, tkp: 0 };
@@ -207,10 +242,11 @@ export function mulaiSimulasi(app) {
       ${riw.length ? `<section class="panel"><h2>Riwayat simulasi di perangkat ini</h2><table class="tbl"><thead><tr><th>Tanggal</th><th class="n">TWK</th><th class="n">TIU</th><th class="n">TKP</th><th class="n">Total</th><th>Umum</th></tr></thead><tbody>${riw.slice(0, 10).map((r) => `<tr><td>${new Date(r.t).toLocaleDateString("id-ID", { day: "numeric", month: "short" })} ${new Date(r.t).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</td><td class="n">${r.twk}</td><td class="n">${r.tiu}</td><td class="n">${r.tkp}</td><td class="n"><b>${r.total}</b></td><td>${FORMASI.umum.lulus(r) ? '<span class="tag ok">Lulus NAB</span>' : '<span class="tag no">Belum</span>'}</td></tr>`).join("")}</tbody></table></section>` : ""}`);
   }
   function mulaiBaru() {
-    st = { seed: "sim-" + sekarang().toString(36), formasi, mulai: sekarang(), akhir: sekarang() + DURASI, jw: Array(110).fill(null), rg: Array(110).fill(false), i: 0, selesai: false };
-    tulis(KUNCI.sim, st); soal = bangunSimulasi(st.seed); jalan(); pasangDetak();
+    const seed = "sim-" + sekarang().toString(36);
+    st = { v: 2, seed, ids: pilihSimulasi(seed), formasi, mulai: sekarang(), akhir: sekarang() + DURASI, jw: Array(110).fill(null), rg: Array(110).fill(false), i: 0, selesai: false };
+    tulis(KUNCI.sim, st); soal = bangunSimulasi(st.seed, st.ids); jalan(); pasangDetak();
   }
-  function lanjutkan() { soal = bangunSimulasi(st.seed); if (st.akhir <= sekarang()) return selesai(true); jalan(); pasangDetak(); }
+  function lanjutkan() { soal = bangunSimulasi(st.seed, st.ids); if (st.akhir <= sekarang()) return selesai(true); jalan(); pasangDetak(); }
   const bagian = (i) => (i < 30 ? "twk" : i < 65 ? "tiu" : "tkp");
   function petaHtml() {
     const kel = [["twk", 0, 30], ["tiu", 30, 65], ["tkp", 65, 110]];
@@ -310,6 +346,6 @@ export function mulaiSimulasi(app) {
     else if (e.key === "ArrowLeft" && st.i > 0) { st.i--; tulis(KUNCI.sim, st); jalan(); }
     else if (k === "r") { st.rg[st.i] = !st.rg[st.i]; tulis(KUNCI.sim, st); jalan(); }
   });
-  if (st && st.selesai && st.skor) { soal = bangunSimulasi(st.seed); hasil(); }
+  if (st && st.selesai && st.skor) { soal = bangunSimulasi(st.seed, st.ids); hasil(); }
   else pembuka();
 }

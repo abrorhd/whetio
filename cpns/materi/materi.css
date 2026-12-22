@@ -123,3 +123,11 @@
 .g-a .h-angka.kecil{font-size:clamp(72px,14vw,128px)}
 .h-kartu .baris{grid-template-columns:44px 1fr}
 @media (max-width:620px){.g-a .h-angka.kecil{font-size:60px}}
+/* soal figural */
+.fig-baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig-tanda{font-weight:800;font-size:20px;color:var(--muted)}
+svg.fig{display:block;color:var(--ink);flex:none}
+.opt svg.fig{color:inherit}
+@media (max-width:420px){.fig-baris svg.fig{width:54px;height:54px}.fig-baris{gap:6px}}
+.opts:has(svg.fig){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.opts:has(svg.fig) .opt{grid-template-columns:24px auto;gap:8px;padding:8px 10px;justify-content:start}

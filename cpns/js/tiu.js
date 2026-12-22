@@ -4,6 +4,7 @@ import { buatRng, susunOpsi, unikkan, ribuan } from "../../assets/js/gen/rng.js"
 import { silogisme } from "../../assets/js/gen/silogisme.js";
 import { aritmatika } from "../../assets/js/gen/aritmatika.js";
 import { ANALOGI } from "../bank/analogi.js";
+import { figural } from "./figural.js";
 
 const n = (x) => ribuan(x);
 const daftar = (arr) => arr.map(n).join(", ");
@@ -83,15 +84,16 @@ export function analogi(rng) {
 export function silo(rng) { const s = silogisme(rng); return { tipe: "Silogisme", q: s.q, o: s.o, e: s.e }; }
 export function cerita(rng) { const s = aritmatika(rng); return { tipe: "Soal cerita", q: s.q, o: s.o, e: s.e }; }
 
-export const TIPE_TIU = { silogisme: silo, analogi, deret, hitung: hitungCepat, perbandingan, cerita };
-export const NAMA_TIPE = { silogisme: "Silogisme", analogi: "Analogi", deret: "Deret angka", hitung: "Hitung cepat", perbandingan: "Perbandingan kuantitatif", cerita: "Soal cerita" };
-// Komposisi 35 soal TIU simulasi: verbal 15, numerik 20.
-export const KOMPOSISI_SIM = [["silogisme", 8], ["analogi", 7], ["deret", 8], ["hitung", 5], ["perbandingan", 3], ["cerita", 4]];
+export const TIPE_TIU = { silogisme: silo, analogi, deret, hitung: hitungCepat, perbandingan, cerita, figural: (rng) => figural(rng) };
+export const NAMA_TIPE = { silogisme: "Silogisme", analogi: "Analogi", deret: "Deret angka", hitung: "Hitung cepat", perbandingan: "Perbandingan kuantitatif", cerita: "Soal cerita", figural: "Figural" };
+// Komposisi 35 soal TIU simulasi (BKN tidak merilis komposisi resmi): verbal 12, numerik 15, figural 8.
+export const KOMPOSISI_SIM = [["silogisme", 6], ["analogi", 6], ["deret", 6], ["hitung", 4], ["perbandingan", 2], ["cerita", 3], ["figural", 8]];
 
 // Susun satu soal siap tampil: {q, o, k, e, tipe}
 export function soalTIU(rng, tipe) {
   for (let i = 0; i < 20; i++) {
     const s = TIPE_TIU[tipe](rng);
+    if (s.sudah) return { tipe: s.tipe, q: s.q, o: s.o, k: s.k, e: s.e };
     if (s.tetap) return { tipe: s.tipe, q: s.q, o: s.urut, k: s.urut.indexOf(s.o[0]), e: s.e };
     const { o, k } = susunOpsi(rng, s.o);
     return { tipe: s.tipe, q: s.q, o, k, e: s.e, id: s.id };
