@@ -11,43 +11,102 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="/assets/whetio.css">
+<!-- Layout hub sama dengan /cpns/ (c-hero, c-blok, c-tiga, c-kertas, c-jadwal), jadi memakai gaya hub CPNS. -->
+<link rel="stylesheet" href="/cpns/cpns.css">
 </head>
 <body>
 <div id="app"></div>
 <script type="module">
-// Persiapan UPKP: pintu masuk program UPKP 2027, yaitu Persiapan Psikotes (/psikotes/), serta Persiapan TPA dan TBI (segera hadir).
-import { kepalaSitus } from "/assets/js/kuis.js";
-import { pelatuk, IKON } from "/assets/js/merek.js";
+// Persiapan UPKP 2027 (UPKP 15 November 2027): Psikotes tersedia di /psikotes/, TPA dan TBI segera hadir.
+// Layout mengikuti hub Program Persiapan CPNS. Progres psikotes dibaca dari browser ini (localStorage).
+import { kepalaSitus, KUNCI_RINGKAS } from "/assets/js/kuis.js";
 import { kaki } from "/assets/js/beranda.js";
-import { sisaHari, TGL_UPKP } from "/assets/js/rencana.js";
-const h = sisaHari(TGL_UPKP);
-const hitung = h > 0 ? `H-${h} menuju UPKP · 15 November 2027` : h === 0 ? "Hari ini UPKP. Tenang dan tajam!" : "UPKP 15 November 2027 sudah lewat";
-const PROGRAM = [
-  { href: "/psikotes/", ikon: "target", tag: "Tersedia", judul: "Persiapan Psikotes UPKP 2027", sub: "Simulasi penuh 11 subtes, materi, latihan bebas, dan rencana belajar.", aksi: "Buka" },
-  { href: "/upkp/tpa/", ikon: "buku", tag: "Segera hadir", judul: "Persiapan TPA UPKP 2027", sub: "Latihan Tes Potensi Akademik untuk UPKP. Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
-  { href: "/upkp/tbi/", ikon: "bahasa", tag: "Segera hadir", judul: "Persiapan TBI UPKP 2027", sub: "Latihan Tes Bahasa Inggris untuk UPKP. Program ini sedang disiapkan.", aksi: "Lihat", segera: true },
+import { pelatukDepan } from "/cpns/materi/pelatuk-depan.js";
+import { SUBTES } from "/assets/js/gen/index.js";
+import { TGL_UPKP, BULAN, teksTgl } from "/assets/js/rencana.js";
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const baca = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+const [ty, tm, td] = TGL_UPKP.split("-").map(Number);
+const HARI_H = new Date(ty, tm - 1, td); // 00.00 waktu perangkat
+const geser = (n) => new Date(ty, tm - 1, td + n);
+const pendek = (d) => `${d.getDate()} ${BULAN[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
+
+function hitung() {
+  const ms = HARI_H - Date.now();
+  if (ms <= 0) return `<div><b>${td}</b><span>${BULAN[tm - 1]} ${ty}: UPKP</span></div>`;
+  const h = Math.floor(ms / 864e5), j = Math.floor((ms % 864e5) / 36e5);
+  return `<div><b>${h}</b><span>hari</span></div><div><b>${j}</b><span>jam</span></div><div><b>${Math.ceil(h / 7)}</b><span>pekan latihan</span></div>`;
+}
+
+// Progres psikotes: ringkasan simulasi per paket dan latihan bebas (subtes kognitif saja).
+const KOG = SUBTES.filter((s) => s.jenis !== "likert");
+const ringkas = baca(KUNCI_RINGKAS) || {}, drill = baca("whetio:psikotes:drill") || [];
+const jumlah = (o) => Object.entries(o).reduce((a, [k, v]) => (KOG.some((s) => s.kode === k) && v && v.b != null ? { b: a.b + v.b, n: a.n + v.n } : a), { b: 0, n: 0 });
+const idTerakhir = Object.keys(ringkas).filter((id) => jumlah(ringkas[id]).n).sort().pop();
+const terakhir = idTerakhir ? { id: idTerakhir, ...jumlah(ringkas[idTerakhir]), sub: Object.keys(ringkas[idTerakhir]).length } : null;
+const semua = Object.values(ringkas).map(jumlah).concat(drill.map((d) => ({ b: d.b || 0, n: d.n || 0 }))).reduce((a, x) => ({ b: a.b + x.b, n: a.n + x.n }), { b: 0, n: 0 });
+const pc = (x) => (x.n ? Math.round((x.b / x.n) * 100) : null);
+
+const BAGIAN = [
+  { nama: "Psikotes", lengkap: "Psikotes UPKP · 468 butir", info: "11 subtes",
+    isi: `<ul>${SUBTES.map((s) => `<li class="ada"><a href="/psikotes/materi/#${s.kode}">${esc(s.nama)}</a></li>`).join("")}</ul>`
+      + (pc(semua) != null ? `<div class="hint">Capaian latihan ${pc(semua)}% dari ${semua.n} soal</div><div class="meter-k"><i style="width:${pc(semua)}%"></i></div>` : ""),
+    aksi: `<a class="btn pri kecil" href="/psikotes/">Simulasi penuh</a><a class="btn kecil" href="/psikotes/latihan/">Latihan bebas</a>` },
+  { nama: "TPA", lengkap: "Tes Potensi Akademik", info: "segera hadir",
+    isi: `<p class="hint" style="margin:0">Latihan TPA untuk UPKP 2027 sedang disiapkan dan akan muncul di sini.</p>`,
+    aksi: `<a class="btn kecil" href="/upkp/tpa/">Lihat</a><button type="button" class="btn kecil" data-saran>Kirim saran</button>` },
+  { nama: "TBI", lengkap: "Tes Bahasa Inggris", info: "segera hadir",
+    isi: `<p class="hint" style="margin:0">Latihan TBI untuk UPKP 2027 sedang disiapkan dan akan muncul di sini.</p>`,
+    aksi: `<a class="btn kecil" href="/upkp/tbi/">Lihat</a><button type="button" class="btn kecil" data-saran>Kirim saran</button>` },
 ];
-document.getElementById("app").innerHTML = kepalaSitus("upkp") + `<main class="wrap">
-<section class="hero"><div>
-  <a class="hint balik" href="/">&larr; Semua program</a>
-  <span class="slogan">Asah sedikit, tajam tiap hari.</span>
-  <h1>Persiapan UPKP</h1>
-  <p class="lead">Latihan untuk UPKP 2027: psikotes, Tes Potensi Akademik (TPA), dan Tes Bahasa Inggris (TBI). Pilih bagian yang ingin diasah.</p>
-  <div class="hitung">${hitung}</div>
-</div>${pelatuk("ramah", "anim-masuk")}</section>
-<h2 class="judul-program">Program UPKP 2027</h2>
-<div class="program-daftar">
-  ${PROGRAM.map((p) => `<a class="program-utama${p.segera ? " segera" : ""}" href="${p.href}">
-  <span class="pu-ikon">${IKON[p.ikon]}</span>
-  <span class="pu-teks"><span class="tag${p.segera ? " o" : " spark"}">${p.tag}</span><b>${p.judul}</b><span>${p.sub}</span></span>
-  <span class="pu-aksi">${p.aksi}<span aria-hidden="true">→</span></span>
-</a>`).join("")}
-</div>
-<div class="kotak-bawah" style="margin-top:14px">
-  <div class="kotak-info segera"><b>Materi UPKP lain menyusul</b><span>Bagian baru akan hadir di halaman ini.</span></div>
-  <button type="button" class="kotak-info" data-saran><b>Kritik dan Saran</b><span>Sampaikan bagian UPKP yang paling ingin kamu latih.</span></button>
-</div>
+const menit = (s) => (s.durasi % 60 ? `${(s.durasi / 60).toLocaleString("id-ID")} mnt` : `${s.durasi / 60} mnt`);
+// Jadwal menuju hari H mengikuti fase di /psikotes/metode/: Fase 1 sampai H-8, kejar tempo H-7 s.d. H-3, gladi H-2, istirahat H-1.
+const JADWAL = [
+  [`Hari ini – ${pendek(geser(-8))}`, "Fase 1 · Kenali dan benahi teknik"],
+  [`${geser(-7).getDate()}–${pendek(geser(-3))}`, "Fase 2 · Kejar tempo"],
+  [pendek(geser(-2)), "Fase 3 · Gladi (H-2)"],
+  [pendek(geser(-1)), "Fase 4 · Istirahat (H-1)"],
+  [pendek(HARI_H), "UPKP 2027", true],
+];
+
+function render(paketBaru) {
+  document.getElementById("app").innerHTML = kepalaSitus("upkp") + `<main class="wrap cpns">
+<section class="c-hero"><span class="pd">${pelatukDepan("lambai")}</span>
+  <div class="lbl">Program Persiapan UPKP 2027</div>
+  <h1>Siap UPKP dengan <span>latihan rutin</span></h1>
+  <p>Simulasi psikotes 11 subtes dengan waktu seperti ujian, latihan bebas per subtes, dan materi terbahas. Persiapan TPA dan TBI menyusul. Semua soal ditulis orisinal oleh Whetio.</p>
+  <div class="c-hitung" aria-label="Hitung mundur UPKP">${hitung()}</div>
+  <div class="cta"><a class="btn spark" href="${paketBaru ? `/psikotes/paket/${paketBaru}/` : "/psikotes/"}">Mulai simulasi psikotes</a><a class="btn" href="/psikotes/latihan/">Latihan bebas</a></div>
+</section>
+
+${terakhir ? `<section class="c-blok"><div class="c-kartu-gelap"><div><h2>Simulasi terakhir: ${pc(terakhir)}% benar</h2><p>Simulasi ${teksTgl(terakhir.id)} · subtes kognitif ${terakhir.b}/${terakhir.n} benar · ${terakhir.sub} dari 11 subtes dikerjakan</p></div><a class="btn spark" href="/psikotes/paket/${terakhir.id}/">Lanjutkan</a></div></section>` : ""}
+
+<section class="c-blok"><h2>Materi dan latihan per bagian</h2><p class="hint">Titik jingga menandai subtes yang materinya sudah terbit. TPA dan TBI menyusul bertahap.</p>
+<div class="c-tiga">${BAGIAN.map((b) => `<article class="c-subtes">
+  <div class="kp"><b>${b.nama}</b><span>${b.info}</span></div><div class="hint" style="margin-top:-6px">${b.lengkap}</div>
+  ${b.isi}
+  <div class="aksi">${b.aksi}</div>
+</article>`).join("")}</div></section>
+
+<section class="c-blok c-kertas"><h2>Format simulasi psikotes</h2>
+<table class="tbl"><thead><tr><th>Subtes</th><th class="n">Soal</th><th class="n">Waktu</th><th class="n">Batas/soal</th></tr></thead><tbody>
+${SUBTES.map((s) => `<tr><td>${s.no}. ${esc(s.nama)}</td><td class="n">${s.n}</td><td class="n" style="white-space:nowrap">${menit(s)}</td><td class="n" style="white-space:nowrap">${s.batas ? `${s.batas} dtk` : "–"}</td></tr>`).join("")}</tbody></table>
+<p class="catat">Susunan ini mengikuti format psikotes UPKP 2026 yang dipakai simulasi Whetio; bukan materi resmi BPPK. Cek ulang pengumuman UPKP 2027 bila formatnya berubah. Tes kepribadian tidak punya kunci; yang dinilai konsistensi jawaban.</p></section>
+
+<section class="c-blok"><h2>Jadwal menuju UPKP</h2><p class="hint">UPKP 2027 dijadwalkan ${teksTgl(TGL_UPKP)}. Rencana harian lengkap ada di halaman <a href="/psikotes/metode/">Metode</a>.</p>
+<div class="c-jadwal">${JADWAL.map(([t, k, u]) => `<div${u ? ' class="utama"' : ""}><b>${t}</b>${k}</div>`).join("")}</div></section>
+
+<section class="panel"><h2>Cara memakai program ini</h2><ol style="margin:0;padding-left:20px">
+<li>Kerjakan satu <a href="${paketBaru ? `/psikotes/paket/${paketBaru}/` : "/psikotes/"}">simulasi penuh psikotes</a> untuk tahu posisi awal.</li>
+<li>Lihat Rekap dan bagian Fokus hari ini di <a href="/psikotes/">Persiapan Psikotes</a>, lalu drill subtes terlemah di <a href="/psikotes/latihan/">Latihan bebas</a>.</li>
+<li>Pelajari <a href="/psikotes/materi/">materi</a> subtes yang masih lemah, lalu ulangi drill sampai tempo per soal masuk target.</li>
+<li>Ulangi simulasi penuh tiap pekan sampai hari H.</li></ol>
+<p class="hint" style="margin-top:10px">Progres disimpan di perangkat ini, atau di akun bila Anda masuk. Persiapan TPA dan TBI menyusul di halaman ini. Ada usulan? <button type="button" class="tautan" data-saran>Kirim kritik dan saran</button>.</p></section>
 </main>` + kaki();
+}
+render(null);
+fetch("/psikotes/paket.json", { cache: "no-store" }).then((r) => r.json()).then((l) => render(l && l[0] && l[0].id)).catch(() => {});
 </script>
 </body>
 </html>
