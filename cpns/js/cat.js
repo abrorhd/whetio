@@ -49,6 +49,14 @@ function dariTKP(rng, t) {
 function dariTIU(s, tipe) { return { sub: "tiu", topik: tipe, id: s.id || null, q: s.q, o: s.o, k: s.k, e: s.e }; }
 export const nilai = (q, jw) => (jw == null ? 0 : q.sub === "tkp" ? q.s[jw] : jw === q.k ? 5 : 0);
 const benar = (q, jw) => jw != null && (q.sub === "tkp" ? q.s[jw] === 5 : jw === q.k);
+// Subbab materi untuk setiap topik, dipakai tombol "Materi" di rincian hasil simulasi.
+const MATERI_TOPIK = {
+  twk: { Pancasila: "sejarah-pancasila", "UUD 1945": "pembukaan-amandemen-uud", "Lembaga negara": "lembaga-negara", NKRI: "ketahanan-otonomi", "Bhinneka Tunggal Ika": "bhinneka-tunggal-ika",
+    Integritas: "antikorupsi-gratifikasi", "Bela negara": "integritas-bela-negara", Nasionalisme: "sejarah-pergerakan", "Bahasa Indonesia": "bahasa-indonesia-eyd" },
+  tiu: { silogisme: "silogisme", analogi: "analogi-verbal", analitis: "penalaran-analitis", deret: "deret-angka", huruf: "deret-angka", hitung: "hitung-cepat", perbandingan: "hitung-cepat", cerita: "soal-cerita", figural: "figural" },
+  tkp: { PP: "tkp-pelayanan-publik", JK: "tkp-jejaring-kerja", SB: "tkp-sosial-budaya", TIK: "tkp-tik", PR: "tkp-profesionalisme", AR: "tkp-anti-radikalisme" },
+};
+const tautMateri = (sub, t) => { const u = (MATERI_TOPIK[sub] || {})[t]; return u ? `<a class="btn kecil" href="/cpns/materi/${u}/">Materi</a>` : ""; };
 const namaTopik = (sub, t) => (sub === "tiu" ? NAMA_TIPE[t] || t : sub === "tkp" ? PILAR[t] || t : t);
 
 // Sebaran soal simulasi per topik/pilar, mengikuti cakupan resmi SKD 2026.
@@ -331,7 +339,7 @@ export function mulaiSimulasi(app) {
       ${kosong ? `<p class="hint">${kosong} nomor kosong. Di SKD, menebak tetap lebih baik daripada mengosongkan.</p>` : ""}</section>
       <section class="panel"><h2>Semua jenis formasi</h2><table class="tbl"><thead><tr><th>Formasi</th><th>Syarat</th><th>Hasil</th></tr></thead><tbody>${Object.values(FORMASI).map((x) => `<tr${x === f ? ' class="c-kini"' : ""}><td>${x.nama}</td><td>${x.syarat}</td><td>${x.lulus(s) ? '<span class="tag ok">Lulus</span>' : '<span class="tag no">Belum</span>'}</td></tr>`).join("")}</tbody></table>
       <p class="hint">Lulus NAB baru syarat awal. Peserta juga harus masuk peringkat 3× jumlah formasi jabatan yang dilamar.</p></section>
-      <section class="panel"><h2>Rincian per topik</h2><table class="tbl"><thead><tr><th>Topik</th><th class="n">Soal</th><th class="n">Capaian</th><th></th></tr></thead><tbody>${Object.values(perTopik).sort((a, b) => a.b / a.n - b.b / b.n).map((t) => { const pc = Math.round((t.b / (t.n * 5)) * 100); return `<tr><td><span class="c-kecil" style="margin:0 6px 0 0">${SUBTES[t.sub].singkat}</span>${esc(namaTopik(t.sub, t.topik))}</td><td class="n">${t.n}</td><td class="n">${pc}%</td><td>${pc < 70 ? `<a class="btn kecil" href="/cpns/drill/?sub=${t.sub}&topik=${encodeURIComponent(t.topik)}&mulai=1">Drill</a>` : ""}</td></tr>`; }).join("")}</tbody></table></section>
+      <section class="panel"><h2>Rincian per topik</h2><table class="tbl"><thead><tr><th>Topik</th><th class="n">Soal</th><th class="n">Capaian</th><th></th></tr></thead><tbody>${Object.values(perTopik).sort((a, b) => a.b / a.n - b.b / b.n).map((t) => { const pc = Math.round((t.b / (t.n * 5)) * 100); return `<tr><td><span class="c-kecil" style="margin:0 6px 0 0">${SUBTES[t.sub].singkat}</span>${esc(namaTopik(t.sub, t.topik))}</td><td class="n">${t.n}</td><td class="n">${pc}%</td><td class="aksi-topik">${tautMateri(t.sub, t.topik)}${pc < 70 ? `<a class="btn kecil" href="/cpns/drill/?sub=${t.sub}&topik=${encodeURIComponent(t.topik)}&mulai=1">Drill</a>` : ""}</td></tr>`; }).join("")}</tbody></table></section>
       <div class="nav"><button class="btn" data-act="bahas">Pembahasan</button><button class="btn pri" data-act="baru">Simulasi baru</button></div>`);
   }
   function bahas() {

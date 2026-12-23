@@ -109,3 +109,8 @@ svg.fig{display:block;color:var(--ink);flex:none}
 /* penalaran analitis: daftar petunjuk */
 .stem ol.petunjuk,ol.petunjuk{margin:6px 0 10px;padding-left:22px}
 ol.petunjuk li{margin:3px 0}
+
+/* tombol Materi dan Drill di rincian per topik */
+.aksi-topik{white-space:nowrap}
+.aksi-topik .btn+.btn{margin-left:6px}
+@media (max-width:520px){.aksi-topik{white-space:normal}.aksi-topik .btn{margin:2px 0}.aksi-topik .btn+.btn{margin-left:0}}
