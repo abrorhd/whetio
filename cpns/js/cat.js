@@ -8,7 +8,7 @@ import { pasangTamu } from "../../assets/js/tamu.js";
 import { buatRng, esc } from "../../assets/js/gen/rng.js";
 import { TWK } from "../bank/twk.js";
 import { TKP, PILAR, POLA } from "../bank/tkp.js";
-import { soalTIU, paketTIU, KOMPOSISI_SIM, NAMA_TIPE } from "./tiu.js";
+import { soalTIU, paketTIU, KOMPOSISI_SIM, KOMPOSISI_V2, NAMA_TIPE } from "./tiu.js";
 
 const HURUF = "ABCDE";
 export const SUBTES = {
@@ -92,13 +92,15 @@ export function pilihSimulasi(seed) {
   catatTerpakai("twk", ids.twk); catatTerpakai("tkp", ids.tkp);
   return ids;
 }
-export function bangunSimulasi(seed, ids) {
+// versi state: 1 = sebelum 22 Des 2026, 2 = gelombang 2, 3 = sekarang (tambah penalaran analitis dan deret huruf).
+export function bangunSimulasi(seed, ids, versi = 3) {
   const rng = buatRng(seed);
   const cari = (bank, daftar) => { const m = new Map(bank.map((t) => [t.id, t])); return daftar.map((id) => m.get(id)).filter(Boolean); };
   const twkItem = ids ? rng.sub("twk-urut").shuffle(cari(TWK, ids.twk)) : rng.sub("twk").sample(TWK.slice(0, 40), 30);
   const twk = twkItem.map((t, i) => dariTWK(rng.sub("twk" + i), t));
-  const komposisi = ids ? KOMPOSISI_SIM : KOMPOSISI_V1;
-  const tiuMentah = paketTIU(seed + ":tiu", komposisi);
+  const v = ids ? versi || 2 : 1;
+  const komposisi = v >= 3 ? KOMPOSISI_SIM : v === 2 ? KOMPOSISI_V2 : KOMPOSISI_V1;
+  const tiuMentah = paketTIU(seed + ":tiu", komposisi, v);
   const tipeUrut = komposisi.flatMap(([t, n]) => Array(n).fill(t));
   const tiu = rng.sub("tiu-urut").shuffle(tiuMentah.map((s, i) => dariTIU(s, tipeUrut[i])));
   const tkpItem = ids ? rng.sub("tkp-urut").shuffle(cari(TKP, ids.tkp)) : rng.sub("tkp").shuffle(TKP.slice(0, 45));
@@ -263,10 +265,10 @@ export function mulaiSimulasi(app) {
   }
   function mulaiBaru() {
     const seed = "sim-" + sekarang().toString(36);
-    st = { v: 2, seed, ids: pilihSimulasi(seed), formasi, mulai: sekarang(), akhir: sekarang() + DURASI, jw: Array(110).fill(null), rg: Array(110).fill(false), i: 0, selesai: false };
-    tulis(KUNCI.sim, st); soal = bangunSimulasi(st.seed, st.ids); jalan(); pasangDetak();
+    st = { v: 3, seed, ids: pilihSimulasi(seed), formasi, mulai: sekarang(), akhir: sekarang() + DURASI, jw: Array(110).fill(null), rg: Array(110).fill(false), i: 0, selesai: false };
+    tulis(KUNCI.sim, st); soal = bangunSimulasi(st.seed, st.ids, st.v); jalan(); pasangDetak();
   }
-  function lanjutkan() { soal = bangunSimulasi(st.seed, st.ids); if (st.akhir <= sekarang()) return selesai(true); jalan(); pasangDetak(); }
+  function lanjutkan() { soal = bangunSimulasi(st.seed, st.ids, st.v); if (st.akhir <= sekarang()) return selesai(true); jalan(); pasangDetak(); }
   const bagian = (i) => (i < 30 ? "twk" : i < 65 ? "tiu" : "tkp");
   function petaHtml() {
     const kel = [["twk", 0, 30], ["tiu", 30, 65], ["tkp", 65, 110]];
@@ -368,7 +370,7 @@ export function mulaiSimulasi(app) {
     else if (e.key === "ArrowLeft" && st.i > 0) { st.i--; tulis(KUNCI.sim, st); jalan(); }
     else if (k === "r") { st.rg[st.i] = !st.rg[st.i]; tulis(KUNCI.sim, st); jalan(); }
   });
-  if (st && st.selesai && st.skor) { soal = bangunSimulasi(st.seed, st.ids); hasil(); }
+  if (st && st.selesai && st.skor) { soal = bangunSimulasi(st.seed, st.ids, st.v); hasil(); }
   else pembuka();
   pasangTamu({ pesan: "Hasil simulasi Anda baru tersimpan di perangkat ini." });
   window.addEventListener("whetio:cpns-sinkron", () => { if (diPembuka) pembuka(); });

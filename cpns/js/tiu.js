@@ -5,6 +5,7 @@ import { silogisme } from "../../assets/js/gen/silogisme.js";
 import { aritmatika } from "../../assets/js/gen/aritmatika.js";
 import { ANALOGI } from "../bank/analogi.js";
 import { figural } from "./figural.js";
+import { analitis, deretHuruf, ceritaBaru } from "./tiu2.js";
 
 const n = (x) => ribuan(x);
 const daftar = (arr) => arr.map(n).join(", ");
@@ -77,34 +78,41 @@ export function perbandingan(rng) {
   return { tipe: "Perbandingan kuantitatif", tetap: true, q: `<p>Bandingkan nilai X dan Y.</p><p><b>X</b> = ${p.x}<br><b>Y</b> = ${p.y}</p>`, o: [PK[p.k]].concat(PK.filter((_, i) => i !== p.k)), urut: PK, e: p.e };
 }
 
-export function analogi(rng) {
-  const a = rng.pick(ANALOGI);
+// versi = versi state simulasi. Simulasi v2 (22 Des 2026) memakai 60 analogi pertama dan soal cerita lama,
+// supaya simulasi lama yang dibuka ulang tetap menampilkan soal yang sama.
+export function analogi(rng, versi = 3) {
+  const a = rng.pick(versi < 3 ? ANALOGI.slice(0, 60) : ANALOGI);
   return { tipe: "Analogi", q: `<p><b>${a.q}</b></p>`, o: a.o.slice(), e: a.e, id: a.q };
 }
 export function silo(rng) { const s = silogisme(rng); return { tipe: "Silogisme", q: s.q, o: s.o, e: s.e }; }
-export function cerita(rng) { const s = aritmatika(rng); return { tipe: "Soal cerita", q: s.q, o: s.o, e: s.e }; }
+export function cerita(rng, versi = 3) {
+  if (versi >= 3 && rng.chance(0.5)) return ceritaBaru(rng);
+  const s = aritmatika(rng); return { tipe: "Soal cerita", q: s.q, o: s.o, e: s.e };
+}
 
-export const TIPE_TIU = { silogisme: silo, analogi, deret, hitung: hitungCepat, perbandingan, cerita, figural: (rng) => figural(rng) };
-export const NAMA_TIPE = { silogisme: "Silogisme", analogi: "Analogi", deret: "Deret angka", hitung: "Hitung cepat", perbandingan: "Perbandingan kuantitatif", cerita: "Soal cerita", figural: "Figural" };
+export const TIPE_TIU = { silogisme: silo, analogi, analitis, deret, huruf: deretHuruf, hitung: hitungCepat, perbandingan, cerita, figural: (rng) => figural(rng) };
+export const NAMA_TIPE = { silogisme: "Silogisme", analogi: "Analogi", analitis: "Penalaran analitis", deret: "Deret angka", huruf: "Deret huruf", hitung: "Hitung cepat", perbandingan: "Perbandingan kuantitatif", cerita: "Soal cerita", figural: "Figural" };
 // Komposisi 35 soal TIU simulasi (BKN tidak merilis komposisi resmi): verbal 12, numerik 15, figural 8.
-export const KOMPOSISI_SIM = [["silogisme", 6], ["analogi", 6], ["deret", 6], ["hitung", 4], ["perbandingan", 2], ["cerita", 3], ["figural", 8]];
+export const KOMPOSISI_SIM = [["silogisme", 5], ["analogi", 4], ["analitis", 3], ["deret", 4], ["huruf", 2], ["hitung", 4], ["perbandingan", 2], ["cerita", 3], ["figural", 8]];
+// Komposisi simulasi v2 (22 Des 2026), dipakai untuk membuka ulang simulasi lama.
+export const KOMPOSISI_V2 = [["silogisme", 6], ["analogi", 6], ["deret", 6], ["hitung", 4], ["perbandingan", 2], ["cerita", 3], ["figural", 8]];
 
 // Susun satu soal siap tampil: {q, o, k, e, tipe}
-export function soalTIU(rng, tipe) {
+export function soalTIU(rng, tipe, versi = 3) {
   for (let i = 0; i < 20; i++) {
-    const s = TIPE_TIU[tipe](rng);
+    const s = TIPE_TIU[tipe](rng, versi);
     if (s.sudah) return { tipe: s.tipe, q: s.q, o: s.o, k: s.k, e: s.e };
     if (s.tetap) return { tipe: s.tipe, q: s.q, o: s.urut, k: s.urut.indexOf(s.o[0]), e: s.e };
     const { o, k } = susunOpsi(rng, s.o);
     return { tipe: s.tipe, q: s.q, o, k, e: s.e, id: s.id };
   }
 }
-export function paketTIU(seed, komposisi) {
+export function paketTIU(seed, komposisi, versi = 3) {
   const rng = buatRng(seed), out = [], pakai = new Set();
   for (const [tipe, jml] of komposisi) {
     let jaga = 0;
     for (let i = 0; i < jml && jaga < 200; jaga++) {
-      const s = soalTIU(rng.sub(tipe + ":" + jaga), tipe);
+      const s = soalTIU(rng.sub(tipe + ":" + jaga), tipe, versi);
       const kunci = s.id || s.q;
       if (pakai.has(kunci)) continue;
       pakai.add(kunci); out.push(s); i++;

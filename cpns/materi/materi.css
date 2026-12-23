@@ -137,3 +137,7 @@ svg.fig{display:block;color:var(--ink);flex:none}
 .vid-segera p{margin:0;font-size:14px;line-height:1.45;color:#D5E2E7}
 .vid-segera b{color:#F4F1EA}
 @media (max-width:620px){.h-hero .lbl-bab{padding-right:62px}}
+
+/* penalaran analitis: daftar petunjuk */
+.stem ol.petunjuk,ol.petunjuk{margin:6px 0 10px;padding-left:22px}
+ol.petunjuk li{margin:3px 0}
